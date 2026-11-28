@@ -90,6 +90,50 @@ Pages (to refine once the English side is mapped): the Wye probably as three (Up
 and Irfon; Lower Wye and Monnow; Lugg and Arrow), the Dee as three (Upper Dee to Llangollen; the Alyn;
 Lower Dee and estuary through Chester). Effort: about a week for the pipeline and wording, then a batch.
 
+#### W5b in detail (28 Nov 2026, after W5a went live)
+
+Three findings change the shape of W5b:
+
+1. **Half the pages are wholly Welsh.** The upper Wye (source to Hay, with the Ithon and Irfon), the upper
+   Dee (to Llangollen, with the Alwen and Ceiriog) and the Alyn with the Clywedog (Mold, Wrexham) never
+   cross the border. They load with the W4/W5a pipeline as it is.
+2. **Dŵr Cymru's data covers its English side.** Its live feed has the Hereford, Lugg and Chester outlets
+   (48 in a Herefordshire box, e.g. Eign WwTW, Moreton on Lugg), and its annual return layers have the
+   English sites too (23 rows around Hereford in 2022, 25 in 2025). So the company steps (assets, annual
+   returns, systems, population) work for a whole border river with the Welsh readers.
+3. **Only the regulators' data needs both nations**, and three pairs of importers would wipe each other's
+   rows if both ran for one river: the protected-area importers delete a river's rows by designation (the
+   Welsh SSSI run would delete the English SSSIs), the EA sample importer removes all of a river's sampling
+   points (NRW's included), and each boundary step replaces the river's one outline.
+
+Proposed pages:
+
+| Page | Takes in | Overflows (2025 returns) | Nation |
+|---|---|---|---|
+| Upper Wye | Wye Source to Ithon, Ithon, Irfon, Wye - Ithon to Hay | 39 | Wales |
+| Upper Dee | Dee Upper above Alwen, Alwen, Dee Middle Ceiriog to Alwen, Ceiriog | 46 | Wales |
+| Alyn and Clywedog | Alyn, Clywedog - Dee | 73 | Wales |
+| Lower Wye and Monnow | Wye OC (both sides, incl. Hereford), Monnow, Trothy, Wye Estuary | ~20 Welsh + the English Wye | border |
+| Lugg and Arrow | Arrow, Lugg and Frome (both sides) | 1 Welsh + the English Lugg | border |
+| Lower Dee and estuary | Dee Lower Chester Weir to Ceiriog, Worthenbury, Dee Estuary | 92 (18 in England) | border |
+
+**W5b-1, now:** the three Welsh pages, exactly as W5a.
+
+**W5b-2, the border pages,** need a "border" mode in the pipeline:
+
+- Config `"nation": "border"` with both NRW operational catchments and the EA ones of the same names.
+- Outline: the union of both nations' catchments (one boundary step that reads both).
+- Company steps: the Welsh (Dŵr Cymru) readers only, over the whole river. United Utilities' five
+  overflows near Chester can follow as an extra company.
+- Regulator steps (communities and parishes, water bodies, NEP and WINEP, water quality, protected areas,
+  gauges and rain history): run the English importer and then the Welsh one. Before that, make each pair
+  delete only its own source's rows: protected areas by source as well as designation, the EA sample
+  importer by EA sampling points only (NRW ids never contain a dash).
+- Pages: a border river names both regulators ("the Environment Agency and Natural Resources Wales"),
+  and gives each overflow's baseline by the side it is on. The incident and water-quality credits are
+  already per record. The record (annual returns from 2022, events from our own readings) follows the
+  Welsh rules, since all the returns come from Dŵr Cymru.
+
 ### W5c. Hafren Dyfrdwy: upper Severn and Vyrnwy (with England Phase 5)
 
 The upper Severn is Hafren Dyfrdwy's in Wales and Severn Trent's from Shropshire down. Two choices:
