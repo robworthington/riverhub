@@ -188,8 +188,16 @@ scripts/verify-river.sh <slug> <org-uuid> [base-url] [db-url]   # reconciliation
 
 ## 6. Go live / teardown
 
-- **Expose:** `update organisations set live=true where river_slug='<slug>';` then redeploy so the ISR `/`
-  national summary rebuilds to include it (`/r/<slug>` pages are dynamic and appear immediately).
+- **Expose: use `scripts/go_live.py`** (or Actions → **Go live**, which runs it; dry run by default).
+  `go_live.py --rivers <slug> [...] --db "$DB_URL" [--dry-run]` or `--sheet batches/<name>.csv`. It checks
+  each river and holds back any that fail (no outline, no overflows, overflows not grouped into a works
+  system, no spill events or annual returns, no live readings in 3 hours); sets `live = true`; runs
+  `assign_pollution_incidents()` (incidents attach to live rivers only); runs
+  `refresh_national_record(1, <org>)` **per river** and `refresh_national_live()`; then confirms each river
+  in `national_rivers()` with the overflow count its own record gives and a district. ⚠️ *Learned (W4,
+  28 Nov 2026): `refresh_national_record()` with no arguments refreshes only the 12 rivers refreshed longest
+  ago, so most of a 21-river batch showed 0 overflows on the national pages until refreshed one by one.*
+  The cached national pages pick the river up within the hour (`/r/<slug>` pages appear at once).
 - **Teardown (test river):** delete the org's rows from the per-org tables (FK order) then the org row;
   leave shared `parishes`/`river_segments`/`wastewater_catchments` reference rows.
 - **National figures:** the hourly job refreshes every river's live counts and, a few rivers per run, the
@@ -235,10 +243,11 @@ steps are committed scripts (run with `/usr/bin/python3`, see the TLS note):
      go-live blocker.
    - **Verify** every river org-scoped (counts non-zero, assets coded to parish+WB, isolation intact — the
      already-live rivers' counts must be unchanged).
-   - **Flip live as one reviewed batch:** `update organisations set live=true where region='South West' and
-     live=false [and slug <> '<any-held-back>']; notify pgrst,'reload schema';` then confirm
-     `select count(*) from national_rivers();`. Hold back (and report) any river whose verification is off —
-     e.g. an anomalously low `spill_events` count (learning 10).
+   - **Go live as one reviewed batch** with `scripts/go_live.py --sheet batches/<company>.csv` (§6): a dry run
+     first, then for real once the names are approved. It holds back any river that fails its checks and
+     does the incident linking and per-river national refresh. Still hold back (and report) any river whose
+     verification looks off in ways the script can't see — e.g. an anomalously low `spill_events` count
+     (learning 10).
    - **Trigger live status** once live (§3c) and confirm every river has `snapshot_date = current_date` rows.
    DB growth is ~a few hundred MB/river (mostly `ea_wq_samples`); check the plan's disk.
 > Load concurrency: rivers are org-scoped so they *could* run in parallel, but the EA/ONS/OSM endpoints

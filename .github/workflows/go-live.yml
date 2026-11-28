@@ -1,0 +1,85 @@
+# Take loaded rivers live (scripts/go_live.py, NATIONAL-ONBOARDING.md §8): checks each river, switches the
+# ready ones on, links pollution incidents, refreshes each river's national record and the live figures,
+# then confirms each one on the national pages. Start it from GitHub: Actions → Go live → Run workflow.
+#
+# Dry run is the default: run it once to see the checks, then again with "Dry run" unticked once the
+# river names are approved. Shares the load workflow's queue, so a go-live never overlaps a load.
+# Needs the DB_URL repository secret. The repo is public, so the log is too: the script prints slugs and
+# counts only.
+name: Go live
+
+on:
+  workflow_dispatch:
+    inputs:
+      rivers:
+        description: "River slugs, space-separated. Leave empty to use a sheet."
+        required: false
+        default: ""
+      sheet:
+        description: "Or a review sheet, e.g. batches/wales-sev.csv (rows with approve=yes)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run: check and report only, change nothing"
+        type: boolean
+        default: true
+      force:
+        description: "Take rivers live even if a check fails"
+        type: boolean
+        default: false
+
+concurrency:
+  group: load-rivers
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  go-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DB_URL: ${{ secrets.DB_URL }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install psql
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          fi
+
+      - name: Check the inputs
+        env:
+          RIVERS: ${{ inputs.rivers }}
+          SHEET: ${{ inputs.sheet }}
+        run: |
+          [ -n "$DB_URL" ] || { echo "::error::The DB_URL repository secret is not set"; exit 1; }
+          if [ -z "$RIVERS" ] && [ -z "$SHEET" ]; then echo "::error::Give river slugs or a sheet"; exit 1; fi
+          for s in $RIVERS; do
+            case "$s" in *[!a-z0-9-]*) echo "::error::Bad slug: $s"; exit 1;; esac
+          done
+          if [ -n "$SHEET" ]; then
+            case "$SHEET" in batches/*.csv) ;; *) echo "::error::The sheet must be batches/<name>.csv"; exit 1;; esac
+            test -f "$SHEET" || { echo "::error::No sheet $SHEET"; exit 1; }
+          fi
+
+      - name: Go live
+        env:
+          RIVERS: ${{ inputs.rivers }}
+          SHEET: ${{ inputs.sheet }}
+          DRY: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          if [ -n "$SHEET" ]; then args+=(--sheet "$SHEET"); else args+=(--rivers $RIVERS); fi
+          [ "$DRY" = "true" ] && args+=(--dry-run)
+          [ "$FORCE" = "true" ] && args+=(--force)
+          python scripts/go_live.py "${args[@]}" 2>&1 | sed -E 's#postgres(ql)?://[^ "]*#<db>#g'
+          exit "${PIPESTATUS[0]}"
