@@ -81,7 +81,7 @@ STEPS = [
     # EA WQ Archive per-SAMPLE observations (granular, 490+ determinands) from the re-platformed EA
     # FastAPI — the sample-level source behind the EA site pages. See ../WATER-TESTING-DATA-SOURCES.md.
     ("ea-wq-samples", "import_ea_wq_samples.py",
-     "select count(*) from ea_wq_samples", "EA observations"),
+     "select count(*) from ea_wq_samples where organisation_id='{org}'", "EA observations"),
     # Protected areas (each importer is config-driven and clips to the catchment bbox; all load into
     # protected_areas): shellfish waters, bathing waters, SSSIs, SAC/SPA/Ramsar/MCZ, drinking-water PAs.
     ("pa-shellfish", "import_shellfish_pas.py",

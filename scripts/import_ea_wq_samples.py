@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Import EA Water Quality Archive per-SAMPLE observations for a catchment (granular, sample-level) into
-ea_wq_samples. See ../WATER-TESTING-DATA-SOURCES.md.
+wq_samples (shared by every river that uses the point) and wq_point_orgs. See ../WATER-TESTING-DATA-SOURCES.md.
 
 Two-stage: (1) discover the catchment's EA sampling points (notation + location + WFD water body) from
 the CaBA WQA summary-statistics ArcGIS layer by bbox; (2) for each point, pull every observation since
@@ -175,16 +175,34 @@ def main():
     BATCH = 1000  # multi-row inserts: ~1 round-trip per 1000 rows instead of per row
     for i in range(0, len(tuples), BATCH):
         out.append("insert into _o values " + ",".join(tuples[i:i + BATCH]) + ";")
-    # replace only the points fetched in full: a point that failed keeps what it had
-    keep = "" if not failed else " and notation not in (" + ",".join(q(n) for n in failed) + ")"
-    out.append(f"delete from ea_wq_samples where organisation_id = {orgl}{keep};")
-    out.append(f"""insert into ea_wq_samples (organisation_id, notation, site_label, determinand, unit,
-    result, result_qualifier, sampled_at, sample_material, purpose, wb_name, latitude, longitude, source)
+    # Samples are stored once per sampling point and shared by every river that uses it (migration 0140):
+    # wq_samples holds the samples, wq_point_orgs which rivers use which points. ea_wq_samples is a view
+    # over the two. Replace only the points fetched in full: a point that failed keeps its samples and
+    # its place on this river.
+    failed_sql = "(" + ",".join(q(n) for n in failed) + ")" if failed else None
+    keep = "" if not failed else f" and notation not in {failed_sql}"
+    # one load at a time writes the shared sample tables (rivers share points, so parallel loads would
+    # collide on the same rows); the lock is released at commit
+    out.append("select pg_advisory_xact_lock(hashtext('wq_samples'));")
+    out.append(f"create temp table _prev on commit drop as select notation from wq_point_orgs where organisation_id = {orgl};")
+    out.append(f"create temp table _got on commit drop as select distinct notation from _o"
+               + ("" if not failed else f" where notation not in {failed_sql}") + ";")
+    out.append(f"delete from wq_point_orgs where organisation_id = {orgl}{keep};")
+    out.append(f"insert into wq_point_orgs (organisation_id, notation) select {orgl}, notation from _got on conflict do nothing;")
+    # a fetched point's record is complete since EA_OBS_FROM, so it replaces the shared copy for every river
+    out.append("delete from wq_samples where notation in (select notation from _got);")
+    out.append(f"""insert into wq_samples (notation, site_label, determinand, unit, result, result_qualifier, sampled_at,
+    sample_material, purpose, wb_name, latitude, longitude, location, source)
   select distinct on (notation, determinand, sampled_at)
-    {orgl}, notation, label, determinand, unit, result, qualifier, sampled_at, material, purpose, wb, lat, lon,
+    notation, label, determinand, unit, result, qualifier, sampled_at, material, purpose, wb, lat, lon,
+    case when lat is not null and lon is not null then st_setsrid(st_makepoint(lon, lat), 4326)::geography end,
     'ea-wqa-obs'
-  from _o where notation not in (select notation from ea_wq_samples where organisation_id = {orgl})
-  order by notation, determinand, sampled_at;""")
+  from _o where notation in (select notation from _got)
+  order by notation, determinand, sampled_at
+  on conflict (notation, determinand, sampled_at) do nothing;""")
+    # points this river no longer uses, and no other river does either
+    out.append("delete from wq_samples s where s.notation in (select notation from _prev) "
+               "and not exists (select 1 from wq_point_orgs m where m.notation = s.notation);")
     out.append(f"select 'EA observations: ' || count(*) from ea_wq_samples where organisation_id = {orgl};")
     out.append(f"select 'sites: ' || count(distinct notation) || ', determinands: ' || "
                f"count(distinct determinand) from ea_wq_samples where organisation_id = {orgl};")

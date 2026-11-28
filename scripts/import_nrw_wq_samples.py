@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Natural Resources Wales's water quality samples for a Welsh catchment: step `ea-wq-samples` for
-"nation": "wales" (WALES-ROLLOUT-PLAN.md §5). Rows go into the same `ea_wq_samples` table as the EA's,
+"nation": "wales" (WALES-ROLLOUT-PLAN.md §5). Rows go into the same shared `wq_samples` table as the EA's (seen per river through the ea_wq_samples view),
 with source 'nrw-wqa', so the river health verdicts, the water quality map and the sampling point pages
 work unchanged.
 
@@ -132,21 +132,33 @@ def main():
                                       num(val), wc.q(sign), wc.q(ts), wc.q(material), wc.q(purpose)]) + ")")
     for i in range(0, len(tuples), 1000):
         out.append("insert into _o values " + ",".join(tuples[i:i + 1000]) + ";")
-    out.append(f"delete from ea_wq_samples where organisation_id = {orgl} and source = '{SOURCE}';")
-    # the outline test runs once per point, not once per result
-    out.append(f"""with pts as (select distinct notation, lon, lat from _o),
-keep as (
-  select p.notation from pts p
-  where not exists (select 1 from catchment_boundaries b where b.organisation_id = {orgl})
-     or exists (select 1 from catchment_boundaries b where b.organisation_id = {orgl}
-                and ST_DWithin(b.geom::geography, ST_SetSRID(ST_MakePoint(p.lon, p.lat), 4326)::geography, {OUTLINE_M}))
-)
-insert into ea_wq_samples (organisation_id, notation, site_label, determinand, unit,
-    result, result_qualifier, sampled_at, sample_material, purpose, latitude, longitude, source)
-  select {orgl}, o.notation, o.label, o.determinand, o.unit, o.result, o.qualifier, o.sampled_at, o.material,
-    o.purpose, o.lat, o.lon, '{SOURCE}'
-  from _o o join keep k on k.notation = o.notation
-  on conflict (organisation_id, notation, determinand, sampled_at) do nothing;""")
+    # Samples are stored once per sampling point and shared by every river that uses it (migration 0140):
+    # wq_point_orgs records this river's points (those within OUTLINE_M of its outline), wq_samples the
+    # results. _o holds every result for the points in the bbox from the complete yearly files, so a kept
+    # point's samples are replaced in full.
+    # one load at a time writes the shared sample tables (rivers share points, so parallel loads would
+    # collide on the same rows); the lock is released at commit
+    out.append("select pg_advisory_xact_lock(hashtext('wq_samples'));")
+    out.append(f"""create temp table _keep on commit drop as
+with pts as (select distinct notation, lon, lat from _o)
+select p.notation from pts p
+where not exists (select 1 from catchment_boundaries b where b.organisation_id = {orgl})
+   or exists (select 1 from catchment_boundaries b where b.organisation_id = {orgl}
+              and ST_DWithin(b.geom::geography, ST_SetSRID(ST_MakePoint(p.lon, p.lat), 4326)::geography, {OUTLINE_M}));""")
+    # this river's previous NRW points (NRW notations are never EA ones, and _o covers every NRW point in the bbox)
+    out.append(f"create temp table _prev on commit drop as select notation from wq_point_orgs "
+               f"where organisation_id = {orgl} and notation in (select distinct notation from _o);")
+    out.append(f"delete from wq_point_orgs where organisation_id = {orgl} and notation in (select notation from _prev);")
+    out.append(f"insert into wq_point_orgs (organisation_id, notation) select {orgl}, notation from _keep on conflict do nothing;")
+    out.append("delete from wq_samples where notation in (select notation from _keep);")
+    out.append(f"""insert into wq_samples (notation, site_label, determinand, unit, result, result_qualifier, sampled_at,
+    sample_material, purpose, latitude, longitude, location, source)
+  select o.notation, o.label, o.determinand, o.unit, o.result, o.qualifier, o.sampled_at, o.material,
+    o.purpose, o.lat, o.lon, st_setsrid(st_makepoint(o.lon, o.lat), 4326)::geography, '{SOURCE}'
+  from _o o join _keep k on k.notation = o.notation
+  on conflict (notation, determinand, sampled_at) do nothing;""")
+    out.append("delete from wq_samples s where s.notation in (select notation from _prev) "
+               "and not exists (select 1 from wq_point_orgs m where m.notation = s.notation);")
     out.append(f"select 'NRW results: ' || count(*) || ' at ' || count(distinct notation) || ' points, ' || "
                f"count(distinct determinand) || ' determinands' from ea_wq_samples "
                f"where organisation_id = {orgl} and source = '{SOURCE}';")
