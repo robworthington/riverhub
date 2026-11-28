@@ -1,0 +1,105 @@
+{
+  "name": "upper-wye",
+  "river": "Upper Wye",
+  "river_name_cy": "Gwy Uchaf",
+  "org_id": "4df3a67e-69c1-4235-b522-2c0902388fae",
+  "nation": "wales",
+  "county": "Powys",
+  "company": {
+    "name": "Dŵr Cymru Welsh Water",
+    "edm_feed": "https://services3.arcgis.com/KLNF7YxtENPLYVey/arcgis/rest/services/Spill_Prod__External/FeatureServer/0",
+    "annual_sheet_match": "Dwr Cymru Welsh Water",
+    "wwca_key": "welsh_water"
+  },
+  "nrw": {
+    "opcats": [
+      "Irfon",
+      "Ithon",
+      "Wye - Ithon to Hay",
+      "Wye Source to Ithon"
+    ],
+    "man_catch": "Wye MC",
+    "rbd": "Severn"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109055036680",
+      "GB109055036690",
+      "GB109055036760",
+      "GB109055036900",
+      "GB109055036910",
+      "GB109055036920",
+      "GB109055036950",
+      "GB109055036970",
+      "GB109055036980",
+      "GB109055036990",
+      "GB109055037020",
+      "GB109055037030",
+      "GB109055037050",
+      "GB109055037060",
+      "GB109055037080",
+      "GB109055037090",
+      "GB109055037115",
+      "GB109055037130",
+      "GB109055037140",
+      "GB109055037150",
+      "GB109055037160",
+      "GB109055041870",
+      "GB109055041880",
+      "GB109055041890",
+      "GB109055041900",
+      "GB109055041910",
+      "GB109055041960",
+      "GB109055042070",
+      "GB109055042080",
+      "GB109055042090",
+      "GB109055042110",
+      "GB109055042120",
+      "GB109055042130",
+      "GB109055042140",
+      "GB109055042150",
+      "GB109055042160",
+      "GB109055042170",
+      "GB109055042180",
+      "GB109055042190",
+      "GB109055042200",
+      "GB109055042210",
+      "GB109055042230",
+      "GB109055042240",
+      "GB109055042250",
+      "GB109055042260",
+      "GB109055042270",
+      "GB109055042280",
+      "GB109055042290",
+      "GB109055042300",
+      "GB109055042310",
+      "GB109055042320",
+      "GB109055042330",
+      "GB109055042340",
+      "GB109055042350",
+      "GB109055042360",
+      "GB109055042370"
+    ],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.882,
+      -3.802,
+      52.485,
+      -3.093
+    ],
+    "centre": [
+      52.1835,
+      -3.4472
+    ],
+    "radius_km": 40
+  },
+  "edm_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "provenance": "Upper Wye import: NRW WFD Cycle 3 operational catchment(s) Irfon, Ithon, Wye - Ithon to Hay, Wye Source to Ithon (56 river water bodies); Dŵr Cymru live feed and annual EDM returns"
+}
