@@ -96,9 +96,10 @@ def main():
     orgl = q(org) + "::uuid"
     out = [f"-- River Hub: re-derive sewage_systems for {cfg['river']} from wastewater catchment areas. Idempotent.",
            "begin;",
-           # one system per catchment (terminal works)
-           "create unique index if not exists sewage_systems_org_catchment_uniq "
-           "on sewage_systems (organisation_id, catchment_identifier) where catchment_identifier is not null;",
+           # One system per catchment (terminal works): the unique index sewage_systems_org_catchment_uniq is
+           # created by migration 0139. It used to be created here, inside the transaction, and even when it
+           # already exists `create index if not exists` takes a share lock on the whole table, so two rivers
+           # loading at once deadlocked (W4 and W5a, 28 Nov 2026: 10 of 29 rivers failed on this step).
            "create temp table _wwc(identifier text, company text, name text, uww_code text, uww_name text, gj text) on commit drop;"]
     for r in rows:
         out.append("insert into _wwc values (" + ",".join(q(x) for x in r[:5]) + f",{q(r[5])});")
