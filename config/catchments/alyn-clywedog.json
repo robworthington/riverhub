@@ -1,0 +1,59 @@
+{
+  "name": "alyn-clywedog",
+  "river": "Alyn and Clywedog",
+  "river_name_cy": "Alun a Chlywedog",
+  "org_id": "4c788909-3859-471e-a281-e8ba56f75b40",
+  "nation": "wales",
+  "county": "Flintshire",
+  "company": {
+    "name": "Dŵr Cymru Welsh Water",
+    "edm_feed": "https://services3.arcgis.com/KLNF7YxtENPLYVey/arcgis/rest/services/Spill_Prod__External/FeatureServer/0",
+    "annual_sheet_match": "Dwr Cymru Welsh Water",
+    "wwca_key": "welsh_water"
+  },
+  "nrw": {
+    "opcats": [
+      "Alyn",
+      "Clywedog - Dee"
+    ],
+    "man_catch": "Dee",
+    "rbd": "Dee"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB111067051690",
+      "GB111067051700",
+      "GB111067051720",
+      "GB111067051730",
+      "GB111067051770",
+      "GB111067051800",
+      "GB111067051810",
+      "GB111067052110",
+      "GB111067052171",
+      "GB111067052172",
+      "GB111067052173",
+      "GB111067056870"
+    ],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.966,
+      -3.291,
+      53.228,
+      -2.871
+    ],
+    "centre": [
+      53.0967,
+      -3.081
+    ],
+    "radius_km": 19
+  },
+  "edm_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "provenance": "Alyn and Clywedog import: NRW WFD Cycle 3 operational catchment(s) Alyn, Clywedog - Dee (12 river water bodies); Dŵr Cymru live feed and annual EDM returns"
+}

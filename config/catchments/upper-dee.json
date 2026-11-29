@@ -1,0 +1,88 @@
+{
+  "name": "upper-dee",
+  "river": "Upper Dee",
+  "river_name_cy": "Dyfrdwy Uchaf",
+  "org_id": "209b913f-4163-4bdf-b0a1-63b0085b06a0",
+  "nation": "wales",
+  "county": "Denbighshire",
+  "company": {
+    "name": "Dŵr Cymru Welsh Water",
+    "edm_feed": "https://services3.arcgis.com/KLNF7YxtENPLYVey/arcgis/rest/services/Spill_Prod__External/FeatureServer/0",
+    "annual_sheet_match": "Dwr Cymru Welsh Water",
+    "wwca_key": "welsh_water"
+  },
+  "nrw": {
+    "opcats": [
+      "Alwen",
+      "Ceiriog",
+      "Dee Middle Ceiriog to Alwen",
+      "Dee Upper above Alwen"
+    ],
+    "man_catch": "Dee",
+    "rbd": "Dee"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB111067046410",
+      "GB111067046420",
+      "GB111067051610",
+      "GB111067051620",
+      "GB111067051630",
+      "GB111067051640",
+      "GB111067051650",
+      "GB111067051660",
+      "GB111067051670",
+      "GB111067051680",
+      "GB111067051710",
+      "GB111067051750",
+      "GB111067051760",
+      "GB111067051780",
+      "GB111067051790",
+      "GB111067051820",
+      "GB111067051840",
+      "GB111067051850",
+      "GB111067051860",
+      "GB111067051870",
+      "GB111067051880",
+      "GB111067051890",
+      "GB111067051900",
+      "GB111067051910",
+      "GB111067051940",
+      "GB111067051950",
+      "GB111067051960",
+      "GB111067051980",
+      "GB111067051990",
+      "GB111067052000",
+      "GB111067052010",
+      "GB111067052020",
+      "GB111067052030",
+      "GB111067052050",
+      "GB111067052060",
+      "GB111067052070",
+      "GB111067052080",
+      "GB111067052100",
+      "GB111067052240"
+    ],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.778,
+      -3.828,
+      53.137,
+      -3.002
+    ],
+    "centre": [
+      52.9576,
+      -3.415
+    ],
+    "radius_km": 33
+  },
+  "edm_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "provenance": "Upper Dee import: NRW WFD Cycle 3 operational catchment(s) Alwen, Ceiriog, Dee Middle Ceiriog to Alwen, Dee Upper above Alwen (39 river water bodies); Dŵr Cymru live feed and annual EDM returns"
+}
