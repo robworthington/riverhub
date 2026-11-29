@@ -47,12 +47,13 @@ def companies(cfg):
     return [cfg["company"]] + list(cfg.get("extra_companies") or [])
 
 
-NATIONS = ("england", "wales")
+NATIONS = ("england", "wales", "border")
 
 
 def nation(cfg):
-    """The river's nation: "england" (the default, every config before Wales) or "wales"
-    (WALES-ROLLOUT-PLAN.md). Steps whose source covers England only are skipped for Welsh rivers until
+    """The river's nation: "england" (the default, every config before Wales), "wales"
+    (WALES-ROLLOUT-PLAN.md), or "border" for a river in both (WALES-W5-PLAN.md, W5b): its config lists
+    NRW catchments under "nrw" and EA ones under "wfd", and setup_catchment runs both nations' importers. Steps whose source covers England only are skipped for Welsh rivers until
     their Welsh importer exists (setup_catchment.py ENGLAND_ONLY_STEPS)."""
     n = (cfg.get("nation") or "england").lower()
     if n not in NATIONS:

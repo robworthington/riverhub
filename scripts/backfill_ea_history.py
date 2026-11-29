@@ -86,7 +86,8 @@ def load_gauges():
     else:
         lines = _psql_lines(
             f"select ea_station_id||'|'||ea_measure_rainfall from rainfall_stations "
-            f"where organisation_id='{ORG}' and ea_measure_rainfall is not null and ea_enabled")
+            f"where organisation_id='{ORG}' and ea_measure_rainfall is not null and ea_enabled "
+            f"and ea_measure_rainfall not like 'nrw:%'")
         rain = [ln.split("|") for ln in (lines or [])]
     if os.path.exists(FLOW_FILE):
         flow = [l.strip().split("|") for l in open(FLOW_FILE) if l.strip()]

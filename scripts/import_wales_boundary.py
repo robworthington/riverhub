@@ -23,6 +23,14 @@ def main():
     org = wc.q(cfg["org_id"]) + "::uuid"
     parts = ",\n  ".join(wc.geojson_sql(g) for g in geoms)
     src = f"NRW WFD Cycle 3 operational catchments: {', '.join(sorted(names))}"
+    # a border river (WALES-W5-PLAN.md W5b): the English boundary step has just written the EA catchments'
+    # outline, so this step adds the Welsh ones to it rather than replacing it
+    if catchment_config.nation(cfg) == "border":
+        conflict = ("on conflict (organisation_id) do update set\n"
+                    "  geom = ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_Union(catchment_boundaries.geom, excluded.geom)), 3)),\n"
+                    "  source = catchment_boundaries.source || ' + ' || excluded.source, updated_at = now();")
+    else:
+        conflict = "on conflict (organisation_id) do update set geom = excluded.geom, source = excluded.source, updated_at = now();"
     print(f"""-- River Hub: catchment outline for {cfg['river']} ({wc.NRW_ATTRIBUTION}; OGL v3). Idempotent.
 begin;
 insert into catchment_boundaries (organisation_id, geom, source, updated_at)
@@ -31,7 +39,7 @@ select {org},
   {parts}
   ]))), 3)),
   {wc.q(src)}, now()
-on conflict (organisation_id) do update set geom = excluded.geom, source = excluded.source, updated_at = now();
+{conflict}
 select 'catchment outline: ' || round((ST_Area(geom::geography) / 1e6)::numeric, 1) || ' km2'
   from catchment_boundaries where organisation_id = {org};
 commit;""")

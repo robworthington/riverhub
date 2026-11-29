@@ -14,7 +14,7 @@ import {
 import { nationalCoverage } from "@/lib/national-data";
 import { DistrictMap } from "@/components/national/DistrictMap";
 import { DistrictTabs } from "@/components/national/DistrictTabs";
-import { welshName } from "@/lib/nation";
+import { welshName, welshRecord } from "@/lib/nation";
 
 type Params = Promise<{ district: string }>;
 type Search = Promise<{ company?: string }>;
@@ -64,9 +64,9 @@ export default async function DistrictPage({ params, searchParams }: { params: P
   ]);
   if (!d) notFound();
   // Welsh annual returns start in 2022, so a district with Welsh rivers can't use a 2020 baseline throughout
-  const hasWales = allRivers.some((r) => r.nation === "wales");
+  const hasWales = allRivers.some((r) => welshRecord(r.nation));
   const baselineLabel = !hasWales ? "the 2020 baseline"
-    : allRivers.every((r) => r.nation === "wales") ? "the 2022 baseline (the first Welsh annual returns)"
+    : allRivers.every((r) => welshRecord(r.nation)) ? "the 2022 baseline (the first Welsh annual returns)"
     : "the baseline (2020 for English rivers, 2022 for Welsh rivers)";
 
   const companies = d.companies.map((name) => ({
@@ -155,7 +155,7 @@ export default async function DistrictPage({ params, searchParams }: { params: P
             <Stat value={totals.gaps} label="gaps: flagged, no measure on record" accent />
             <Stat value={totals.dry} label="dry-weather spills since 2020" />
             {incRows.length > 0 && (
-              <Stat value={inc.incidents} label={`serious pollution incidents${inc.firstYear ? ` since ${inc.firstYear}` : ""} (${hasWales ? (allRivers.every((r) => r.nation === "wales") ? "NRW" : "EA and NRW") : "EA"})`} />
+              <Stat value={inc.incidents} label={`serious pollution incidents${inc.firstYear ? ` since ${inc.firstYear}` : ""} (${hasWales ? (allRivers.every((r) => welshRecord(r.nation)) ? "NRW" : "EA and NRW") : "EA"})`} />
             )}
           </section>
 

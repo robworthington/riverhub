@@ -1,0 +1,77 @@
+{
+  "name": "lower-dee",
+  "river": "Lower Dee and estuary",
+  "river_name_cy": "Dyfrdwy Isaf a'r aber",
+  "org_id": "6058687b-c63a-4fcd-a11c-64862f2130cc",
+  "nation": "border",
+  "county": "Cheshire West and Chester",
+  "company": {
+    "name": "Dŵr Cymru Welsh Water",
+    "edm_feed": "https://services3.arcgis.com/KLNF7YxtENPLYVey/arcgis/rest/services/Spill_Prod__External/FeatureServer/0",
+    "annual_sheet_match": "Dwr Cymru Welsh Water",
+    "wwca_key": "welsh_water"
+  },
+  "nrw": {
+    "opcats": [
+      "Dee Estuary",
+      "Dee Lower Chester Weir to Ceiriog",
+      "Worthenbury"
+    ],
+    "man_catch": "Dee",
+    "rbd": "Dee"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB111067052040",
+      "GB111067052090",
+      "GB111067052120",
+      "GB111067052130",
+      "GB111067052140",
+      "GB111067052150",
+      "GB111067052160",
+      "GB111067052200",
+      "GB111067052211",
+      "GB111067052220",
+      "GB111067052230",
+      "GB111067056880",
+      "GB111067056930",
+      "GB111067056940",
+      "GB111067056960",
+      "GB111067057050",
+      "GB111067057060",
+      "GB111067057080"
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_ids": [
+      3128
+    ],
+    "estuary_opcat_id": 3128
+  },
+  "geo": {
+    "bbox": [
+      52.89,
+      -3.41,
+      53.399,
+      -2.616
+    ],
+    "centre": [
+      53.1445,
+      -3.013
+    ],
+    "radius_km": 39
+  },
+  "edm_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "provenance": "Lower Dee and estuary import: NRW WFD Cycle 3 operational catchment(s) Dee Estuary, Dee Lower Chester Weir to Ceiriog, Worthenbury (10 river water bodies); Dŵr Cymru live feed and annual EDM returns",
+  "ea": {
+    "opcat_ids": [
+      3129,
+      3545,
+      3127
+    ]
+  }
+}

@@ -96,7 +96,7 @@ def main():
 
     out = [f"-- River Hub: Sites of Special Scientific Interest for {cfg['river']} (OGL v3). Idempotent.",
            "begin;",
-           f"delete from protected_areas where organisation_id = {orgl} and designation = 'sssi';"]
+           f"delete from protected_areas where organisation_id = {orgl} and source not like 'nrw-%' and designation = 'sssi';"]
     for f in feats:
         geom = f.get("geometry")
         if not geom or "coordinates" not in geom:

@@ -1,0 +1,87 @@
+{
+  "name": "lugg-arrow",
+  "river": "Lugg and Arrow",
+  "river_name_cy": "Llugwy ac Arwy",
+  "org_id": "df5cf787-cec9-4300-98ba-952fcf1cc2f6",
+  "nation": "border",
+  "county": "Herefordshire",
+  "company": {
+    "name": "Dŵr Cymru Welsh Water",
+    "edm_feed": "https://services3.arcgis.com/KLNF7YxtENPLYVey/arcgis/rest/services/Spill_Prod__External/FeatureServer/0",
+    "annual_sheet_match": "Dwr Cymru Welsh Water",
+    "wwca_key": "welsh_water"
+  },
+  "nrw": {
+    "opcats": [
+      "Arrow Lugg and Frome"
+    ],
+    "man_catch": "Wye MC",
+    "rbd": "Severn"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109055036580",
+      "GB109055036590",
+      "GB109055036600",
+      "GB109055036610",
+      "GB109055036620",
+      "GB109055036630",
+      "GB109055036650",
+      "GB109055036660",
+      "GB109055036710",
+      "GB109055036720",
+      "GB109055036740",
+      "GB109055036750",
+      "GB109055036771",
+      "GB109055036780",
+      "GB109055036790",
+      "GB109055037180",
+      "GB109055041820",
+      "GB109055041830",
+      "GB109055041840",
+      "GB109055041850",
+      "GB109055041860",
+      "GB109055041930",
+      "GB109055041940",
+      "GB109055041950",
+      "GB109055041970",
+      "GB109055041980",
+      "GB109055041990",
+      "GB109055042000",
+      "GB109055042010",
+      "GB109055042020",
+      "GB109055042030",
+      "GB109055042040",
+      "GB109055042050",
+      "GB109055042060",
+      "GB109055042100"
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_ids": []
+  },
+  "geo": {
+    "bbox": [
+      52.019,
+      -3.249,
+      52.382,
+      -2.433
+    ],
+    "centre": [
+      52.2005,
+      -2.841
+    ],
+    "radius_km": 35
+  },
+  "edm_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "provenance": "Lugg and Arrow import: NRW WFD Cycle 3 operational catchment(s) Arrow Lugg and Frome (11 river water bodies); Dŵr Cymru live feed and annual EDM returns",
+  "ea": {
+    "opcat_ids": [
+      3014
+    ]
+  }
+}

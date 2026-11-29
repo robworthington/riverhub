@@ -103,7 +103,7 @@ def main():
                 f"insert into _ns values ('{desig}', {q(p.get(code_f))}, {q(p.get(name_f))}, "
                 f"ST_SetSRID(ST_GeomFromGeoJSON('{g}'), 4326));")
             parts += 1
-    out.append(f"delete from protected_areas where organisation_id = {orgl} "
+    out.append(f"delete from protected_areas where organisation_id = {orgl} and source not like 'nrw-%' "
                f"and designation in ('sac','spa','ramsar','mcz');")
     out.append(f"""insert into protected_areas (organisation_id, designation, source_id, name, sodrp_high_priority, geom, source)
   select {orgl}, designation, source_id, max(name), true, ST_Collect(geom), 'ne-' || designation

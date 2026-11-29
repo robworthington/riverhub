@@ -7,10 +7,13 @@
  * before 0135 is English, and rows from an older RPC simply lack the field.
  */
 
-export type Nation = "england" | "wales";
+/** "border": a river in both countries (WALES-W5-PLAN.md W5b, e.g. the lower Wye and the lower Dee). Its
+ *  overflows are Dŵr Cymru's on both sides, so its record follows the Welsh rules (annual returns from 2022,
+ *  events from River Hub's own readings); its pages name both regulators. */
+export type Nation = "england" | "wales" | "border";
 
 export function asNation(v: string | null | undefined): Nation {
-  return v === "wales" ? "wales" : "england";
+  return v === "wales" ? "wales" : v === "border" ? "border" : "england";
 }
 
 export type Regulator = {
@@ -95,7 +98,35 @@ const REGULATORS: Record<Nation, Regulator> = {
     permitRegisterUrl: "https://publicregister.naturalresources.wales/",
     spillHistoryFrom: "2026-11-28",
   },
+  border: {
+    name: "Environment Agency and Natural Resources Wales",
+    nameInSentence: "the Environment Agency and Natural Resources Wales",
+    short: "EA and NRW",
+    programme: "WINEP and NEP",
+    programmeName: "Water Industry National Environment Programme (England) and National Environment Programme (Wales)",
+    councilArea: "parish or community",
+    councilAreas: "parishes and communities",
+    districtLabel: "District or county",
+    // requests about a border river's overflows go to whichever side the overflow is on; NRW is offered
+    // because all of a border river's annual returns are Dŵr Cymru's, which reports to NRW
+    wdtkSlug: "natural_resources_wales",
+    the: "the EA and NRW",
+    The: "The EA and NRW",
+    TheName: "The Environment Agency and Natural Resources Wales",
+    edmSource: "Dŵr Cymru's annual returns to the Environment Agency and Natural Resources Wales",
+    wqSource: "Environment Agency Water Quality Archive and Natural Resources Wales Open Water Quality Archive",
+    rainSource: "Environment Agency and Natural Resources Wales rainfall data",
+    gaugeLabel: "rain gauge",
+    permitRegisterUrl: "https://publicregister.naturalresources.wales/",
+    spillHistoryFrom: "2026-11-29",
+  },
 };
+
+/** Does the river's record follow the Welsh rules (annual returns from 2022, events from River Hub's own
+ *  readings of the company's feed)? True in Wales and on a border river. */
+export function welshRecord(nation: string | null | undefined): boolean {
+  return asNation(nation) !== "england";
+}
 
 /** "28 November 2026": a spillHistoryFrom date in words. */
 export function historyDate(iso: string): string {
@@ -106,7 +137,7 @@ export function regulatorFor(nation: string | null | undefined): Regulator {
   return REGULATORS[asNation(nation)];
 }
 
-const NATION_NAMES: Record<Nation, string> = { england: "England", wales: "Wales" };
+const NATION_NAMES: Record<Nation, string> = { england: "England", wales: "Wales", border: "England and Wales" };
 
 export function nationName(nation: string | null | undefined): string {
   return NATION_NAMES[asNation(nation)];
@@ -116,7 +147,7 @@ export function nationName(nation: string | null | undefined): string {
  *  Wales" once a Welsh river is live. `nations` comes from national_nations() (migration 0135). */
 export function coverageName(nations: readonly string[] | null | undefined): string {
   const set = new Set((nations?.length ? nations : ["england"]).map(asNation));
-  if (set.has("england") && set.has("wales")) return "England and Wales";
+  if (set.has("border") || (set.has("england") && set.has("wales"))) return "England and Wales";
   return set.has("wales") ? "Wales" : "England";
 }
 

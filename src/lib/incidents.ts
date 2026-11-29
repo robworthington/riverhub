@@ -10,11 +10,13 @@ export const NIRS_DATASET_URL =
 export const NRW_INCIDENTS_ATTRIBUTION = "Contains Natural Resources Wales information © Natural Resources Wales and Database Right.";
 export const NRW_INCIDENTS_DATASET_URL = "https://datamap.gov.wales/documents/2642";
 
-/** The incidents dataset a river's pages credit: the EA's in England, NRW's in Wales. */
+/** The incidents dataset a river's pages credit: the EA's in England, NRW's in Wales, both on a border river. */
 export function incidentsDataset(nation: string | null | undefined) {
   return nation === "wales"
     ? { url: NRW_INCIDENTS_DATASET_URL, attribution: NRW_INCIDENTS_ATTRIBUTION }
-    : { url: NIRS_DATASET_URL, attribution: NIRS_ATTRIBUTION };
+    : nation === "border"
+      ? { url: NIRS_DATASET_URL, attribution: `${NIRS_ATTRIBUTION} ${NRW_INCIDENTS_ATTRIBUTION}` }
+      : { url: NIRS_DATASET_URL, attribution: NIRS_ATTRIBUTION };
 }
 
 /** Who published one incident record (its source, migration 0136): NRW for 'nrw-epi', else the EA. */

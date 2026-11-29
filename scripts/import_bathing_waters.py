@@ -70,7 +70,7 @@ def main():
     orgl = q(org) + "::uuid"
     out = [f"-- River Hub: EA designated Bathing Waters for {cfg['river']} (OGL v3). Idempotent.",
            "begin;",
-           f"delete from protected_areas where organisation_id = {orgl} and designation = 'bathing_water';"]
+           f"delete from protected_areas where organisation_id = {orgl} and source not like 'nrw-%' and designation = 'bathing_water';"]
     for r in rows:
         geom = f"ST_SetSRID(ST_MakePoint({r['lon']}, {r['lat']}), 4326)"
         out.append(

@@ -184,10 +184,13 @@ def main():
     # one load at a time writes the shared sample tables (rivers share points, so parallel loads would
     # collide on the same rows); the lock is released at commit
     out.append("select pg_advisory_xact_lock(hashtext('wq_samples'));")
-    out.append(f"create temp table _prev on commit drop as select notation from wq_point_orgs where organisation_id = {orgl};")
+    # only this river's EA points: on a border river (WALES-W5-PLAN.md W5b) the NRW importer owns the
+    # NRW ones. EA notations contain a dash ("SW-50150125"); NRW's never do ("S100009").
+    out.append(f"create temp table _prev on commit drop as select notation from wq_point_orgs "
+               f"where organisation_id = {orgl} and notation like '%-%';")
     out.append(f"create temp table _got on commit drop as select distinct notation from _o"
                + ("" if not failed else f" where notation not in {failed_sql}") + ";")
-    out.append(f"delete from wq_point_orgs where organisation_id = {orgl}{keep};")
+    out.append(f"delete from wq_point_orgs where organisation_id = {orgl} and notation like '%-%'{keep};")
     out.append(f"insert into wq_point_orgs (organisation_id, notation) select {orgl}, notation from _got on conflict do nothing;")
     # a fetched point's record is complete since EA_OBS_FROM, so it replaces the shared copy for every river
     out.append("delete from wq_samples where notation in (select notation from _got);")

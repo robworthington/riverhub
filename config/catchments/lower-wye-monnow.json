@@ -1,0 +1,95 @@
+{
+  "name": "lower-wye-monnow",
+  "river": "Lower Wye and Monnow",
+  "river_name_cy": "Gwy Isaf a Mynwy",
+  "org_id": "30b105c6-29d2-44d9-8696-c74b8124adfd",
+  "nation": "border",
+  "county": "Herefordshire",
+  "company": {
+    "name": "Dŵr Cymru Welsh Water",
+    "edm_feed": "https://services3.arcgis.com/KLNF7YxtENPLYVey/arcgis/rest/services/Spill_Prod__External/FeatureServer/0",
+    "annual_sheet_match": "Dwr Cymru Welsh Water",
+    "wwca_key": "welsh_water"
+  },
+  "nrw": {
+    "opcats": [
+      "Monnow",
+      "Trothy",
+      "Wye OC"
+    ],
+    "man_catch": "Wye MC",
+    "rbd": "Severn"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109055022830",
+      "GB109055022840",
+      "GB109055029610",
+      "GB109055029620",
+      "GB109055029630",
+      "GB109055029640",
+      "GB109055029650",
+      "GB109055029660",
+      "GB109055029670",
+      "GB109055029680",
+      "GB109055029690",
+      "GB109055029700",
+      "GB109055029710",
+      "GB109055029720",
+      "GB109055029730",
+      "GB109055036670",
+      "GB109055036810",
+      "GB109055036820",
+      "GB109055036830",
+      "GB109055036840",
+      "GB109055036850",
+      "GB109055036860",
+      "GB109055036870",
+      "GB109055036880",
+      "GB109055036890",
+      "GB109055036930",
+      "GB109055036940",
+      "GB109055036960",
+      "GB109055037000",
+      "GB109055037040",
+      "GB109055037070",
+      "GB109055037100",
+      "GB109055037111",
+      "GB109055037112",
+      "GB109055037113",
+      "GB109055037116",
+      "GB109055037120"
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_ids": [
+      3548
+    ],
+    "estuary_opcat_id": 3548
+  },
+  "geo": {
+    "bbox": [
+      51.568,
+      -3.329,
+      52.195,
+      -2.465
+    ],
+    "centre": [
+      51.8815,
+      -2.897
+    ],
+    "radius_km": 46
+  },
+  "edm_years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "provenance": "Lower Wye and Monnow import: NRW WFD Cycle 3 operational catchment(s) Monnow, Trothy, Wye OC (11 river water bodies); Dŵr Cymru live feed and annual EDM returns",
+  "ea": {
+    "opcat_ids": [
+      3549,
+      3320
+    ]
+  }
+}

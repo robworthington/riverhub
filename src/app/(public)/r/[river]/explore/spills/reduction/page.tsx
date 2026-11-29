@@ -131,6 +131,14 @@ export default async function ReductionPage() {
         intro={<>Is each overflow actually spilling less? The reduction plan won&apos;t tell you per overflow — so we measure it from the spill record.</>}
       />
       <PageBody className="space-y-7">
+      {b.nation === "border" && (
+        <p className="max-w-[820px] rounded-[3px] border border-rh-line border-l-[4px] border-l-rh-amber bg-rh-cardAlt px-[20px] py-3 text-[13px] leading-[1.55] text-rh-ink2">
+          The Storm Overflows Discharge Reduction Plan covers England only. The {b.riverName} crosses the border: its
+          English overflows come under the plan, and its Welsh ones under Wales&rsquo;s own targets. Every overflow
+          here is Dŵr Cymru&rsquo;s, whose annual returns start in 2022, so the baseline is each overflow&rsquo;s 2022
+          figure, not 2020.
+        </p>
+      )}
       {b.nation === "wales" && (
         <p className="max-w-[820px] rounded-[3px] border border-rh-line border-l-[4px] border-l-rh-amber bg-rh-cardAlt px-[20px] py-3 text-[13px] leading-[1.55] text-rh-ink2">
           The Storm Overflows Discharge Reduction Plan covers England only. The {b.riverName} is in Wales, which sets its

@@ -1,0 +1,4 @@
+approve,opcat_id,opcat_name,management_catchment,rbd,outlets,other_companies,river_name,slug,org_id,skip_estuaries,notes
+yes,"3549,3320",Monnow; Trothy; Wye OC,Wye MC,Severn,,,Lower Wye and Monnow,lower-wye-monnow,30b105c6-29d2-44d9-8696-c74b8124adfd,,border river; Welsh name Gwy Isaf a Mynwy: check at approval
+yes,3014,Arrow Lugg and Frome,Wye MC,Severn,,,Lugg and Arrow,lugg-arrow,df5cf787-cec9-4300-98ba-952fcf1cc2f6,,border river; Welsh name Llugwy ac Arwy: check at approval
+yes,"3129,3545,3127",Dee Estuary; Dee Lower Chester Weir to Ceiriog; Worthenbury,Dee,Dee,,,Lower Dee and estuary,lower-dee,6058687b-c63a-4fcd-a11c-64862f2130cc,,border river; Welsh name Dyfrdwy Isaf a'r aber: check at approval

@@ -145,6 +145,16 @@ WELSH_STEPS = {
     "ea-backfill": "backfill_nrw_rain.py",          # their daily rainfall from 2024
 }
 
+# A river in both nations (config "nation": "border", WALES-W5-PLAN.md W5b). Dŵr Cymru's feed and annual
+# returns cover its English sites too, so the overflow steps use the Welsh (Dŵr Cymru) importers for the
+# whole river. The regulators' data differs by side, so those steps run the English importer and then the
+# Welsh one; each pair deletes only its own source's rows (protected areas by source, samples by EA/NRW
+# sampling point, gauges and readings are keyed upserts) and the Welsh boundary step adds its catchments to
+# the outline the English one wrote. Steps with an English source only run the English importer.
+BORDER_BOTH = {"parishes", "water-bodies", "boundary", "winep", "ea-wq-samples", "pa-shellfish", "pa-bathing",
+               "pa-sssi", "pa-nature", "gauges", "ea-backfill"}
+BORDER_WELSH = {"assets", "assign", "edm", "incidents"}
+BORDER_SKIP = {"spill_events"}   # the EA start/stop files don't cover Dŵr Cymru's English sites
 # emergency_overflows has no importer yet (Dart's were loaded ad hoc) — not an orchestrated step.
 # edm_snapshots (live status) comes from the hourly cron (/api/cron/edm-sync), not a load step.
 DEFAULT_SKIP = set()
@@ -207,7 +217,20 @@ def main():
     plan = [s for s in STEPS if (not only or s[0] in only) and s[0] not in skip]
     nation = catchment_config.nation(cfg)
     no_welsh_source = []
-    if nation == "wales":
+    if nation == "border":
+        expanded = []
+        for name, script, verify_sql, label in plan:
+            if name in BORDER_SKIP:
+                no_welsh_source.append(name)
+            elif name in BORDER_WELSH:
+                expanded.append((name, WELSH_STEPS.get(name, script), verify_sql, label))
+            elif name in BORDER_BOTH:
+                expanded.append((name, script, verify_sql, label))
+                expanded.append((name, WELSH_STEPS[name], verify_sql, label))
+            else:
+                expanded.append((name, script, verify_sql, label))
+        plan = expanded
+    elif nation == "wales":
         swapped = []
         for name, script, verify_sql, label in plan:
             if name in WELSH_STEPS:
@@ -220,9 +243,11 @@ def main():
     else:
         plan = [p for p in plan if p[0] not in WALES_ONLY_STEPS]
 
-    print(f"setup-catchment: {cfg['river']} ({cfg_path}){' [Wales]' if nation == 'wales' else ''}")
+    tag = {"wales": " [Wales]", "border": " [England and Wales]"}.get(nation, "")
+    print(f"setup-catchment: {cfg['river']} ({cfg_path}){tag}")
     if no_welsh_source:
-        print(f"  skipped, no Welsh importer yet: {', '.join(no_welsh_source)}")
+        print(f"  skipped, {'no source for a border river' if nation == 'border' else 'no Welsh importer yet'}: "
+              f"{', '.join(no_welsh_source)}")
     print(f"  db: {'(dry run)' if dry else mask(db_url)}")
     for name, script, _, label in plan:
         print(f"  - {name:<13} {script}")

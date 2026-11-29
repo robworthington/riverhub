@@ -107,14 +107,16 @@ def main():
         print(f"-- {desig}: {kept} in the {cfg['river']} bbox ({layer})", file=sys.stderr)
 
     desig_list = ",".join(f"'{d}'" for d in designations)
-    out.append(f"delete from protected_areas where organisation_id = {orgl} and designation in ({desig_list});")
+    out.append(f"delete from protected_areas where organisation_id = {orgl} and designation in ({desig_list}) "
+                "and source like 'nrw-%';")
     # one row per (designation, id): a site split across several features is collected into one
     out.append(f"""insert into protected_areas (organisation_id, designation, source_id, name, sodrp_high_priority,
     geom, attrs, source)
   select {orgl}, designation, source_id, max(name), bool_or(sodrp),
     case when count(*) = 1 then (array_agg(geom))[1] else ST_Multi(ST_CollectionExtract(ST_Collect(geom), 3)) end,
     (array_agg(attrs))[1], 'nrw-' || designation
-  from _pa group by designation, source_id;""")
+  from _pa group by designation, source_id
+  on conflict (organisation_id, designation, source_id) do nothing;""")
     out.append(f"select designation, count(*) from protected_areas where organisation_id = {orgl} "
                f"and designation in ({desig_list}) group by designation order by designation;")
     out.append("commit;")

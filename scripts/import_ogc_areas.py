@@ -87,7 +87,7 @@ def main():
                 f"{'true' if sodrp else 'false'}, "
                 f"ST_SimplifyPreserveTopology(ST_SetSRID(ST_GeomFromGeoJSON('{g}'), 4326), {SIMPLIFY_DEG}));")
     desig_list = ",".join(f"'{d}'" for d in designations)
-    out.append(f"delete from protected_areas where organisation_id = {orgl} and designation in ({desig_list});")
+    out.append(f"delete from protected_areas where organisation_id = {orgl} and source not like 'nrw-%' and designation in ({desig_list});")
     out.append(f"""insert into protected_areas (organisation_id, designation, source_id, name, wfd_wb_id, sodrp_high_priority, geom, source)
   select {orgl}, designation, source_id, max(name), max(wfd_wb_id), bool_or(sodrp), ST_Collect(geom), 'ea-ogc'
   from _og group by designation, source_id;""")
