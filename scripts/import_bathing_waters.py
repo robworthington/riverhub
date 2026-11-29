@@ -16,12 +16,51 @@ Usage:
   docker run --rm -i -e PGPASSWORD="$PGPASSWORD" postgres:16 \
     psql -h "$PGHOST" -U "postgres.$PROJECT_REF" -d postgres -p 5432 -v ON_ERROR_STOP=1 < /tmp/bw.sql
 """
-import json, os, ssl, sys, urllib.request
+import json, os, ssl, sys, time, urllib.error, urllib.request
 
 import catchment_config
 
 _SSL = ssl.create_default_context(); _SSL.check_hostname = False; _SSL.verify_mode = ssl.CERT_NONE
 API = os.environ.get("BW_API", "https://environment.data.gov.uk/doc/bathing-water.json")
+
+
+# The EA's API answers 429 (Too Many Requests) to GitHub's shared runner addresses at times (all three
+# border rivers, 29 Nov 2026, even one at a time), while answering normally elsewhere. So: identify the
+# client plainly (Python's default User-Agent is throttled hardest), pause between pages, and on a 429 or a
+# temporary server error wait (honouring Retry-After) and try again, for up to about seven minutes.
+HEADERS = {"User-Agent": "RiverHub-importer/1.0 (open data loader)", "Accept": "application/json"}
+WAITS = [15, 30, 60, 120, 240]
+
+
+def fetch_json(url):
+    for attempt in range(len(WAITS) + 1):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=180, context=_SSL) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as err:
+            if err.code not in (429, 500, 502, 503, 504) or attempt == len(WAITS):
+                raise
+            try:
+                wait = int(err.headers.get("Retry-After") or WAITS[attempt])
+            except ValueError:
+                wait = WAITS[attempt]
+            wait = min(max(wait, WAITS[attempt]), 300)
+            print(f"-- {err.code} from the bathing-water API; waiting {wait}s (try {attempt + 2} of {len(WAITS) + 1})",
+                  file=sys.stderr)
+            time.sleep(wait)
+
+
+def keep_sql(org, g, wt):
+    """SQL: is bathing water geometry g (water type wt) within its SODRP distance of the river (see main())."""
+    return '' + (
+        '(not exists (select 1 from catchment_boundaries b where b.organisation_id = {org})\n'
+        '     or exists (select 1 from catchment_boundaries b where b.organisation_id = {org}\n'
+        "                and ST_DWithin(b.geom::geography, {g}::geography, (case when {wt} = 'inland' then 5000 else 1000 end) + 150))\n"
+        '     or exists (select 1 from sewage_assets a where a.organisation_id = {org} and a.latitude is not null\n'
+        '                and ST_DWithin(ST_SetSRID(ST_MakePoint(a.longitude, a.latitude), 4326)::geography, {g}::geography,\n'
+        "                               case when {wt} = 'inland' then 5000 else 1000 end)))"
+    ).format(org=org, g=g, wt=wt)
 
 
 def q(v):
@@ -39,13 +78,12 @@ def main():
 
     items, page = [], 0
     while True:
-        url = f"{API}?_pageSize=500&_page={page}"
-        with urllib.request.urlopen(url, timeout=180, context=_SSL) as r:
-            got = json.load(r).get("result", {}).get("items", [])
+        got = fetch_json(f"{API}?_pageSize=500&_page={page}").get("result", {}).get("items", [])
         items += got
         if len(got) < 500:
             break
         page += 1
+        time.sleep(1)
     print(f"-- {len(items)} bathing waters nationally", file=sys.stderr)
 
     rows = []
@@ -70,14 +108,20 @@ def main():
     orgl = q(org) + "::uuid"
     out = [f"-- River Hub: EA designated Bathing Waters for {cfg['river']} (OGL v3). Idempotent.",
            "begin;",
-           f"delete from protected_areas where organisation_id = {orgl} and source not like 'nrw-%' and designation = 'bathing_water';"]
+           f"delete from protected_areas where organisation_id = {orgl} and source not like 'nrw-%' and designation = 'bathing_water';",
+           "create temp table _bw(source_id text, name text, geom geometry, attrs jsonb) on commit drop;"]
     for r in rows:
         geom = f"ST_SetSRID(ST_MakePoint({r['lon']}, {r['lat']}), 4326)"
-        out.append(
-            "insert into protected_areas (organisation_id, designation, source_id, name, "
-            "sodrp_high_priority, geom, attrs, source) values (" +
-            f"{orgl}, 'bathing_water', {q(r['id'])}, {q(r['name'])}, true, {geom}, " +
-            q(json.dumps(r["attrs"])) + "::jsonb, 'ea-bathing-water');")
+        out.append(f"insert into _bw values ({q(r['id'])}, {q(r['name'])}, {geom}, {q(json.dumps(r['attrs']))}::jsonb);")
+    # A bathing water is kept only if it could matter to this river: within its SODRP distance (5 km for an
+    # inland water, 1 km otherwise; sodrp_for_asset) of the river's outline (plus the 150 m the overflows are
+    # taken within) or of one of the river's own overflows. The source is queried by bounding box, which used to
+    # put every beach in the box on the river: Bournemouth's beaches on three rivers, Prestatyn on the lower Dee,
+    # Ludlow (River Teme) on the Lugg. With no outline yet, every bathing water in the box is kept.
+    out.append(f"""insert into protected_areas (organisation_id, designation, source_id, name, sodrp_high_priority, geom, attrs, source)
+  select {orgl}, 'bathing_water', source_id, name, true, geom, attrs, 'ea-bathing-water'
+  from _bw w
+  where {keep_sql(orgl, 'w.geom', "w.attrs->>'water_type'")};""")
     out.append(f"select 'bathing waters in catchment: ' || count(*) from protected_areas "
                f"where organisation_id = {orgl} and designation = 'bathing_water';")
     out.append("commit;")

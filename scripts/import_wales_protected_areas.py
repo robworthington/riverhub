@@ -69,6 +69,16 @@ def geometry_sql(g):
     return f"ST_Multi(ST_CollectionExtract({wc.geojson_sql(simple)}, 3))"
 
 
+
+def keep_sql(org, g, wt):
+    """SQL: is bathing water geometry g (water type wt) within its SODRP distance of the river (see main())."""
+    return ("(not exists (select 1 from catchment_boundaries b where b.organisation_id = {org})"
+            " or exists (select 1 from catchment_boundaries b where b.organisation_id = {org}"
+            " and ST_DWithin(b.geom::geography, {g}::geography, (case when {wt} = 'inland' then 5000 else 1000 end) + 150))"
+            " or exists (select 1 from sewage_assets a where a.organisation_id = {org} and a.latitude is not null"
+            " and ST_DWithin(ST_SetSRID(ST_MakePoint(a.longitude, a.latitude), 4326)::geography, {g}::geography,"
+            " case when {wt} = 'inland' then 5000 else 1000 end)))").format(org=org, g=g, wt=wt)
+
 def main():
     cfg = catchment_config.load()
     org = cfg["org_id"]
@@ -109,6 +119,11 @@ def main():
     desig_list = ",".join(f"'{d}'" for d in designations)
     out.append(f"delete from protected_areas where organisation_id = {orgl} and designation in ({desig_list}) "
                 "and source like 'nrw-%';")
+    # A bathing water is kept only if it could matter to this river: within its SODRP distance (5 km for an
+    # inland water, 1 km otherwise; sodrp_for_asset) of the river's outline (plus the 150 m the overflows are
+    # taken within) or of one of the river's own overflows. The source is queried by bounding box, which used to
+    # put every beach in the box on the river: Bournemouth's beaches on three rivers, Prestatyn on the lower Dee,
+    # Ludlow (River Teme) on the Lugg. With no outline yet, every bathing water in the box is kept.
     # one row per (designation, id): a site split across several features is collected into one
     out.append(f"""insert into protected_areas (organisation_id, designation, source_id, name, sodrp_high_priority,
     geom, attrs, source)
@@ -116,6 +131,7 @@ def main():
     case when count(*) = 1 then (array_agg(geom))[1] else ST_Multi(ST_CollectionExtract(ST_Collect(geom), 3)) end,
     (array_agg(attrs))[1], 'nrw-' || designation
   from _pa group by designation, source_id
+  having bool_and(designation <> 'bathing_water') or bool_or({keep_sql(orgl, '_pa.geom', "_pa.attrs->>'water_type'")})
   on conflict (organisation_id, designation, source_id) do nothing;""")
     out.append(f"select designation, count(*) from protected_areas where organisation_id = {orgl} "
                f"and designation in ({desig_list}) group by designation order by designation;")
