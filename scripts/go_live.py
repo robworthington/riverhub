@@ -104,7 +104,7 @@ def check(db, slug):
         problems.append(f"no live readings in the last {FEED_HOURS} hours from {fed} overflows on a feed")
     elif fed and reading < fed * 0.5:
         warnings.append(f"only {reading} of {fed} overflows on a feed reported in the last {FEED_HOURS} hours")
-    if nation == "wales" and not name_cy:
+    if nation in ("wales", "border") and not name_cy:
         warnings.append("Welsh river with no Welsh name (river_name_cy)")
     if live:
         warnings.append("already live (refreshed anyway)")

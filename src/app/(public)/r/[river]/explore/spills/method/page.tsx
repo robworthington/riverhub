@@ -115,6 +115,14 @@ export default async function MethodPage() {
       {/* Part 1 — the rules that apply */}
       <section className="space-y-3">
         <h2 className="text-[18px] font-bold text-rh-ink">Part 1 · The rules that apply</h2>
+        {b.nation === "border" && (
+          <p className="max-w-[820px] rounded-[3px] border border-rh-line border-l-[4px] border-l-rh-amber bg-rh-cardAlt px-[20px] py-3 text-[13px] leading-[1.55] text-rh-ink2">
+            These are England&rsquo;s rules, which apply to the overflows on the English side of the {b.riverName}. The
+            river crosses into Wales, where the regulator is Natural Resources Wales, the improvement programme is the
+            National Environment Programme (NEP), and Wales sets its own storm overflow targets and investigation
+            rules. The counting method and River Hub&rsquo;s classifications in Part 2 are the same in both countries.
+          </p>
+        )}
         {b.nation === "wales" && (
           <p className="max-w-[820px] rounded-[3px] border border-rh-line border-l-[4px] border-l-rh-amber bg-rh-cardAlt px-[20px] py-3 text-[13px] leading-[1.55] text-rh-ink2">
             These are England&rsquo;s rules. The {b.riverName} is in Wales, where the regulator is Natural Resources

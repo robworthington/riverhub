@@ -64,7 +64,7 @@ def main():
         out.append(
             "insert into _sf values (" + q(str(p.get("sfw_id"))) + "," + q(p.get("sfw_name")) +
             ",ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON('" + g + "')," + str(SRID_SRC) + "),4326));")
-    out.append(f"delete from protected_areas where organisation_id = {orgl} and designation = 'shellfish_pa';")
+    out.append(f"delete from protected_areas where organisation_id = {orgl} and source not like 'nrw-%' and designation = 'shellfish_pa';")
     out.append(f"""insert into protected_areas (organisation_id, designation, source_id, name, geom, source)
   select {orgl}, 'shellfish_pa', source_id, name, geom, 'ea-wfd-shellfish'
   from _sf
