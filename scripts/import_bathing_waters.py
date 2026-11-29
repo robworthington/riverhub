@@ -16,12 +16,39 @@ Usage:
   docker run --rm -i -e PGPASSWORD="$PGPASSWORD" postgres:16 \
     psql -h "$PGHOST" -U "postgres.$PROJECT_REF" -d postgres -p 5432 -v ON_ERROR_STOP=1 < /tmp/bw.sql
 """
-import json, os, ssl, sys, urllib.request
+import json, os, ssl, sys, time, urllib.error, urllib.request
 
 import catchment_config
 
 _SSL = ssl.create_default_context(); _SSL.check_hostname = False; _SSL.verify_mode = ssl.CERT_NONE
 API = os.environ.get("BW_API", "https://environment.data.gov.uk/doc/bathing-water.json")
+
+
+# The EA's API answers 429 (Too Many Requests) to GitHub's shared runner addresses at times (all three
+# border rivers, 29 Nov 2026, even one at a time), while answering normally elsewhere. So: identify the
+# client plainly (Python's default User-Agent is throttled hardest), pause between pages, and on a 429 or a
+# temporary server error wait (honouring Retry-After) and try again, for up to about seven minutes.
+HEADERS = {"User-Agent": "RiverHub-importer/1.0 (open data loader)", "Accept": "application/json"}
+WAITS = [15, 30, 60, 120, 240]
+
+
+def fetch_json(url):
+    for attempt in range(len(WAITS) + 1):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=180, context=_SSL) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as err:
+            if err.code not in (429, 500, 502, 503, 504) or attempt == len(WAITS):
+                raise
+            try:
+                wait = int(err.headers.get("Retry-After") or WAITS[attempt])
+            except ValueError:
+                wait = WAITS[attempt]
+            wait = min(max(wait, WAITS[attempt]), 300)
+            print(f"-- {err.code} from the bathing-water API; waiting {wait}s (try {attempt + 2} of {len(WAITS) + 1})",
+                  file=sys.stderr)
+            time.sleep(wait)
 
 
 def q(v):
@@ -39,13 +66,12 @@ def main():
 
     items, page = [], 0
     while True:
-        url = f"{API}?_pageSize=500&_page={page}"
-        with urllib.request.urlopen(url, timeout=180, context=_SSL) as r:
-            got = json.load(r).get("result", {}).get("items", [])
+        got = fetch_json(f"{API}?_pageSize=500&_page={page}").get("result", {}).get("items", [])
         items += got
         if len(got) < 500:
             break
         page += 1
+        time.sleep(1)
     print(f"-- {len(items)} bathing waters nationally", file=sys.stderr)
 
     rows = []
