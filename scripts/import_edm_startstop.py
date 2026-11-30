@@ -77,10 +77,20 @@ def feed_ids(cfg):
     casing generalisation as src/lib/edm/sync.ts and import_catchment.py (NATIONAL-ONBOARDING.md §8)."""
     feed = cfg["company"]["edm_feed"]
     s, w, n, e = cfg["geo"]["bbox"]
-    url = feed + "?" + urllib.parse.urlencode(
-        {"where": "1=1", "outFields": "*", "returnGeometry": "false", "f": "json"})
-    with urllib.request.urlopen(url, timeout=120, context=_SSL) as r:
-        feats = json.load(r).get("features", [])
+    # page through: feeds cap a query at maxRecordCount (Anglian 1,000 of 1,439), and a single call
+    # silently dropped every outlet past the cap.
+    feats, offset = [], 0
+    while True:
+        url = feed + "?" + urllib.parse.urlencode(
+            {"where": "1=1", "outFields": "*", "returnGeometry": "false", "orderByFields": "ObjectId",
+             "resultOffset": offset, "resultRecordCount": 1000, "f": "json"})
+        with urllib.request.urlopen(url, timeout=120, context=_SSL) as r:
+            d = json.load(r)
+        page = d.get("features", [])
+        feats += page
+        if not page or not d.get("exceededTransferLimit"):
+            break
+        offset += len(page)
     ids = set()
     for f in feats:
         a = {k.lower(): v for k, v in f["attributes"].items()}
@@ -90,6 +100,27 @@ def feed_ids(cfg):
         if s <= lat <= n and w <= lon <= e:
             ids.add(_s(a.get("id")))
     return ids
+
+
+# Column-name drift across the EA files: Anglian 2024 uses "New UnqiueID" (sic) / "Start" / "Stop".
+ID_COLS = ("Unique ID", "New UnqiueID", "New UniqueID", "UniqueID")
+START_COLS = ("Discharge Start (GMT)", "Discharge Strat (GMT)", "Start")   # Thames 2024: "Strat"
+END_COLS = ("Discharge End (GMT)", "Discharge Stop (GMT)", "Stop", "End")
+
+
+def _first(col, names):
+    for n in names:
+        if n in col:
+            return col[n]
+    return None
+
+
+def norm_ts(v):
+    """ISO-ish timestamp string; Anglian 2026 Jan-Apr writes dates as 2026/01/15T19:15:00.000Z."""
+    v = _s(v)
+    if len(v) >= 10 and v[4] == "/" and v[7] == "/":
+        v = v[:4] + "-" + v[5:7] + "-" + v[8:]
+    return v
 
 
 def combine(d, t):
@@ -141,24 +172,21 @@ def read_rows(name, fh, ids):
     matched_any = False
     for header, rows in _tables(name, fh):
         col = {h: i for i, h in enumerate(header)}
-        ci = col.get("Unique ID")
+        ci = _first(col, ID_COLS)
         if ci is None:
             continue
-        # Thames 2024 misspells the start column "Discharge Strat (GMT)"
-        cs = col.get("Discharge Start (GMT)", col.get("Discharge Strat (GMT)"))
+        cs = _first(col, START_COLS)
         if cs is not None:                           # (B) EA detailed start/stop (ISO-8601 UTC)
             matched_any = True
-            ce = col.get("Discharge End (GMT)")
-            if ce is None:
-                ce = col.get("Discharge Stop (GMT)")  # column name drifts End<->Stop across years
+            ce = _first(col, END_COLS)
             for row in rows:
                 uid = _s(row[ci])
                 if uid not in ids:
                     continue
-                start = _s(row[cs])
+                start = norm_ts(row[cs])
                 if not start:
                     continue
-                end = _s(row[ce]) if ce is not None else ""
+                end = norm_ts(row[ce]) if ce is not None else ""
                 out.append((uid, start, end or None))
         elif "Discharge Start Date" in col:          # (A) SWW workbook (separate date + time columns)
             matched_any = True
@@ -174,7 +202,9 @@ def read_rows(name, fh, ids):
                 end = combine(row[ced], row[cet] if cet is not None else None) if ced is not None else None
                 out.append((uid, start, end))
     if not matched_any:
-        raise SystemExit(f"{name}: no recognised start/stop sheet (need 'Unique ID' + a Discharge Start column)")
+        # one unrecognised file used to abort the whole step, losing every other year's events
+        print(f"-- {name}: no recognised start/stop sheet (need a Unique ID + Discharge Start column); "
+              f"skipping this file", file=sys.stderr)
     return out
 
 
