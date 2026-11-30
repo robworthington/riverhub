@@ -108,7 +108,7 @@ def fetch_outlets(cfg):
     # Paged: a feed can hold more outlets than one page (Southern: 1,004 at 1,000 a page).
     meta = get(re.sub(r"/query/?$", "", cfg["feed"]), {"f": "json"})
     oid = meta.get("objectIdField") or "OBJECTID"   # SWW: ObjectId; NSOH: OBJECTID
-    out, offset = [], 0
+    out, offset, seen = [], 0, set()
     while True:
         d = get(cfg["feed"], {
             "where": "1=1",
@@ -121,6 +121,11 @@ def fetch_outlets(cfg):
             a = {k.lower(): v for k, v in f["attributes"].items()}
             if a.get("longitude") is None or a.get("latitude") is None:
                 continue
+            # a feed can list the same outlet twice (Anglian AWS00528, 30 Nov 2026); a repeated id makes
+            # the upsert touch one row twice, which aborts the whole asset step for that river
+            if a["id"] in seen:
+                continue
+            seen.add(a["id"])
             out.append((a["id"], a.get("receivingwatercourse"), a.get("status"),
                         a["longitude"], a["latitude"]))
         offset += len(feats)
