@@ -1,0 +1,39 @@
+{
+  "name": "middle-level",
+  "river": "Middle Level",
+  "org_id": "98e3353c-4ac9-4703-9e5d-e5b8b147fff8",
+  "county": "Huntingdonshire",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105033043140",
+      "GB205033000050"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.337,
+      -0.36,
+      52.715,
+      0.363
+    ],
+    "centre": [
+      52.5258,
+      0.0014
+    ],
+    "radius_km": 33
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Middle Level import: EDM + WFD C2 \u2014 2 river WBs contained in operational catchment opcat 3313 (Middle Level); estuaries none; auto-derived by gen_catchment_config.py"
+}

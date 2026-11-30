@@ -1,0 +1,47 @@
+{
+  "name": "wensum",
+  "river": "River Wensum",
+  "org_id": "d486dd23-9976-4e5b-bfa9-4a8579bc0d61",
+  "county": "Breckland",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105034051000",
+      "GB105034051020",
+      "GB105034051050",
+      "GB105034051070",
+      "GB105034051111",
+      "GB105034051120",
+      "GB105034055850",
+      "GB105034055860",
+      "GB105034055870",
+      "GB105034055881"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.627,
+      0.596,
+      52.917,
+      1.269
+    ],
+    "centre": [
+      52.7721,
+      0.9325
+    ],
+    "radius_km": 28
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Wensum import: EDM + WFD C2 \u2014 10 river WBs contained in operational catchment opcat 3527 (Wensum); estuaries none; auto-derived by gen_catchment_config.py"
+}

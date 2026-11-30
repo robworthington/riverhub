@@ -1,0 +1,42 @@
+{
+  "name": "blackwater-essex",
+  "river": "River Blackwater (Essex)",
+  "org_id": "70138da7-48a8-4f1f-8cf9-92c86216f15e",
+  "county": "Braintree",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105037033800",
+      "GB105037033870",
+      "GB105037041140",
+      "GB105037041160",
+      "GB105037041180"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.639,
+      0.262,
+      52.06,
+      1.017
+    ],
+    "centre": [
+      51.8498,
+      0.6395
+    ],
+    "radius_km": 35
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Blackwater (Essex) import: EDM + WFD C2 \u2014 5 river WBs contained in operational catchment opcat 3034 (Blackwater); estuaries none; auto-derived by gen_catchment_config.py"
+}

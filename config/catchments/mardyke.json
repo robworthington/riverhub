@@ -1,0 +1,40 @@
+{
+  "name": "mardyke",
+  "river": "Mardyke",
+  "org_id": "577634b3-d53a-4cb6-9059-3a4d8588f8f1",
+  "county": "Thurrock",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB106037028070",
+      "GB106037028080",
+      "GB106037028200"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.439,
+      0.213,
+      51.615,
+      0.658
+    ],
+    "centre": [
+      51.5267,
+      0.4357
+    ],
+    "radius_km": 19
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Mardyke import: EDM + WFD C2 \u2014 3 river WBs contained in operational catchment opcat 3297 (Mardyke); estuaries none; auto-derived by gen_catchment_config.py"
+}

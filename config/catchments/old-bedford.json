@@ -1,0 +1,41 @@
+{
+  "name": "old-bedford",
+  "river": "Old Bedford River",
+  "org_id": "c7a56592-7ef4-4918-8f2e-a57e00bbc8cf",
+  "county": "Fenland",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB205033000010",
+      "GB205033000020",
+      "GB205033000030",
+      "GB205033000060"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.341,
+      -0.106,
+      52.601,
+      0.353
+    ],
+    "centre": [
+      52.4711,
+      0.1236
+    ],
+    "radius_km": 22
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Old Bedford River import: EDM + WFD C2 \u2014 4 river WBs contained in operational catchment opcat 3347 (Old Bedford); estuaries none; auto-derived by gen_catchment_config.py"
+}

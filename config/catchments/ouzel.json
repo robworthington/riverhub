@@ -1,0 +1,51 @@
+{
+  "name": "ouzel",
+  "river": "River Ouzel",
+  "org_id": "8c13394d-354a-43bc-8a4c-ce83e48fdf8e",
+  "county": "Central Bedfordshire",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105033030490",
+      "GB105033030500",
+      "GB105033030520",
+      "GB105033030530",
+      "GB105033030540",
+      "GB105033037630",
+      "GB105033037830",
+      "GB105033037840",
+      "GB105033037900",
+      "GB105033037930",
+      "GB105033037971",
+      "GB105033037972",
+      "GB105033038000",
+      "GB105033038070"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.8,
+      -0.849,
+      52.149,
+      -0.48
+    ],
+    "centre": [
+      51.9748,
+      -0.6646
+    ],
+    "radius_km": 24
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Ouzel import: EDM + WFD C2 \u2014 14 river WBs contained in operational catchment opcat 3349 (Ouzel and Milton Keynes); estuaries none; auto-derived by gen_catchment_config.py"
+}

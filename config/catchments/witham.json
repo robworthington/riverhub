@@ -1,0 +1,84 @@
+{
+  "name": "witham",
+  "river": "River Witham",
+  "org_id": "bf51d264-b4d9-4675-8d2f-5ae121c93ddf",
+  "county": "North Kesteven",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105030051560",
+      "GB105030051570",
+      "GB105030051580",
+      "GB105030051590",
+      "GB105030056110",
+      "GB105030056120",
+      "GB105030056140",
+      "GB105030056160",
+      "GB105030056175",
+      "GB105030056180",
+      "GB105030056210",
+      "GB105030056225",
+      "GB105030056230",
+      "GB105030056235",
+      "GB105030056260",
+      "GB105030056670",
+      "GB105030056700",
+      "GB105030056710",
+      "GB105030056720",
+      "GB105030056730",
+      "GB105030056740",
+      "GB105030056750",
+      "GB105030056770",
+      "GB105030056780",
+      "GB105030062190",
+      "GB105030062200",
+      "GB105030062210",
+      "GB105030062230",
+      "GB105030062240",
+      "GB105030062250",
+      "GB105030062260",
+      "GB105030062290",
+      "GB105030062320",
+      "GB105030062330",
+      "GB105030062340",
+      "GB105030062360",
+      "GB105030062370",
+      "GB105030062380",
+      "GB105030062390",
+      "GB105030062415",
+      "GB105030062440",
+      "GB105030062450",
+      "GB105030062460",
+      "GB105030062480",
+      "GB105030062490",
+      "GB205030062425",
+      "GB205030062426"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.714,
+      -0.83,
+      53.431,
+      0.013
+    ],
+    "centre": [
+      53.0726,
+      -0.4083
+    ],
+    "radius_km": 49
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Witham import: EDM + WFD C2 \u2014 47 river WBs contained in operational catchment opcat 3288,3508 (Lower Witham + Upper Witham); estuaries none; auto-derived by gen_catchment_config.py"
+}

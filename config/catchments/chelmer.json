@@ -1,0 +1,56 @@
+{
+  "name": "chelmer",
+  "river": "River Chelmer",
+  "org_id": "9f74d4fb-436f-4418-8e68-c861a0fcac11",
+  "county": "Chelmsford",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105037028630",
+      "GB105037028640",
+      "GB105037028650",
+      "GB105037028660",
+      "GB105037028670",
+      "GB105037028680",
+      "GB105037028690",
+      "GB105037028720",
+      "GB105037033530",
+      "GB105037033540",
+      "GB105037033650",
+      "GB105037033840",
+      "GB105037033890",
+      "GB105037033900",
+      "GB105037033910",
+      "GB105037033940",
+      "GB105037033950",
+      "GB105037041190",
+      "GB105037041220"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.582,
+      0.249,
+      52.01,
+      0.712
+    ],
+    "centre": [
+      51.7956,
+      0.4803
+    ],
+    "radius_km": 29
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Chelmer import: EDM + WFD C2 \u2014 19 river WBs contained in operational catchment opcat 3077 (Chelmer); estuaries none; auto-derived by gen_catchment_config.py"
+}

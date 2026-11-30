@@ -1,0 +1,49 @@
+{
+  "name": "gipping",
+  "river": "River Gipping",
+  "org_id": "0b6d6cb9-607b-4868-82dd-0dd9ea0a29f3",
+  "county": "Mid Suffolk",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105035040310",
+      "GB105035040350",
+      "GB105035040440",
+      "GB105035046080",
+      "GB105035046100",
+      "GB105035046110",
+      "GB105035046130",
+      "GB105035046150",
+      "GB105035046170",
+      "GB105035046180",
+      "GB105035046190",
+      "GB105035046280"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.921,
+      0.814,
+      52.27,
+      1.394
+    ],
+    "centre": [
+      52.0951,
+      1.1035
+    ],
+    "radius_km": 28
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Gipping import: EDM + WFD C2 \u2014 12 river WBs contained in operational catchment opcat 3199 (Gipping); estuaries none; auto-derived by gen_catchment_config.py"
+}

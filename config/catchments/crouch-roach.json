@@ -1,0 +1,45 @@
+{
+  "name": "crouch-roach",
+  "river": "Rivers Crouch and Roach",
+  "org_id": "6a27e6bd-02d0-4658-bdd2-2a6b2a39a2b3",
+  "county": "Rochford",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105037028500",
+      "GB105037028540",
+      "GB105037028550",
+      "GB105037028560",
+      "GB105037028730",
+      "GB105037028741",
+      "GB105037028742",
+      "GB105037028743"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.499,
+      0.358,
+      51.709,
+      0.976
+    ],
+    "centre": [
+      51.6041,
+      0.6671
+    ],
+    "radius_km": 25
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Rivers Crouch and Roach import: EDM + WFD C2 \u2014 8 river WBs contained in operational catchment opcat 3118 (Crouch and Roach); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -63,6 +63,13 @@ COMPANIES = {
         "edm_feed": "https://services2.arcgis.com/g6o32ZDQ33GpCIu3/arcgis/rest/services/Thames_Water_Storm_Overflow_Activity_(Production)_view/FeatureServer/0/query",
         "annual_sheet_match": "Thames Water",
     },
+    # NSOH standard PascalCase schema (objectIdField "ObjectId"), ids AWS#####, ~1,439 outlets, LastUpdated
+    # is a per-reading heartbeat. CC BY 4.0 (item 333c5c0600f94757b134b276ac4ad8b0, Nov 2026).
+    "anglian": {
+        "name": "Anglian Water",
+        "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+        "annual_sheet_match": "Anglian Water",
+    },
 }
 # TraC opcats that are genuine estuaries/rias but whose name does not end in "Estuary".
 RIA_NAMES = {"Carrick Roads"}

@@ -1,0 +1,94 @@
+{
+  "name": "great-ouse",
+  "river": "River Great Ouse",
+  "org_id": "8ca63584-e49d-4baa-b0f3-62de11787724",
+  "county": "Huntingdonshire",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105033030550",
+      "GB105033030570",
+      "GB105033030580",
+      "GB105033037850",
+      "GB105033037860",
+      "GB105033037870",
+      "GB105033037880",
+      "GB105033037890",
+      "GB105033037910",
+      "GB105033037920",
+      "GB105033037940",
+      "GB105033037950",
+      "GB105033037960",
+      "GB105033037980",
+      "GB105033037990",
+      "GB105033038010",
+      "GB105033038040",
+      "GB105033038050",
+      "GB105033038090",
+      "GB105033038110",
+      "GB105033038140",
+      "GB105033038160",
+      "GB105033038180",
+      "GB105033038190",
+      "GB105033038200",
+      "GB105033038210",
+      "GB105033038220",
+      "GB105033038230",
+      "GB105033038240",
+      "GB105033038250",
+      "GB105033038260",
+      "GB105033038270",
+      "GB105033038280",
+      "GB105033042730",
+      "GB105033042740",
+      "GB105033042770",
+      "GB105033042790",
+      "GB105033042800",
+      "GB105033042810",
+      "GB105033042820",
+      "GB105033042830",
+      "GB105033042870",
+      "GB105033042960",
+      "GB105033042980",
+      "GB105033043210",
+      "GB105033043220",
+      "GB105033043230",
+      "GB105033043240",
+      "GB105033043250",
+      "GB105033043260",
+      "GB105033043270",
+      "GB105033043310",
+      "GB105033047921",
+      "GB105033047923"
+    ],
+    "estuary_opcat_ids": [
+      3208
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3208
+  },
+  "geo": {
+    "bbox": [
+      51.867,
+      -1.281,
+      52.842,
+      0.413
+    ],
+    "centre": [
+      52.3546,
+      -0.434
+    ],
+    "radius_km": 79
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Great Ouse import: EDM + WFD C2 \u2014 54 river WBs contained in operational catchment opcat 3491,3273,3028 (Upper Great Ouse + Lower Great Ouse + Bedford Great Ouse); estuaries Great Ouse (3208); auto-derived by gen_catchment_config.py"
+}

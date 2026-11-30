@@ -1,0 +1,57 @@
+{
+  "name": "northern-becks",
+  "river": "Northern Becks",
+  "org_id": "6520710e-0288-4fe9-b465-22a5bc74f6a0",
+  "county": "East Lindsey",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104029061955",
+      "GB104029061980",
+      "GB104029061990",
+      "GB104029062000",
+      "GB104029062010",
+      "GB104029062030",
+      "GB104029062040",
+      "GB104029062060",
+      "GB104029062100",
+      "GB104029062110",
+      "GB104029062140",
+      "GB104029062150",
+      "GB104029062162",
+      "GB104029062165",
+      "GB104029062168",
+      "GB104029067530",
+      "GB104029067540",
+      "GB104029067575",
+      "GB104029067605",
+      "GB104029067655"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.287,
+      -0.516,
+      53.726,
+      0.203
+    ],
+    "centre": [
+      53.5069,
+      -0.1565
+    ],
+    "radius_km": 35
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Northern Becks import: EDM + WFD C2 \u2014 20 river WBs contained in operational catchment opcat 3338 (Northern Becks); estuaries none; auto-derived by gen_catchment_config.py"
+}

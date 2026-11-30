@@ -1,0 +1,49 @@
+{
+  "name": "lark",
+  "river": "River Lark",
+  "org_id": "399ad5de-ba3a-45a1-b1f2-4f10b4751a9a",
+  "county": "West Suffolk",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105033042920",
+      "GB105033042930",
+      "GB105033042940",
+      "GB105033042950",
+      "GB105033042970",
+      "GB105033042990",
+      "GB105033043000",
+      "GB105033043010",
+      "GB105033043020",
+      "GB105033043030",
+      "GB105033043051",
+      "GB105033043052"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.127,
+      0.396,
+      52.375,
+      0.822
+    ],
+    "centre": [
+      52.2512,
+      0.6091
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Lark import: EDM + WFD C2 \u2014 12 river WBs contained in operational catchment opcat 3249 (Lark); estuaries none; auto-derived by gen_catchment_config.py"
+}

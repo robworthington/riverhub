@@ -1,0 +1,71 @@
+{
+  "name": "welland",
+  "river": "River Welland",
+  "org_id": "b49fcb1f-c6a1-486a-a8ba-d025c4708c68",
+  "county": "South Holland",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105031045600",
+      "GB105031045610",
+      "GB105031045620",
+      "GB105031045630",
+      "GB105031045640",
+      "GB105031050420",
+      "GB105031050430",
+      "GB105031050440",
+      "GB105031050450",
+      "GB105031050460",
+      "GB105031050480",
+      "GB105031050490",
+      "GB105031050500",
+      "GB105031050510",
+      "GB105031050520",
+      "GB105031050530",
+      "GB105031050550",
+      "GB105031050560",
+      "GB105031050580",
+      "GB105031050595",
+      "GB105031050600",
+      "GB105031050610",
+      "GB105031050650",
+      "GB105031050720",
+      "GB105031050770",
+      "GB105031055480",
+      "GB105031055510",
+      "GB205031050595",
+      "GB205031050685",
+      "GB205031050705",
+      "GB205031050755",
+      "GB205031055495",
+      "GB205031055525",
+      "GB205031055535"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.422,
+      -1.086,
+      52.946,
+      0.203
+    ],
+    "centre": [
+      52.6838,
+      -0.4415
+    ],
+    "radius_km": 53
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Welland import: EDM + WFD C2 \u2014 34 river WBs contained in operational catchment opcat 3506,3286,3203 (Upper Welland + Lower Welland + Glens); estuaries none; auto-derived by gen_catchment_config.py"
+}

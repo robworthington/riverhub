@@ -1,0 +1,54 @@
+{
+  "name": "yare",
+  "river": "River Yare",
+  "org_id": "1598c14c-c710-4d38-b36a-8231d1415584",
+  "county": "South Norfolk",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105034045720",
+      "GB105034045730",
+      "GB105034050950",
+      "GB105034051180",
+      "GB105034051190",
+      "GB105034051200",
+      "GB105034051210",
+      "GB105034051230",
+      "GB105034051240",
+      "GB105034051260",
+      "GB105034051270",
+      "GB105034051281",
+      "GB105034051282",
+      "GB105034051290",
+      "GB105034051310",
+      "GB105034051370",
+      "GB105034055882"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.427,
+      0.816,
+      52.688,
+      1.566
+    ],
+    "centre": [
+      52.5578,
+      1.191
+    ],
+    "radius_km": 30
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Yare import: EDM + WFD C2 \u2014 17 river WBs contained in operational catchment opcat 3553 (Yare); estuaries none; auto-derived by gen_catchment_config.py"
+}

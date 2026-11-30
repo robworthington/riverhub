@@ -1,0 +1,55 @@
+{
+  "name": "waveney",
+  "river": "River Waveney",
+  "org_id": "394a48a9-ca63-4699-b5bb-75d50fa2deed",
+  "county": "South Norfolk",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105034045650",
+      "GB105034045660",
+      "GB105034045670",
+      "GB105034045690",
+      "GB105034045710",
+      "GB105034045741",
+      "GB105034045750",
+      "GB105034045780",
+      "GB105034045810",
+      "GB105034045820",
+      "GB105034045830",
+      "GB105034045840",
+      "GB105034045850",
+      "GB105034045880",
+      "GB105034045901",
+      "GB105034045902",
+      "GB105034045903",
+      "GB105034045930"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.217,
+      0.947,
+      52.624,
+      1.775
+    ],
+    "centre": [
+      52.4203,
+      1.3609
+    ],
+    "radius_km": 37
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Waveney import: EDM + WFD C2 \u2014 18 river WBs contained in operational catchment opcat 3518 (Waveney); estuaries none; auto-derived by gen_catchment_config.py"
+}

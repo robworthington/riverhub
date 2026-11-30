@@ -1,0 +1,39 @@
+{
+  "name": "east-west-fens",
+  "river": "East and West Fens",
+  "org_id": "3b0735d3-09e6-4391-ad01-d4fbb360d016",
+  "county": "East Lindsey",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB205030056405",
+      "GB205030056465"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.919,
+      -0.21,
+      53.201,
+      0.33
+    ],
+    "centre": [
+      53.0599,
+      0.0601
+    ],
+    "radius_km": 24
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "East and West Fens import: EDM + WFD C2 \u2014 2 river WBs contained in operational catchment opcat 3156 (East and West Fens); estuaries none; auto-derived by gen_catchment_config.py"
+}
