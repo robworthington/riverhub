@@ -134,6 +134,8 @@ WELSH_STEPS = {
     "assets": "import_dcww_assets.py",              # Dŵr Cymru's live feed (needs the outline first)
     "assign": "assign_wales_assets.py",
     "edm": "import_wales_edm.py",                   # Dŵr Cymru's annual returns, 2022–2025
+    # Dŵr Cymru's published start/stop event files (needs DCWW_STARTSTOP_DIR; no files = clean no-op)
+    "spill_events": "import_dcww_startstop.py",
     "winep": "import_nep.py",                       # NRW's National Environment Programme (PR24)
     "ea-wq-samples": "import_nrw_wq_samples.py",    # NRW's Open Water Quality Archive (needs NRW_WQ_DIR)
     # NRW's designated sites, bathing and shellfish waters: one script, told the step by SETUP_STEP
@@ -153,8 +155,9 @@ WELSH_STEPS = {
 # the outline the English one wrote. Steps with an English source only run the English importer.
 BORDER_BOTH = {"parishes", "water-bodies", "boundary", "winep", "ea-wq-samples", "pa-shellfish", "pa-bathing",
                "pa-sssi", "pa-nature", "gauges", "ea-backfill"}
-BORDER_WELSH = {"assets", "assign", "edm", "incidents"}
-BORDER_SKIP = {"spill_events"}   # the EA start/stop files don't cover Dŵr Cymru's English sites
+# spill_events: Dŵr Cymru's own start/stop files cover its English sites too (the EA ones don't)
+BORDER_WELSH = {"assets", "assign", "edm", "incidents", "spill_events"}
+BORDER_SKIP = set()
 # emergency_overflows has no importer yet (Dart's were loaded ad hoc) — not an orchestrated step.
 # edm_snapshots (live status) comes from the hourly cron (/api/cron/edm-sync), not a load step.
 DEFAULT_SKIP = set()
