@@ -31,6 +31,9 @@ get "$base/edm-startstop-2026-to-sept.zip" "$DIR/edm-startstop/2026 Year to Sept
 for f in 2020-21 2022-23 2024-nrw 2024-ea 2025; do
   get "$base/dcww-startstop-$f.xlsx" "$DIR/edm-startstop/dcww-startstop-$f.xlsx"
 done
+# DCWW's full 2024 storm overflow annual return (resubmission): holds the rows for permits surrendered
+# part-way through 2024, which the EDM_2024 map layer leaves out (wales_common.surrendered_rows)
+get "$base/dcww-annual-2024-so.xlsx" "$DIR/edm-startstop/dcww-annual-2024-so.xlsx"
 get "$base/pr24-winep-national-dataset.xlsx" "$DIR/winep.xlsx"
 get "$base/oa2021.csv" "$DIR/cache/oa2021.csv"
 get "$base/nrw-incidents.xlsx" "$DIR/nrw-incidents.xlsx"

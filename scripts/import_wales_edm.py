@@ -22,6 +22,13 @@ def num(v):
         return "null"
 
 
+def fnum(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def main():
     cfg = catchment_config.load()
     s, w, n, e = cfg["geo"]["bbox"]
@@ -46,6 +53,21 @@ def main():
             key = (dcww_id, yr)
             if key not in best or (shared, -d) > best[key][0]:
                 best[key] = ((shared, -d), r)
+        # add back permits surrendered part-way through the year (consolidations); see wales_common
+        extra = wc.surrendered_rows(yr)
+        cap = 367 if yr % 4 == 0 else 366
+        topped = 0
+        for key, (rank, r) in best.items():
+            adds = extra.get(str(r.get("permit") or "").strip(), [])
+            if not adds:
+                continue
+            r = dict(r)
+            r["counted"] = min(cap, (fnum(r["counted"]) or 0) + sum(fnum(x[1]) or 0 for x in adds))
+            r["duration"] = (fnum(r["duration"]) or 0) + sum(fnum(x[2]) or 0 for x in adds)
+            best[key] = (rank, r)
+            topped += 1
+        if extra:
+            print(f"-- {yr}: added surrendered-permit spills to {topped} outlets", file=sys.stderr)
         for (dcww_id, _), (_, r) in best.items():
             out.append(f"insert into _edm values ({wc.q(dcww_id)}, {yr}, {num(r['counted'])}, {num(r['duration'])}, "
                        f"{num(r['pct'])}, {wc.q(r['site'])});")

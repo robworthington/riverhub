@@ -7,7 +7,7 @@ Shared helpers for the Welsh importers (WALES-ROLLOUT-PLAN.md §5). Standard lib
   match_points(a, b)     pair each point in `a` with the best point in `b` within a radius, preferring
                          a shared word in the names (Dŵr Cymru's live feed carries no permit number)
 """
-import json
+import os, json
 import math
 import re
 import sys
@@ -272,3 +272,58 @@ def nrw_daily_rainfall(measure_id, start, end):
     today = dt.datetime.utcnow().date().isoformat()
     return {d: round(v, 1) for d, v in totals.items()
             if start <= d <= end and (counts[d] >= 87 or d == today)}
+
+
+# Permits consolidated part-way through a year. In 2024 DCWW moved ~150 overflows onto new consolidated
+# permits and reported each one twice: the surrendered permit (Jan to the switch date) and the new one
+# (after it). The EDM_2024 map layer carries only the new permit's row, so on its own it undercounts
+# those overflows (Beulah WwTW: layer 55, true 211 + 55 = 266). The full return spreadsheet has both rows.
+# A pair shares "Water company's asset ID" and the old permit's surrender date is the day before the new
+# permit's EDM effective date (the asset ID alone is not enough: Boncath and Clarbeston Road share one).
+# Files: dcww-annual-<year>*.xlsx in DCWW_ANNUAL_DIR, else EDM_STARTSTOP_DIR (CI), else ~/dcww-startstop.
+def surrendered_rows(year):
+    """{new_permit: [(old_permit, counted, duration_hrs)]} for permits consolidated in `year`.
+    Empty if there is no spreadsheet for that year."""
+    import datetime as _dt
+    import glob as _glob
+    from openpyxl import load_workbook
+    folder = os.path.expanduser(os.environ.get("DCWW_ANNUAL_DIR") or os.environ.get("EDM_STARTSTOP_DIR")
+                                or "~/dcww-startstop")
+    rows = []
+    for path in sorted(_glob.glob(os.path.join(folder, f"dcww-annual-{year}*.xlsx"))):
+        wb = load_workbook(path, read_only=True, data_only=True)
+        for ws in wb.worksheets:
+            col = None
+            for row in ws.iter_rows(values_only=True):
+                if col is None:
+                    hdr = [str(c or "").strip().lower() for c in row]
+                    if any(h.startswith("nrw permit reference") for h in hdr):
+                        def find(*keys):
+                            return next((i for i, h in enumerate(hdr) if any(h.startswith(k) for k in keys)), None)
+                        col = {"permit": find("nrw permit reference"), "asset": find("water company's asset id"),
+                               "start": find("edm effective date"), "end": find("edm surrender date"),
+                               "counted": find("no. of block counted spills"),
+                               "duration": find("duration of all spills"), "comment": find("additional comments")}
+                    continue
+                permit = str(row[col["permit"]] or "").strip()
+                if permit:
+                    rec = {k: (row[i] if i is not None else None) for k, i in col.items()}
+                    rec["permit"] = permit
+                    rows.append(rec)
+        wb.close()
+
+    def day(v):
+        return v.date() if isinstance(v, _dt.datetime) else v if isinstance(v, _dt.date) else None
+
+    old = [r for r in rows if day(r["end"]) and "surrender" in str(r["comment"] or "").lower()
+           and "double counting" not in str(r["comment"] or "").lower()]   # rows DCWW says it doesn't report
+    out = {}
+    for new in rows:
+        start = day(new["start"])
+        if not start or start.year != year or new["asset"] is None:
+            continue
+        for o in old:
+            if o["asset"] == new["asset"] and o["permit"] != new["permit"] \
+                    and _dt.timedelta(0) <= start - day(o["end"]) <= _dt.timedelta(days=2):
+                out.setdefault(new["permit"], []).append((o["permit"], o["counted"], o["duration"]))
+    return out
