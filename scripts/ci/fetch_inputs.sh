@@ -25,6 +25,12 @@ get() { curl -fsSL --retry 4 --retry-delay 5 -o "$2" "$1"; }
 get "$base/edm-startstop-2024.zip" "$DIR/edm-startstop/2024 Detailed EDM Start-Stop Data.zip"
 get "$base/edm-startstop-2025.zip" "$DIR/edm-startstop/2025 Detailed EDM Start-Stop Data.zip"
 get "$base/edm-startstop-2026-to-sept.zip" "$DIR/edm-startstop/2026 Year to Sept Start-Stop Data.zip"
+# Dŵr Cymru's own start/stop files (corporate.dwrcymru.com EDM page; reuse licence confirmed by DCWW
+# 30 Nov 2026), read by import_dcww_startstop.py for Welsh and border rivers. They sit beside the EA zips:
+# the EA reader only takes .zip members and English company files, so neither reader picks up the other's.
+for f in 2020-21 2022-23 2024-nrw 2024-ea 2025; do
+  get "$base/dcww-startstop-$f.xlsx" "$DIR/edm-startstop/dcww-startstop-$f.xlsx"
+done
 get "$base/pr24-winep-national-dataset.xlsx" "$DIR/winep.xlsx"
 get "$base/oa2021.csv" "$DIR/cache/oa2021.csv"
 get "$base/nrw-incidents.xlsx" "$DIR/nrw-incidents.xlsx"

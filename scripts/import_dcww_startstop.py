@@ -132,9 +132,19 @@ def permit_map(bbox):
 def main():
     cfg = catchment_config.load()
     report = "--report" in sys.argv
-    folder = os.path.expanduser(os.environ.get("DCWW_STARTSTOP_DIR", "~/dcww-startstop"))
+    # DCWW_STARTSTOP_DIR if set. Otherwise, in CI, the files sit beside the EA zips in EDM_STARTSTOP_DIR
+    # (fetch_inputs.sh) under a dcww-startstop- prefix, so other companies' files there are never read.
+    prefix = ""
+    if os.environ.get("DCWW_STARTSTOP_DIR"):
+        folder = os.environ["DCWW_STARTSTOP_DIR"]
+    elif os.environ.get("EDM_STARTSTOP_DIR"):
+        folder, prefix = os.environ["EDM_STARTSTOP_DIR"], "dcww-startstop"
+    else:
+        folder = "~/dcww-startstop"
+    folder = os.path.expanduser(folder)
     files = sorted(p for p in glob.glob(os.path.join(folder, "*"))
                    if p.lower().endswith((".xlsx", ".xlsm", ".csv"))
+                   and os.path.basename(p).lower().startswith(prefix)
                    and "start" in os.path.basename(p).lower() and "stop" in os.path.basename(p).lower())
     if not files:
         print(f"-- no Dŵr Cymru start/stop files in {folder}; skipping (no spill_events).", file=sys.stderr)
