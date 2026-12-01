@@ -1,0 +1,78 @@
+{
+  "name": "teme",
+  "river": "River Teme",
+  "org_id": "68cde6d8-aee0-4500-89ad-c6c0743d5c2a",
+  "county": "Shropshire",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054039910",
+      "GB109054039930",
+      "GB109054039940",
+      "GB109054043950",
+      "GB109054043960",
+      "GB109054043970",
+      "GB109054043980",
+      "GB109054043990",
+      "GB109054044000",
+      "GB109054044010",
+      "GB109054044020",
+      "GB109054044030",
+      "GB109054044040",
+      "GB109054044050",
+      "GB109054044060",
+      "GB109054044061",
+      "GB109054044250",
+      "GB109054044260",
+      "GB109054044270",
+      "GB109054044281",
+      "GB109054044300",
+      "GB109054044320",
+      "GB109054044330",
+      "GB109054044350",
+      "GB109054044360",
+      "GB109054044370",
+      "GB109054044380",
+      "GB109054044390",
+      "GB109054044410",
+      "GB109054044420",
+      "GB109054044430",
+      "GB109054044440",
+      "GB109054044490",
+      "GB109054044500",
+      "GB109054044510",
+      "GB109054044600",
+      "GB109054044960",
+      "GB109054044970",
+      "GB109054049110",
+      "GB109054049120",
+      "GB109054049130"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.038,
+      -3.326,
+      52.605,
+      -2.209
+    ],
+    "centre": [
+      52.3211,
+      -2.7675
+    ],
+    "radius_km": 50
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Teme import: EDM + WFD C2 \u2014 41 river WBs contained in operational catchment opcat 3456,3457,3081 (Teme Lower + Teme Upper + Clun River); estuaries none; auto-derived by gen_catchment_config.py"
+}

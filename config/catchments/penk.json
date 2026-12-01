@@ -1,0 +1,42 @@
+{
+  "name": "penk",
+  "river": "River Penk",
+  "org_id": "debe6593-52b5-4109-99dd-ecab271a0821",
+  "county": "South Staffordshire",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028046680",
+      "GB104028046740",
+      "GB104028046761",
+      "GB104028047121",
+      "GB104028047122"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.576,
+      -2.308,
+      52.843,
+      -1.939
+    ],
+    "centre": [
+      52.7095,
+      -2.1233
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Penk import: EDM + WFD C2 \u2014 5 river WBs contained in operational catchment opcat 3356 (Penk Rivers and Lakes); estuaries none; auto-derived by gen_catchment_config.py"
+}

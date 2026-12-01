@@ -1,0 +1,42 @@
+{
+  "name": "blythe",
+  "river": "River Blythe",
+  "org_id": "314f23db-594f-4e8a-b150-d95a7f290116",
+  "county": "Solihull",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028042380",
+      "GB104028042390",
+      "GB104028042400",
+      "GB104028042571",
+      "GB104028042572"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.316,
+      -1.909,
+      52.534,
+      -1.596
+    ],
+    "centre": [
+      52.425,
+      -1.7525
+    ],
+    "radius_km": 17
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Blythe import: EDM + WFD C2 \u2014 5 river WBs contained in operational catchment opcat 3038 (Blythe Rivers); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "frome-gloucestershire",
+  "river": "Rivers Frome and Cam (Gloucestershire)",
+  "org_id": "63c83f19-3afb-4229-ab9d-e5b8846fa3de",
+  "county": "Stroud",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054026510",
+      "GB109054026531",
+      "GB109054026550",
+      "GB109054026570",
+      "GB109054032440",
+      "GB109054032450",
+      "GB109054032460",
+      "GB109054032470",
+      "GB109054032540",
+      "GB109054032600"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.643,
+      -2.5,
+      51.844,
+      -2.039
+    ],
+    "centre": [
+      51.7438,
+      -2.2696
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Rivers Frome and Cam (Gloucestershire) import: EDM + WFD C2 \u2014 10 river WBs contained in operational catchment opcat 3194 (Frome and Cam); estuaries none; auto-derived by gen_catchment_config.py"
+}

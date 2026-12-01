@@ -1,0 +1,49 @@
+{
+  "name": "isle-of-axholme",
+  "river": "Isle of Axholme and River Torne",
+  "org_id": "3cf9ae30-7d55-4fb0-8366-370d5f4cdb12",
+  "county": "Doncaster",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028058240",
+      "GB104028058241",
+      "GB104028058370",
+      "GB104028058380",
+      "GB104028058400",
+      "GB104028058410",
+      "GB104028058420",
+      "GB104028058430",
+      "GB104028058440",
+      "GB104028064330",
+      "GB104028064340",
+      "GB104028064350"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.389,
+      -1.24,
+      53.657,
+      -0.72
+    ],
+    "centre": [
+      53.5231,
+      -0.9802
+    ],
+    "radius_km": 23
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Isle of Axholme and River Torne import: EDM + WFD C2 \u2014 12 river WBs contained in operational catchment opcat 3234 (Isle of Axholme); estuaries none; auto-derived by gen_catchment_config.py"
+}

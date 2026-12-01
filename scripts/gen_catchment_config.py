@@ -70,6 +70,14 @@ COMPANIES = {
         "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
         "annual_sheet_match": "Anglian Water",
     },
+    # NSOH standard PascalCase schema (objectIdField "OBJECTID"), ids SVT#####, ~2,417 outlets, maxRecordCount
+    # 2000 so page. Hafren Dyfrdwy outlets are NOT in it (HD has no live feed, Dec 2026). CC BY 4.0
+    # (item 9c5edb37e19044738373137ac76feea2).
+    "severn-trent": {
+        "name": "Severn Trent Water",
+        "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+        "annual_sheet_match": "Severn Trent Water",
+    },
 }
 # TraC opcats that are genuine estuaries/rias but whose name does not end in "Estuary".
 RIA_NAMES = {"Carrick Roads"}

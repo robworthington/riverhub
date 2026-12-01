@@ -1,0 +1,42 @@
+{
+  "name": "chelt",
+  "river": "River Chelt",
+  "org_id": "717d892f-3212-4037-a67f-8029e09f3512",
+  "county": "Tewkesbury",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054032780",
+      "GB109054032801",
+      "GB109054032810",
+      "GB109054032820",
+      "GB109054039770"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.83,
+      -2.279,
+      51.969,
+      -1.975
+    ],
+    "centre": [
+      51.8997,
+      -2.1271
+    ],
+    "radius_km": 14
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Chelt import: EDM + WFD C2 \u2014 5 river WBs contained in operational catchment opcat 3078 (Chelt, Hatherley and Normans Brook); estuaries none; auto-derived by gen_catchment_config.py"
+}

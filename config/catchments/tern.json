@@ -1,0 +1,71 @@
+{
+  "name": "tern",
+  "river": "River Tern",
+  "org_id": "da826dcc-2004-4e2b-a549-41940a9c2b6e",
+  "county": "Shropshire",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054049150",
+      "GB109054049160",
+      "GB109054049170",
+      "GB109054049180",
+      "GB109054049190",
+      "GB109054049201",
+      "GB109054049680",
+      "GB109054049910",
+      "GB109054050030",
+      "GB109054050090",
+      "GB109054050100",
+      "GB109054050120",
+      "GB109054050130",
+      "GB109054050141",
+      "GB109054050160",
+      "GB109054050170",
+      "GB109054050180",
+      "GB109054050190",
+      "GB109054050200",
+      "GB109054050210",
+      "GB109054050230",
+      "GB109054054960",
+      "GB109054054970",
+      "GB109054054980",
+      "GB109054055000",
+      "GB109054055010",
+      "GB109054055020",
+      "GB109054055080",
+      "GB109054055090",
+      "GB109054055100",
+      "GB109054055110",
+      "GB109054055130",
+      "GB109054055140",
+      "GB109054055150"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.655,
+      -3.132,
+      52.996,
+      -2.246
+    ],
+    "centre": [
+      52.8258,
+      -2.6891
+    ],
+    "radius_km": 36
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Tern import: EDM + WFD C2 \u2014 34 river WBs contained in operational catchment opcat 3359,3454 (Perry Roden and Tern North Shropshire + Telford North); estuaries none; auto-derived by gen_catchment_config.py"
+}

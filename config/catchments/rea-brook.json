@@ -1,0 +1,45 @@
+{
+  "name": "rea-brook",
+  "river": "Rea Brook",
+  "org_id": "eaf8d7ff-d1f2-48a7-977c-e5d725ed1ba6",
+  "county": "Shropshire",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054049450",
+      "GB109054049480",
+      "GB109054049500",
+      "GB109054049540",
+      "GB109054049570",
+      "GB109054049580",
+      "GB109054049630",
+      "GB109054049640"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.569,
+      -3.1,
+      52.729,
+      -2.708
+    ],
+    "centre": [
+      52.6489,
+      -2.9041
+    ],
+    "radius_km": 17
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Rea Brook import: EDM + WFD C2 \u2014 8 river WBs contained in operational catchment opcat 3370 (Rea Brook); estuaries none; auto-derived by gen_catchment_config.py"
+}

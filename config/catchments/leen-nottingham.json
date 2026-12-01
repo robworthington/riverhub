@@ -1,0 +1,45 @@
+{
+  "name": "leen-nottingham",
+  "river": "River Leen and Nottingham brooks",
+  "org_id": "6f66dd82-4dd0-4426-98d4-1d330ff19b29",
+  "county": "Gedling",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028052860",
+      "GB104028052880",
+      "GB104028052881",
+      "GB104028053110",
+      "GB104028053111",
+      "GB104028053112",
+      "GB104028053250",
+      "GB104028053260"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.854,
+      -1.291,
+      53.18,
+      -0.726
+    ],
+    "centre": [
+      53.0173,
+      -1.0084
+    ],
+    "radius_km": 27
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Leen and Nottingham brooks import: EDM + WFD C2 \u2014 8 river WBs contained in operational catchment opcat 3341 (Nottingham Urban); estuaries none; auto-derived by gen_catchment_config.py"
+}

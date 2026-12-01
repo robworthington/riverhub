@@ -1,0 +1,86 @@
+{
+  "name": "severn",
+  "river": "River Severn (Shropshire to Gloucester)",
+  "org_id": "7fe9fcd6-21d8-493f-997b-fa542502619c",
+  "county": "Shropshire",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054032680",
+      "GB109054032701",
+      "GB109054032702",
+      "GB109054032740",
+      "GB109054032750",
+      "GB109054032760",
+      "GB109054032761",
+      "GB109054032770",
+      "GB109054039710",
+      "GB109054039720",
+      "GB109054039730",
+      "GB109054039740",
+      "GB109054039750",
+      "GB109054039760",
+      "GB109054039761",
+      "GB109054044160",
+      "GB109054044190",
+      "GB109054044210",
+      "GB109054044404",
+      "GB109054044450",
+      "GB109054044460",
+      "GB109054044560",
+      "GB109054044590",
+      "GB109054044680",
+      "GB109054044820",
+      "GB109054049141",
+      "GB109054049142",
+      "GB109054049143",
+      "GB109054049144",
+      "GB109054049145",
+      "GB109054049146",
+      "GB109054049210",
+      "GB109054049240",
+      "GB109054049260",
+      "GB109054049270",
+      "GB109054049360",
+      "GB109054049390",
+      "GB109054049400",
+      "GB109054049420",
+      "GB109054049430",
+      "GB109054049460",
+      "GB109054049490",
+      "GB109054049510",
+      "GB109054049530",
+      "GB109054049930",
+      "GB109054049940",
+      "GB109054049980",
+      "GB109054050010",
+      "GB109054055070"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.76,
+      -3.183,
+      52.92,
+      -2.08
+    ],
+    "centre": [
+      52.3399,
+      -2.6316
+    ],
+    "radius_km": 75
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Severn (Shropshire to Gloucester) import: EDM + WFD C2 \u2014 49 river WBs contained in operational catchment opcat 3321,3401,3399,3455,3204,3296,3404,3110 (Morda and Severn North Shropshire + Severn River Worcestershire + Severn River and Tributaries + Telford South + Gloucester Tributaries + Malvern Hills + Shropshire West + Cound Brook); estuaries none; auto-derived by gen_catchment_config.py"
+}

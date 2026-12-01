@@ -1,0 +1,93 @@
+{
+  "name": "trent",
+  "river": "River Trent",
+  "org_id": "2bb3d608-0021-45ca-83f5-e0fec0360288",
+  "county": "Stafford",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028047180",
+      "GB104028047250",
+      "GB104028047260",
+      "GB104028047270",
+      "GB104028047280",
+      "GB104028047290",
+      "GB104028047300",
+      "GB104028047310",
+      "GB104028047330",
+      "GB104028047340",
+      "GB104028047360",
+      "GB104028047380",
+      "GB104028047390",
+      "GB104028047400",
+      "GB104028047420",
+      "GB104028053120",
+      "GB104028053130",
+      "GB104028053140",
+      "GB104028053160",
+      "GB104028053170",
+      "GB104028053190",
+      "GB104028053210",
+      "GB104028053220",
+      "GB104028053271",
+      "GB104028053272",
+      "GB104028053273",
+      "GB104028053280",
+      "GB104028053301",
+      "GB104028053310",
+      "GB104028053340",
+      "GB104028053360",
+      "GB104028053380",
+      "GB104028053400",
+      "GB104028053430",
+      "GB104028053440",
+      "GB104028057840",
+      "GB104028057970",
+      "GB104028057980",
+      "GB104028057991",
+      "GB104028058000",
+      "GB104028058120",
+      "GB104028058250",
+      "GB104028058260",
+      "GB104028058270",
+      "GB104028058280",
+      "GB104028058290",
+      "GB104028058300",
+      "GB104028058311",
+      "GB104028058320",
+      "GB104028058340",
+      "GB104028058350",
+      "GB104028058360",
+      "GB104028058480",
+      "GB104028064290",
+      "GB104028064300",
+      "GB104028064310"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.651,
+      -2.307,
+      53.717,
+      -0.56
+    ],
+    "centre": [
+      53.1837,
+      -1.4338
+    ],
+    "radius_km": 83
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Trent import: EDM + WFD C2 \u2014 56 river WBs contained in operational catchment opcat 3470,3473,3472,3474,3471 (Trent - Source to Sow Rivers + Trent and Tributaries + Trent - Tame to Dove Rivers + Trent River + Trent - Sow to Tame Rivers and Lakes); estuaries none; auto-derived by gen_catchment_config.py"
+}

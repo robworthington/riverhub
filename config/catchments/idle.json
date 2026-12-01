@@ -1,0 +1,62 @@
+{
+  "name": "idle",
+  "river": "River Idle",
+  "org_id": "6f4b69fc-2d13-4496-b88c-4f7d925fe242",
+  "county": "Bassetlaw",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028052940",
+      "GB104028052950",
+      "GB104028052960",
+      "GB104028052970",
+      "GB104028052980",
+      "GB104028058020",
+      "GB104028058040",
+      "GB104028058050",
+      "GB104028058060",
+      "GB104028058070",
+      "GB104028058080",
+      "GB104028058091",
+      "GB104028058092",
+      "GB104028058100",
+      "GB104028058110",
+      "GB104028058130",
+      "GB104028058140",
+      "GB104028058150",
+      "GB104028058161",
+      "GB104028058162",
+      "GB104028058170",
+      "GB104028058190",
+      "GB104028058210",
+      "GB104028058220",
+      "GB104028058230"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.077,
+      -1.333,
+      53.479,
+      -0.799
+    ],
+    "centre": [
+      53.2778,
+      -1.0662
+    ],
+    "radius_km": 29
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Idle import: EDM + WFD C2 \u2014 25 river WBs contained in operational catchment opcat 3229 (Idle River); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "anker",
+  "river": "River Anker",
+  "org_id": "3e101ed9-eb58-47ab-a2db-9405a08b134f",
+  "county": "Hinckley and Bosworth",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028042410",
+      "GB104028042430",
+      "GB104028042440",
+      "GB104028042470",
+      "GB104028042481",
+      "GB104028046430",
+      "GB104028046460",
+      "GB104028046640",
+      "GB104028046660",
+      "GB104028046690",
+      "GB104028046700",
+      "GB104028046750"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.442,
+      -1.71,
+      52.752,
+      -1.273
+    ],
+    "centre": [
+      52.5966,
+      -1.4915
+    ],
+    "radius_km": 23
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Anker import: EDM + WFD C2 \u2014 12 river WBs contained in operational catchment opcat 3396 (Sence, Anker and Bourne Rivers and Lakes); estuaries none; auto-derived by gen_catchment_config.py"
+}
