@@ -1,0 +1,43 @@
+{
+  "name": "north-norfolk-rivers",
+  "river": "North Norfolk Rivers",
+  "org_id": "28fac61d-23e5-41bc-8590-2dd2a3b7cf20",
+  "county": "North Norfolk",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105034055750",
+      "GB105034055770",
+      "GB105034055780",
+      "GB105034055830",
+      "GB105034055840",
+      "GB105034055900"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.801,
+      0.623,
+      53.0,
+      1.463
+    ],
+    "centre": [
+      52.9006,
+      1.0427
+    ],
+    "radius_km": 31
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "North Norfolk Rivers import: EDM + WFD C2 \u2014 6 river WBs contained in operational catchment opcat 3331 (North Norfolk); estuaries none; auto-derived by gen_catchment_config.py"
+}

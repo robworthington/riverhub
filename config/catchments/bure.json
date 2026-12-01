@@ -1,0 +1,52 @@
+{
+  "name": "bure",
+  "river": "River Bure",
+  "org_id": "a64a3198-feb0-499c-b77e-b336477bae9e",
+  "county": "North Norfolk",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105034050860",
+      "GB105034050870",
+      "GB105034050890",
+      "GB105034050900",
+      "GB105034050931",
+      "GB105034050932",
+      "GB105034050940",
+      "GB105034050970",
+      "GB105034051330",
+      "GB105034051360",
+      "GB105034055670",
+      "GB105034055690",
+      "GB105034055710",
+      "GB105034055730",
+      "GB105034055740"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.543,
+      0.986,
+      52.94,
+      1.756
+    ],
+    "centre": [
+      52.7419,
+      1.3709
+    ],
+    "radius_km": 35
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Bure import: EDM + WFD C2 \u2014 15 river WBs contained in operational catchment opcat 3054 (Bure); estuaries none; auto-derived by gen_catchment_config.py"
+}

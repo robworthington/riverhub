@@ -1,0 +1,58 @@
+{
+  "name": "suffolk-coastal-rivers",
+  "river": "Suffolk Coastal Rivers",
+  "org_id": "ea171a08-299c-4fd2-92de-e8cf4f6d29f5",
+  "county": "East Suffolk",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105035040150",
+      "GB105035040160",
+      "GB105035040190",
+      "GB105035045950",
+      "GB105035045970",
+      "GB105035045980",
+      "GB105035046000",
+      "GB105035046010",
+      "GB105035046020",
+      "GB105035046030",
+      "GB105035046040",
+      "GB105035046050",
+      "GB105035046060",
+      "GB105035046070",
+      "GB105035046220",
+      "GB105035046251",
+      "GB105035046260",
+      "GB105035046270",
+      "GB105035046271",
+      "GB105035046290",
+      "GB105035046300"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.975,
+      1.269,
+      52.46,
+      1.744
+    ],
+    "centre": [
+      52.2177,
+      1.5063
+    ],
+    "radius_km": 32
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Suffolk Coastal Rivers import: EDM + WFD C2 \u2014 21 river WBs contained in operational catchment opcat 3427 (Suffolk Coastal); estuaries none; auto-derived by gen_catchment_config.py"
+}

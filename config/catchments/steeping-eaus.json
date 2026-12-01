@@ -1,0 +1,48 @@
+{
+  "name": "steeping-eaus",
+  "river": "Steeping and Eaus",
+  "org_id": "928ad5d7-dc9c-4cad-9ddd-ba1839a5f577",
+  "county": "East Lindsey",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105029061620",
+      "GB105029061630",
+      "GB105029061660",
+      "GB105029061670",
+      "GB105029061680",
+      "GB105029061700",
+      "GB105029061710",
+      "GB105029061720",
+      "GB105029061730",
+      "GB105029061750",
+      "GB105030062430"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.055,
+      -0.076,
+      53.459,
+      0.368
+    ],
+    "centre": [
+      53.2567,
+      0.1458
+    ],
+    "radius_km": 27
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Steeping and Eaus import: EDM + WFD C2 \u2014 11 river WBs contained in operational catchment opcat 3422 (Steeping and Eaus); estuaries none; auto-derived by gen_catchment_config.py"
+}

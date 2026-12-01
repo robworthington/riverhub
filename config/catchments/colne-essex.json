@@ -1,0 +1,51 @@
+{
+  "name": "colne-essex",
+  "river": "River Colne (Essex)",
+  "org_id": "3c3d8ec9-f1da-441e-87df-4febff283d9a",
+  "county": "Colchester",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105037034130",
+      "GB105037034150",
+      "GB105037034170",
+      "GB105037034200",
+      "GB105037041150",
+      "GB105037041230",
+      "GB105037041250",
+      "GB105037041260",
+      "GB105037041280",
+      "GB105037041290",
+      "GB105037041310",
+      "GB105037041320",
+      "GB105037041330",
+      "GB105037077810"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.757,
+      0.417,
+      52.061,
+      1.26
+    ],
+    "centre": [
+      51.9093,
+      0.8385
+    ],
+    "radius_km": 34
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Colne (Essex) import: EDM + WFD C2 \u2014 14 river WBs contained in operational catchment opcat 3098 (Colne Essex); estuaries none; auto-derived by gen_catchment_config.py"
+}

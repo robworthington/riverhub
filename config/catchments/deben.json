@@ -1,0 +1,47 @@
+{
+  "name": "deben",
+  "river": "River Deben",
+  "org_id": "6ff754ca-6fd8-44b4-b139-bdbc2fcd94d2",
+  "county": "East Suffolk",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105035040280",
+      "GB105035040290",
+      "GB105035040300",
+      "GB105035040330",
+      "GB105035040340",
+      "GB105035040360",
+      "GB105035040370",
+      "GB105035046200",
+      "GB105035046210",
+      "GB105035046310"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.958,
+      1.089,
+      52.281,
+      1.432
+    ],
+    "centre": [
+      52.1198,
+      1.2608
+    ],
+    "radius_km": 22
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Deben import: EDM + WFD C2 \u2014 10 river WBs contained in operational catchment opcat 3126 (Deben); estuaries none; auto-derived by gen_catchment_config.py"
+}

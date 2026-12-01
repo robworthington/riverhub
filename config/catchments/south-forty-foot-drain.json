@@ -1,0 +1,46 @@
+{
+  "name": "south-forty-foot-drain",
+  "river": "South Forty Foot Drain",
+  "org_id": "6d92a258-6a3a-49d0-a10a-12cf501f4ae9",
+  "county": "North Kesteven",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105030051540",
+      "GB105030051555",
+      "GB105030056480",
+      "GB105030056490",
+      "GB105030056515",
+      "GB105030056520",
+      "GB105030056630",
+      "GB205030051515",
+      "GB205031055545"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.742,
+      -0.619,
+      53.082,
+      0.088
+    ],
+    "centre": [
+      52.9123,
+      -0.2654
+    ],
+    "radius_km": 31
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "South Forty Foot Drain import: EDM + WFD C2 \u2014 9 river WBs contained in operational catchment opcat 3413 (South Forty Foot Drain); estuaries none; auto-derived by gen_catchment_config.py"
+}

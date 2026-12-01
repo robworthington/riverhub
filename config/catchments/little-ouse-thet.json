@@ -1,0 +1,55 @@
+{
+  "name": "little-ouse-thet",
+  "river": "Little Ouse and Thet",
+  "org_id": "fef8345c-6ca2-4c4d-b747-a8f7824c0ba8",
+  "county": "Breckland",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105033043040",
+      "GB105033043060",
+      "GB105033043070",
+      "GB105033043080",
+      "GB105033043090",
+      "GB105033043100",
+      "GB105033043110",
+      "GB105033043190",
+      "GB105033043280",
+      "GB105033043300",
+      "GB105033043340",
+      "GB105033043380",
+      "GB105033043390",
+      "GB105033043400",
+      "GB105033043411",
+      "GB105033043420",
+      "GB105033047830",
+      "GB105033047860"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.171,
+      0.533,
+      52.594,
+      1.113
+    ],
+    "centre": [
+      52.3823,
+      0.823
+    ],
+    "radius_km": 31
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Little Ouse and Thet import: EDM + WFD C2 \u2014 18 river WBs contained in operational catchment opcat 3256 (Little Ouse and Thet); estuaries none; auto-derived by gen_catchment_config.py"
+}

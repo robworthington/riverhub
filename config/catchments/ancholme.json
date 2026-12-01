@@ -1,0 +1,53 @@
+{
+  "name": "ancholme",
+  "river": "River Ancholme",
+  "org_id": "478699e2-4667-42f2-94bd-886c2253f283",
+  "county": "West Lindsey",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104029061850",
+      "GB104029061870",
+      "GB104029061880",
+      "GB104029061890",
+      "GB104029061900",
+      "GB104029061920",
+      "GB104029061930",
+      "GB104029061940",
+      "GB104029062120",
+      "GB104029062130",
+      "GB104029067510",
+      "GB104029067520",
+      "GB104029067660"
+    ],
+    "estuary_opcat_ids": [
+      3228
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3228
+  },
+  "geo": {
+    "bbox": [
+      53.323,
+      -0.951,
+      53.795,
+      0.16
+    ],
+    "centre": [
+      53.559,
+      -0.3959
+    ],
+    "radius_km": 46
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Ancholme import: EDM + WFD C2 \u2014 13 river WBs contained in operational catchment opcat 3012 (Ancholme); estuaries Humber Estuary TraC (3228); auto-derived by gen_catchment_config.py"
+}

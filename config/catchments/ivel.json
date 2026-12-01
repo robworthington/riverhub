@@ -1,0 +1,57 @@
+{
+  "name": "ivel",
+  "river": "River Ivel",
+  "org_id": "2177c9b2-3504-48df-8636-385bace7fcbb",
+  "county": "Central Bedfordshire",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105033037500",
+      "GB105033037510",
+      "GB105033037530",
+      "GB105033037640",
+      "GB105033037650",
+      "GB105033037660",
+      "GB105033037670",
+      "GB105033037680",
+      "GB105033037690",
+      "GB105033037700",
+      "GB105033037710",
+      "GB105033037720",
+      "GB105033037730",
+      "GB105033037740",
+      "GB105033037750",
+      "GB105033037770",
+      "GB105033037790",
+      "GB105033037800",
+      "GB105033037820",
+      "GB105033038170"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.861,
+      -0.614,
+      52.182,
+      -0.04
+    ],
+    "centre": [
+      52.0214,
+      -0.3271
+    ],
+    "radius_km": 27
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Ivel import: EDM + WFD C2 \u2014 20 river WBs contained in operational catchment opcat 3239 (Ivel); estuaries none; auto-derived by gen_catchment_config.py"
+}

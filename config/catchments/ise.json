@@ -1,0 +1,45 @@
+{
+  "name": "ise",
+  "river": "River Ise",
+  "org_id": "349f8070-0620-4306-bba6-bf9ed3d96b4b",
+  "county": "North Northamptonshire",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105032045070",
+      "GB105032045080",
+      "GB105032045100",
+      "GB105032045110",
+      "GB105032045140",
+      "GB105032045150",
+      "GB105032045170",
+      "GB105032045200"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.258,
+      -1.01,
+      52.468,
+      -0.619
+    ],
+    "centre": [
+      52.3632,
+      -0.8142
+    ],
+    "radius_km": 18
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Ise import: EDM + WFD C2 \u2014 8 river WBs contained in operational catchment opcat 3233 (Ise); estuaries none; auto-derived by gen_catchment_config.py"
+}

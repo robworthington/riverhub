@@ -1,0 +1,45 @@
+{
+  "name": "wissey",
+  "river": "River Wissey",
+  "org_id": "9d3a0b61-a7e8-47ba-b9c5-deee711daeeb",
+  "county": "Breckland",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105033043450",
+      "GB105033047630",
+      "GB105033047810",
+      "GB105033047820",
+      "GB105033047840",
+      "GB105033047870",
+      "GB105033047880",
+      "GB105033047890"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.452,
+      0.394,
+      52.701,
+      0.952
+    ],
+    "centre": [
+      52.5764,
+      0.6727
+    ],
+    "radius_km": 24
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Wissey import: EDM + WFD C2 \u2014 8 river WBs contained in operational catchment opcat 3542 (Wissey); estuaries none; auto-derived by gen_catchment_config.py"
+}

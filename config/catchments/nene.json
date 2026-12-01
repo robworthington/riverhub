@@ -1,0 +1,91 @@
+{
+  "name": "nene",
+  "river": "River Nene",
+  "org_id": "3f062578-803a-4d49-82fa-1edbecce45ef",
+  "county": "West Northamptonshire",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105032045030",
+      "GB105032045040",
+      "GB105032045050",
+      "GB105032045060",
+      "GB105032045090",
+      "GB105032045120",
+      "GB105032045130",
+      "GB105032045180",
+      "GB105032045190",
+      "GB105032045210",
+      "GB105032045220",
+      "GB105032045230",
+      "GB105032045240",
+      "GB105032045250",
+      "GB105032045260",
+      "GB105032045270",
+      "GB105032045280",
+      "GB105032045290",
+      "GB105032045310",
+      "GB105032045320",
+      "GB105032045330",
+      "GB105032045340",
+      "GB105032045360",
+      "GB105032045380",
+      "GB105032045390",
+      "GB105032045400",
+      "GB105032045410",
+      "GB105032045420",
+      "GB105032045430",
+      "GB105032045440",
+      "GB105032045450",
+      "GB105032045470",
+      "GB105032045480",
+      "GB105032045490",
+      "GB105032045510",
+      "GB105032045530",
+      "GB105032045540",
+      "GB105032045550",
+      "GB105032045560",
+      "GB105032045580",
+      "GB105032045590",
+      "GB105032050290",
+      "GB105032050330",
+      "GB105032050340",
+      "GB105032050350",
+      "GB105032050381",
+      "GB105032050382",
+      "GB105032050383",
+      "GB205032050385",
+      "GB205032050395",
+      "GB205032050405"
+    ],
+    "estuary_opcat_ids": [
+      3517
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3517
+  },
+  "geo": {
+    "bbox": [
+      52.139,
+      -1.232,
+      52.97,
+      0.465
+    ],
+    "centre": [
+      52.5548,
+      -0.3835
+    ],
+    "radius_km": 74
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Nene import: EDM + WFD C2 \u2014 51 river WBs contained in operational catchment opcat 3315,3042,3496,3278,3538 (Middle Nene + Brampton Branch + Upper Nene + Lower Nene + Willow Brook); estuaries Wash Inner (3517); auto-derived by gen_catchment_config.py"
+}

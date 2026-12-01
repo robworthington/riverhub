@@ -1,0 +1,40 @@
+{
+  "name": "south-level-cut-off-channel",
+  "river": "South Level and Cut-Off Channel",
+  "org_id": "1863da4f-7e37-428d-bdd9-5a01422ba1d3",
+  "county": "East Cambridgeshire",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB205033000040",
+      "GB205033000070",
+      "GB205033043375"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.195,
+      -0.034,
+      52.623,
+      0.666
+    ],
+    "centre": [
+      52.4089,
+      0.3161
+    ],
+    "radius_km": 34
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "South Level and Cut-Off Channel import: EDM + WFD C2 \u2014 3 river WBs contained in operational catchment opcat 3414 (South Level and Cut-Off Channel); estuaries none; auto-derived by gen_catchment_config.py"
+}

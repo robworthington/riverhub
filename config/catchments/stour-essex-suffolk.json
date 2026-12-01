@@ -1,0 +1,56 @@
+{
+  "name": "stour-essex-suffolk",
+  "river": "River Stour (Essex and Suffolk)",
+  "org_id": "1fa5ba18-39dc-4dc6-b680-181a921841b2",
+  "county": "Babergh",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105036040710",
+      "GB105036040750",
+      "GB105036040760",
+      "GB105036040770",
+      "GB105036040800",
+      "GB105036040830",
+      "GB105036040890",
+      "GB105036040910",
+      "GB105036040920",
+      "GB105036040930",
+      "GB105036040941",
+      "GB105036040942",
+      "GB105036040950",
+      "GB105036040960",
+      "GB105036040970",
+      "GB105036040980",
+      "GB105036040990",
+      "GB105036041000",
+      "GB105036046400"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.812,
+      0.341,
+      52.215,
+      1.304
+    ],
+    "centre": [
+      52.0139,
+      0.8227
+    ],
+    "radius_km": 40
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Stour (Essex and Suffolk) import: EDM + WFD C2 \u2014 19 river WBs contained in operational catchment opcat 3424 (Stour OC); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,65 @@
+{
+  "name": "cam",
+  "river": "River Cam",
+  "org_id": "42abdce6-de68-4da3-96f3-282fde5f1e63",
+  "county": "South Cambridgeshire",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105033037480",
+      "GB105033037490",
+      "GB105033037540",
+      "GB105033037550",
+      "GB105033037560",
+      "GB105033037570",
+      "GB105033037580",
+      "GB105033037590",
+      "GB105033037600",
+      "GB105033037610",
+      "GB105033037620",
+      "GB105033037810",
+      "GB105033038020",
+      "GB105033038030",
+      "GB105033038060",
+      "GB105033038080",
+      "GB105033038100",
+      "GB105033038120",
+      "GB105033038150",
+      "GB105033042670",
+      "GB105033042680",
+      "GB105033042690",
+      "GB105033042700",
+      "GB105033042710",
+      "GB105033042720",
+      "GB105033042750",
+      "GB105033042780",
+      "GB105033042860"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.901,
+      -0.244,
+      52.36,
+      0.504
+    ],
+    "centre": [
+      52.1309,
+      0.1297
+    ],
+    "radius_km": 37
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Cam import: EDM + WFD C2 \u2014 28 river WBs contained in operational catchment opcat 3064,3269 (Cam, Rhee and Granta + Lower Cam); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,45 @@
+approve,opcat_id,opcat_name,management_catchment,rbd,outlets,other_companies,river_name,slug,org_id,skip_estuaries,notes
+yes,3315,Middle Nene,Nene,Anglian,94,,River Nene,nene,3f062578-803a-4d49-82fa-1edbecce45ef,,approved by Rob 30 Nov 2026
+yes,3098,Colne Essex,Combined Essex,Anglian,74,,River Colne (Essex),colne-essex,3c3d8ec9-f1da-441e-87df-4febff283d9a,,approved by Rob 30 Nov 2026
+yes,3506,Upper Welland,Welland,Anglian,59,,River Welland,welland,b49fcb1f-c6a1-486a-a8ba-d025c4708c68,3517,approved by Rob 30 Nov 2026; estuary 3517 shared with nene: given to nene
+yes,3491,Upper Great Ouse,Upper and Bedford Ouse,Anglian,58,,River Great Ouse,great-ouse,8ca63584-e49d-4baa-b0f3-62de11787724,,approved by Rob 30 Nov 2026
+yes,3118,Crouch and Roach,Combined Essex,Anglian,57,,Rivers Crouch and Roach,crouch-roach,6a27e6bd-02d0-4658-bdd2-2a6b2a39a2b3,3465,approved by Rob 30 Nov 2026; estuary 3465 shared with thames: given to thames
+yes,3414,South Level and Cut-Off Channel,Cam and Ely Ouse,Anglian,53,,South Level and Cut-Off Channel,south-level-cut-off-channel,1863da4f-7e37-428d-bdd9-5a01422ba1d3,3208,approved by Rob 30 Nov 2026; estuary 3208 shared with great-ouse: given to great-ouse
+yes,3233,Ise,Nene,Anglian,52,,River Ise,ise,349f8070-0620-4306-bba6-bf9ed3d96b4b,,approved by Rob 30 Nov 2026
+yes,3518,Waveney,Broadland Rivers,Anglian,50,,River Waveney,waveney,394a48a9-ca63-4699-b5bb-75d50fa2deed,,approved by Rob 30 Nov 2026
+yes,3273,Lower Great Ouse,Upper and Bedford Ouse,Anglian,50,,River Great Ouse,great-ouse,8ca63584-e49d-4baa-b0f3-62de11787724,,part of great-ouse
+yes,3288,Lower Witham,Witham,Anglian,44,,River Witham,witham,bf51d264-b4d9-4675-8d2f-5ae121c93ddf,,approved by Rob 30 Nov 2026
+yes,3424,Stour OC,Combined Essex,Anglian,42,,River Stour (Essex and Suffolk),stour-essex-suffolk,1fa5ba18-39dc-4dc6-b680-181a921841b2,,approved by Rob 30 Nov 2026
+yes,3553,Yare,Broadland Rivers,Anglian,40,,River Yare,yare,1598c14c-c710-4d38-b36a-8231d1415584,,approved by Rob 30 Nov 2026
+yes,3034,Blackwater,Combined Essex,Anglian,40,,River Blackwater (Essex),blackwater-essex,70138da7-48a8-4f1f-8cf9-92c86216f15e,,approved by Rob 30 Nov 2026
+yes,3508,Upper Witham,Witham,Anglian,36,,River Witham,witham,bf51d264-b4d9-4675-8d2f-5ae121c93ddf,,part of witham
+yes,3239,Ivel,Upper and Bedford Ouse,Anglian,36,,River Ivel,ivel,2177c9b2-3504-48df-8636-385bace7fcbb,,approved by Rob 30 Nov 2026
+yes,3077,Chelmer,Combined Essex,Anglian,35,,River Chelmer,chelmer,9f74d4fb-436f-4418-8e68-c861a0fcac11,,approved by Rob 30 Nov 2026
+yes,3042,Brampton Branch,Nene,Anglian,34,,River Nene,nene,3f062578-803a-4d49-82fa-1edbecce45ef,,part of nene
+yes,3496,Upper Nene,Nene,Anglian,33,,River Nene,nene,3f062578-803a-4d49-82fa-1edbecce45ef,,part of nene
+yes,3313,Middle Level,Old Bedford and Middle Level,Anglian,27,,Middle Level,middle-level,98e3353c-4ac9-4703-9e5d-e5b8b147fff8,3208,approved by Rob 30 Nov 2026; estuary 3208 shared with great-ouse: given to great-ouse
+yes,3427,Suffolk Coastal,East Suffolk,Anglian,26,,Suffolk Coastal Rivers,suffolk-coastal-rivers,ea171a08-299c-4fd2-92de-e8cf4f6d29f5,,approved by Rob 30 Nov 2026
+yes,3054,Bure,Broadland Rivers,Anglian,25,,River Bure,bure,a64a3198-feb0-499c-b77e-b336477bae9e,,approved by Rob 30 Nov 2026
+yes,3199,Gipping,East Suffolk,Anglian,24,,River Gipping,gipping,0b6d6cb9-607b-4868-82dd-0dd9ea0a29f3,,approved by Rob 30 Nov 2026
+yes,3336,North West Norfolk Rivers,North West Norfolk,Anglian,22,,North West Norfolk Rivers,north-west-norfolk-rivers,ba8488b6-4e27-4509-a789-17608dbebb08,3208;3517,approved by Rob 30 Nov 2026; estuary 3208 shared with great-ouse: given to great-ouse; estuary 3517 shared with nene: given to nene
+yes,3064,"Cam, Rhee and Granta",Cam and Ely Ouse,Anglian,22,,River Cam,cam,42abdce6-de68-4da3-96f3-282fde5f1e63,,approved by Rob 30 Nov 2026
+yes,3256,Little Ouse and Thet,Cam and Ely Ouse,Anglian,21,,Little Ouse and Thet,little-ouse-thet,fef8345c-6ca2-4c4d-b747-a8f7824c0ba8,,approved by Rob 30 Nov 2026
+yes,3028,Bedford Great Ouse,Upper and Bedford Ouse,Anglian,21,,River Great Ouse,great-ouse,8ca63584-e49d-4baa-b0f3-62de11787724,,part of great-ouse
+yes,3349,Ouzel and Milton Keynes,Upper and Bedford Ouse,Anglian,20,,River Ouzel,ouzel,8c13394d-354a-43bc-8a4c-ce83e48fdf8e,,approved by Rob 30 Nov 2026
+yes,3422,Steeping and Eaus,Witham,Anglian,18,,Steeping and Eaus,steeping-eaus,928ad5d7-dc9c-4cad-9ddd-ba1839a5f577,,approved by Rob 30 Nov 2026
+yes,3331,North Norfolk,North Norfolk Rivers,Anglian,17,,North Norfolk Rivers,north-norfolk-rivers,28fac61d-23e5-41bc-8590-2dd2a3b7cf20,,approved by Rob 30 Nov 2026
+yes,3249,Lark,Cam and Ely Ouse,Anglian,15,,River Lark,lark,399ad5de-ba3a-45a1-b1f2-4f10b4751a9a,,approved by Rob 30 Nov 2026
+yes,3269,Lower Cam,Cam and Ely Ouse,Anglian,15,,River Cam,cam,42abdce6-de68-4da3-96f3-282fde5f1e63,,part of cam
+yes,3286,Lower Welland,Welland,Anglian,12,,River Welland,welland,b49fcb1f-c6a1-486a-a8ba-d025c4708c68,,part of welland; estuary 3517 shared with nene: given to nene
+yes,3413,South Forty Foot Drain,Witham,Anglian,11,,South Forty Foot Drain,south-forty-foot-drain,6d92a258-6a3a-49d0-a10a-12cf501f4ae9,3517,approved by Rob 30 Nov 2026; estuary 3517 shared with nene: given to nene
+yes,3203,Glens,Welland,Anglian,10,,River Welland,welland,b49fcb1f-c6a1-486a-a8ba-d025c4708c68,,part of welland; estuary 3517 shared with nene: given to nene
+yes,3156,East and West Fens,Witham,Anglian,9,,East and West Fens,east-west-fens,3b0735d3-09e6-4391-ad01-d4fbb360d016,3517,approved by Rob 30 Nov 2026; estuary 3517 shared with nene: given to nene
+yes,3527,Wensum,Broadland Rivers,Anglian,9,,River Wensum,wensum,d486dd23-9976-4e5b-bfa9-4a8579bc0d61,,approved by Rob 30 Nov 2026
+yes,3278,Lower Nene,Nene,Anglian,8,,River Nene,nene,3f062578-803a-4d49-82fa-1edbecce45ef,,part of nene
+yes,3538,Willow Brook,Nene,Anglian,7,,River Nene,nene,3f062578-803a-4d49-82fa-1edbecce45ef,,part of nene
+yes,3126,Deben,East Suffolk,Anglian,6,,River Deben,deben,6ff754ca-6fd8-44b4-b139-bdbc2fcd94d2,,approved by Rob 30 Nov 2026
+yes,3542,Wissey,Cam and Ely Ouse,Anglian,6,,River Wissey,wissey,9d3a0b61-a7e8-47ba-b9c5-deee711daeeb,,approved by Rob 30 Nov 2026
+yes,3347,Old Bedford,Old Bedford and Middle Level,Anglian,3,,Old Bedford River,old-bedford,c7a56592-7ef4-4918-8f2e-a57e00bbc8cf,3208,approved by Rob 30 Nov 2026; estuary 3208 shared with great-ouse: given to great-ouse
+yes,3338,Northern Becks,Louth Grimsby and Ancholme,Humber,39,,Northern Becks,northern-becks,6520710e-0288-4fe9-b465-22a5bc74f6a0,3228,approved by Rob 30 Nov 2026; estuary 3228 shared with ancholme: given to ancholme
+yes,3012,Ancholme,Louth Grimsby and Ancholme,Humber,39,,River Ancholme,ancholme,478699e2-4667-42f2-94bd-886c2253f283,,approved by Rob 30 Nov 2026
+yes,3297,Mardyke,South Essex,Thames,17,,Mardyke,mardyke,577634b3-d53a-4cb6-9059-3a4d8588f8f1,3465,approved by Rob 30 Nov 2026; estuary 3465 shared with thames: given to thames

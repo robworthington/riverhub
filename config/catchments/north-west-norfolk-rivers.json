@@ -1,0 +1,47 @@
+{
+  "name": "north-west-norfolk-rivers",
+  "river": "North West Norfolk Rivers",
+  "org_id": "ba8488b6-4e27-4509-a789-17608dbebb08",
+  "county": "King's Lynn and West Norfolk",
+  "company": {
+    "name": "Anglian Water",
+    "edm_feed": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/stream_service_outfall_locations_view/FeatureServer/0/query",
+    "annual_sheet_match": "Anglian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB105033047620",
+      "GB105033047662",
+      "GB105033047670",
+      "GB105033047680",
+      "GB105033047770",
+      "GB105033047791",
+      "GB105033047792",
+      "GB105033053470",
+      "GB105033053480",
+      "GB205033047665"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.552,
+      0.049,
+      52.988,
+      0.859
+    ],
+    "centre": [
+      52.7701,
+      0.454
+    ],
+    "radius_km": 37
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "North West Norfolk Rivers import: EDM + WFD C2 \u2014 10 river WBs contained in operational catchment opcat 3336 (North West Norfolk Rivers); estuaries none; auto-derived by gen_catchment_config.py"
+}
