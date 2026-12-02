@@ -13,6 +13,7 @@
       "GB104027062680",
       "GB104027062740",
       "GB104027062750",
+      "GB104027062760",
       "GB104027062810",
       "GB104027062830",
       "GB104027062861",
@@ -32,6 +33,7 @@
       "GB104027062990",
       "GB104027063010",
       "GB104027063020",
+      "GB104027063032",
       "GB104027063033",
       "GB104027063034",
       "GB104027063050",
@@ -69,5 +71,5 @@
     2023,
     2024
   ],
-  "provenance": "River Aire import: EDM + WFD C2 \u2014 36 river WBs contained in operational catchment opcat 3265,3307,3484 (Lower Aire + Middle Aire + Upper Aire); estuaries none; auto-derived by gen_catchment_config.py"
+  "provenance": "River Aire import: EDM + WFD C2 \u2014 36 river WBs contained in operational catchment opcat 3265,3307,3484 (Lower Aire + Middle Aire + Upper Aire); estuaries none; auto-derived by gen_catchment_config.py; + Cycle 2 WB(s) GB104027063032, GB104027062760 added by hand (CDE lists their Cycle 3 replacements, which the Cycle 2 outline layer lacks)"
 }
