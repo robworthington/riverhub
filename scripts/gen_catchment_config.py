@@ -78,6 +78,13 @@ COMPANIES = {
         "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
         "annual_sheet_match": "Severn Trent Water",
     },
+    # NSOH standard PascalCase schema (objectIdField "OBJECTID"), ids YWS#####, ~2,178 outlets (Dec 2026),
+    # maxRecordCount 2000 so page. CC BY 4.0 (item 7f575862a2254a4aaba62573e1012731).
+    "yorkshire": {
+        "name": "Yorkshire Water",
+        "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+        "annual_sheet_match": "Yorkshire Water",
+    },
 }
 # TraC opcats that are genuine estuaries/rias but whose name does not end in "Estuary".
 RIA_NAMES = {"Carrick Roads"}
