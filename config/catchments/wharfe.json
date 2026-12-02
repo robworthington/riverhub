@@ -1,0 +1,71 @@
+{
+  "name": "wharfe",
+  "river": "River Wharfe",
+  "org_id": "8f2b6198-d4b8-4c4d-b0d6-c018d6759323",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027063930",
+      "GB104027063940",
+      "GB104027063950",
+      "GB104027063960",
+      "GB104027063970",
+      "GB104027063980",
+      "GB104027063990",
+      "GB104027064002",
+      "GB104027064010",
+      "GB104027064020",
+      "GB104027064030",
+      "GB104027064040",
+      "GB104027064050",
+      "GB104027064060",
+      "GB104027064070",
+      "GB104027064080",
+      "GB104027064090",
+      "GB104027064120",
+      "GB104027064150",
+      "GB104027064180",
+      "GB104027064190",
+      "GB104027064253",
+      "GB104027064254",
+      "GB104027064255",
+      "GB104027064256",
+      "GB104027064257",
+      "GB104027064258",
+      "GB104027069220",
+      "GB104027069230",
+      "GB104027069240",
+      "GB104027069250",
+      "GB104027069280",
+      "GB104027069290",
+      "GB104027069320"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.782,
+      -2.294,
+      54.265,
+      -1.087
+    ],
+    "centre": [
+      54.0233,
+      -1.6907
+    ],
+    "radius_km": 48
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Wharfe import: EDM + WFD C2 \u2014 34 river WBs contained in operational catchment opcat 3318,3287,3507 (Middle Wharfe and Washburn + Lower Wharfe + Upper Wharfe); estuaries none; auto-derived by gen_catchment_config.py"
+}

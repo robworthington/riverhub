@@ -1,0 +1,42 @@
+{
+  "name": "foulness",
+  "river": "River Foulness",
+  "org_id": "3b2e6cde-eb86-46a7-84c7-6632fdb43a44",
+  "county": "East Riding of Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104026066660",
+      "GB104026066670",
+      "GB104026066680",
+      "GB104026066690",
+      "GB104026066720"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.675,
+      -0.942,
+      53.942,
+      -0.526
+    ],
+    "centre": [
+      53.8085,
+      -0.7337
+    ],
+    "radius_km": 21
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Foulness import: EDM + WFD C2 \u2014 5 river WBs contained in operational catchment opcat 3191 (Foulness); estuaries none; auto-derived by gen_catchment_config.py"
+}

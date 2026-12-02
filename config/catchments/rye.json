@@ -1,0 +1,73 @@
+{
+  "name": "rye",
+  "river": "River Rye",
+  "org_id": "27b92b77-2a97-4120-90c3-aaf796e5a72f",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027068190",
+      "GB104027068200",
+      "GB104027068201",
+      "GB104027068210",
+      "GB104027068220",
+      "GB104027068230",
+      "GB104027068240",
+      "GB104027068250",
+      "GB104027068260",
+      "GB104027068280",
+      "GB104027068320",
+      "GB104027068330",
+      "GB104027068340",
+      "GB104027068370",
+      "GB104027068401",
+      "GB104027068420",
+      "GB104027068430",
+      "GB104027068440",
+      "GB104027068450",
+      "GB104027068470",
+      "GB104027068480",
+      "GB104027068490",
+      "GB104027068500",
+      "GB104027068510",
+      "GB104027068520",
+      "GB104027068530",
+      "GB104027068540",
+      "GB104027068550",
+      "GB104027068560",
+      "GB104027068570",
+      "GB104027068580",
+      "GB104027068591",
+      "GB104027068600",
+      "GB104027068620",
+      "GB104027068630",
+      "GB104027068640"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.11,
+      -1.273,
+      54.437,
+      -0.652
+    ],
+    "centre": [
+      54.2735,
+      -0.9628
+    ],
+    "radius_km": 28
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Rye import: EDM + WFD C2 \u2014 36 river WBs contained in operational catchment opcat 3387 (Rye); estuaries none; auto-derived by gen_catchment_config.py"
+}

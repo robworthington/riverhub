@@ -1,0 +1,46 @@
+{
+  "name": "colne-holme",
+  "river": "Rivers Colne and Holme",
+  "org_id": "75194901-d6e4-45e2-9c70-01ef330a9e8b",
+  "county": "Kirklees",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027057600",
+      "GB104027057610",
+      "GB104027062550",
+      "GB104027063190",
+      "GB104027063250",
+      "GB104027063301",
+      "GB104027063330",
+      "GB104027063340",
+      "GB104027063590"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.508,
+      -2.015,
+      53.696,
+      -1.651
+    ],
+    "centre": [
+      53.6018,
+      -1.833
+    ],
+    "radius_km": 16
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Rivers Colne and Holme import: EDM + WFD C2 \u2014 9 river WBs contained in operational catchment opcat 3097 (Colne and Holme); estuaries none; auto-derived by gen_catchment_config.py"
+}

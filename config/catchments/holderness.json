@@ -1,0 +1,52 @@
+{
+  "name": "holderness",
+  "river": "Holderness and Bridlington streams",
+  "org_id": "03edfe8b-e74c-4953-89cd-eb6e2662ddc7",
+  "county": "East Riding of Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104026066510",
+      "GB104026066530",
+      "GB104026066570",
+      "GB104026066590",
+      "GB104026066600",
+      "GB104026066610",
+      "GB104026066620",
+      "GB104026066630",
+      "GB104026066640",
+      "GB104026066650",
+      "GB104026067200",
+      "GB104026067230",
+      "GB104026072790",
+      "GB104026077770",
+      "GB104026077780"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.56,
+      -0.695,
+      54.206,
+      0.161
+    ],
+    "centre": [
+      53.883,
+      -0.2672
+    ],
+    "radius_km": 46
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Holderness and Bridlington streams import: EDM + WFD C2 \u2014 15 river WBs contained in operational catchment opcat 3057,3214,3025 (Burstwick and Eastern Drains + Gypsey Race + Barmston Sea Drain); estuaries none; auto-derived by gen_catchment_config.py"
+}

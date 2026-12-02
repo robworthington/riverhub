@@ -1,0 +1,73 @@
+{
+  "name": "aire",
+  "river": "River Aire",
+  "org_id": "0c487103-88eb-4da6-b790-edcce6046438",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027062680",
+      "GB104027062740",
+      "GB104027062750",
+      "GB104027062810",
+      "GB104027062830",
+      "GB104027062861",
+      "GB104027062862",
+      "GB104027062870",
+      "GB104027062880",
+      "GB104027062891",
+      "GB104027062900",
+      "GB104027062910",
+      "GB104027062920",
+      "GB104027062930",
+      "GB104027062940",
+      "GB104027062950",
+      "GB104027062960",
+      "GB104027062970",
+      "GB104027062980",
+      "GB104027062990",
+      "GB104027063010",
+      "GB104027063020",
+      "GB104027063033",
+      "GB104027063034",
+      "GB104027063050",
+      "GB104027063060",
+      "GB104027063070",
+      "GB104027063080",
+      "GB104027063090",
+      "GB104027063100",
+      "GB104027063110",
+      "GB104027063120",
+      "GB104027063130",
+      "GB104027064200",
+      "GB104027064210",
+      "GB104027064230"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.669,
+      -2.242,
+      54.127,
+      -0.878
+    ],
+    "centre": [
+      53.8983,
+      -1.5601
+    ],
+    "radius_km": 52
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Aire import: EDM + WFD C2 \u2014 36 river WBs contained in operational catchment opcat 3265,3307,3484 (Lower Aire + Middle Aire + Upper Aire); estuaries none; auto-derived by gen_catchment_config.py"
+}

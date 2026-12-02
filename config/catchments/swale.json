@@ -1,0 +1,83 @@
+{
+  "name": "swale",
+  "river": "River Swale",
+  "org_id": "35281b41-49a8-4435-855c-6cb47908be67",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027068780",
+      "GB104027068790",
+      "GB104027068800",
+      "GB104027068810",
+      "GB104027068820",
+      "GB104027068830",
+      "GB104027068841",
+      "GB104027068850",
+      "GB104027068870",
+      "GB104027068880",
+      "GB104027068900",
+      "GB104027068910",
+      "GB104027068920",
+      "GB104027068930",
+      "GB104027068940",
+      "GB104027068950",
+      "GB104027068960",
+      "GB104027068970",
+      "GB104027068980",
+      "GB104027068990",
+      "GB104027069000",
+      "GB104027069010",
+      "GB104027069020",
+      "GB104027069030",
+      "GB104027069040",
+      "GB104027069050",
+      "GB104027069060",
+      "GB104027069070",
+      "GB104027069080",
+      "GB104027069090",
+      "GB104027069100",
+      "GB104027069110",
+      "GB104027069121",
+      "GB104027069122",
+      "GB104027069130",
+      "GB104027069140",
+      "GB104027069150",
+      "GB104027069160",
+      "GB104027069170",
+      "GB104027069180",
+      "GB104027069450",
+      "GB104027069530",
+      "GB104027069540",
+      "GB104027069550",
+      "GB104027069560",
+      "GB104027069591"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.076,
+      -2.321,
+      54.505,
+      -1.127
+    ],
+    "centre": [
+      54.2907,
+      -1.7239
+    ],
+    "radius_km": 46
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Swale import: EDM + WFD C2 \u2014 46 river WBs contained in operational catchment opcat 3317,3283,3541,3503 (Middle Swale + Lower Swale + Wiske + Upper Swale); estuaries none; auto-derived by gen_catchment_config.py"
+}

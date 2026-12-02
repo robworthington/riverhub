@@ -1,0 +1,70 @@
+{
+  "name": "ure",
+  "river": "River Ure",
+  "org_id": "1c5c2a0d-dd8e-473a-b1e7-2b1ccb16e0b7",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027063800",
+      "GB104027064100",
+      "GB104027064110",
+      "GB104027064130",
+      "GB104027064140",
+      "GB104027064161",
+      "GB104027064162",
+      "GB104027069190",
+      "GB104027069200",
+      "GB104027069210",
+      "GB104027069260",
+      "GB104027069270",
+      "GB104027069300",
+      "GB104027069310",
+      "GB104027069330",
+      "GB104027069340",
+      "GB104027069350",
+      "GB104027069360",
+      "GB104027069380",
+      "GB104027069390",
+      "GB104027069400",
+      "GB104027069410",
+      "GB104027069430",
+      "GB104027069461",
+      "GB104027069463",
+      "GB104027069464",
+      "GB104027069470",
+      "GB104027069480",
+      "GB104027069490",
+      "GB104027069500",
+      "GB104027069510",
+      "GB104027069520",
+      "GB104027069592"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.993,
+      -2.376,
+      54.396,
+      -1.192
+    ],
+    "centre": [
+      54.1944,
+      -1.7844
+    ],
+    "radius_km": 45
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Ure import: EDM + WFD C2 \u2014 33 river WBs contained in operational catchment opcat 3309,3505 (Middle and Lower Ure + Upper Ure); estuaries none; auto-derived by gen_catchment_config.py"
+}

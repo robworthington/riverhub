@@ -1,0 +1,62 @@
+{
+  "name": "ouse-yorkshire",
+  "river": "River Ouse (Yorkshire)",
+  "org_id": "fc197976-5753-427c-9ff7-bc5db0ac41cd",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027063610",
+      "GB104027063620",
+      "GB104027063640",
+      "GB104027063650",
+      "GB104027063660",
+      "GB104027063680",
+      "GB104027063690",
+      "GB104027063710",
+      "GB104027063720",
+      "GB104027063730",
+      "GB104027063780",
+      "GB104027063790",
+      "GB104027063820",
+      "GB104027063830",
+      "GB104027063840",
+      "GB104027063860",
+      "GB104027063870",
+      "GB104027063900",
+      "GB104027063910",
+      "GB104027063920",
+      "GB104027064001",
+      "GB104027064270",
+      "GB104027064280",
+      "GB104027068270",
+      "GB104027069593"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.704,
+      -1.382,
+      54.184,
+      -0.874
+    ],
+    "centre": [
+      53.944,
+      -1.1279
+    ],
+    "radius_km": 32
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Ouse (Yorkshire) import: EDM + WFD C2 \u2014 25 river WBs contained in operational catchment opcat 3499,3280 (Upper Ouse Yorkshire + Lower Ouse Yorkshire); estuaries none; auto-derived by gen_catchment_config.py"
+}

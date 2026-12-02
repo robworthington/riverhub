@@ -1,0 +1,55 @@
+{
+  "name": "rother-doe-lea",
+  "river": "River Rother and Doe Lea",
+  "org_id": "6dabd96d-b79c-4492-a9ee-0834214b8dac",
+  "county": "North East Derbyshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027052280",
+      "GB104027057290",
+      "GB104027057301",
+      "GB104027057310",
+      "GB104027057320",
+      "GB104027057620",
+      "GB104027057630",
+      "GB104027057640",
+      "GB104027057660",
+      "GB104027057670",
+      "GB104027057700",
+      "GB104027057710",
+      "GB104027057720",
+      "GB104027057730",
+      "GB104027057740",
+      "GB104027057771",
+      "GB104027057772",
+      "GB104027057773"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.127,
+      -1.59,
+      53.437,
+      -1.238
+    ],
+    "centre": [
+      53.2823,
+      -1.4139
+    ],
+    "radius_km": 21
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Rother and Doe Lea import: EDM + WFD C2 \u2014 18 river WBs contained in operational catchment opcat 3385 (Rother and Doe Lea); estuaries none; auto-derived by gen_catchment_config.py"
+}

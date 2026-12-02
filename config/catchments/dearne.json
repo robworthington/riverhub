@@ -1,0 +1,52 @@
+{
+  "name": "dearne",
+  "river": "River Dearne",
+  "org_id": "4db58967-f125-4ed1-9cef-01e378c0cdc7",
+  "county": "Barnsley",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027057470",
+      "GB104027057480",
+      "GB104027057510",
+      "GB104027057520",
+      "GB104027057550",
+      "GB104027057560",
+      "GB104027063150",
+      "GB104027063171",
+      "GB104027063172",
+      "GB104027063173",
+      "GB104027063180",
+      "GB104027063220",
+      "GB104027063230",
+      "GB104027063260",
+      "GB104027063310"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.461,
+      -1.744,
+      53.652,
+      -1.217
+    ],
+    "centre": [
+      53.5565,
+      -1.4809
+    ],
+    "radius_km": 21
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Dearne import: EDM + WFD C2 \u2014 15 river WBs contained in operational catchment opcat 3125 (Dearne); estuaries none; auto-derived by gen_catchment_config.py"
+}

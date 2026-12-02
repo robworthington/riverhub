@@ -1,0 +1,74 @@
+{
+  "name": "don",
+  "river": "River Don",
+  "org_id": "a452b3a2-5b56-4979-97c5-b1177b5d359b",
+  "county": "Sheffield",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027057340",
+      "GB104027057360",
+      "GB104027057370",
+      "GB104027057380",
+      "GB104027057390",
+      "GB104027057400",
+      "GB104027057411",
+      "GB104027057412",
+      "GB104027057413",
+      "GB104027057420",
+      "GB104027057430",
+      "GB104027057440",
+      "GB104027057452",
+      "GB104027057460",
+      "GB104027057490",
+      "GB104027057500",
+      "GB104027057530",
+      "GB104027057541",
+      "GB104027057591",
+      "GB104027057750",
+      "GB104027057760",
+      "GB104027063140",
+      "GB104027063200",
+      "GB104027063240",
+      "GB104027063280",
+      "GB104027063290",
+      "GB104027063320",
+      "GB104027063360",
+      "GB104027063370",
+      "GB104027063380",
+      "GB104027063390",
+      "GB104027063400",
+      "GB104027063411",
+      "GB104027064242",
+      "GB104027064243",
+      "GB104027064244",
+      "GB104027064260"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.281,
+      -1.835,
+      53.743,
+      -0.792
+    ],
+    "centre": [
+      53.5122,
+      -1.3136
+    ],
+    "radius_km": 43
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Don import: EDM + WFD C2 \u2014 37 river WBs contained in operational catchment opcat 3312,3272,3490 (Middle Don + Lower Don + Upper Don); estuaries none; auto-derived by gen_catchment_config.py"
+}

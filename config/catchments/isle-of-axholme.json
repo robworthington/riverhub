@@ -8,6 +8,13 @@
     "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
     "annual_sheet_match": "Severn Trent Water"
   },
+  "extra_companies": [
+    {
+      "name": "Yorkshire Water",
+      "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+      "annual_sheet_match": "Yorkshire Water"
+    }
+  ],
   "wfd": {
     "wb_ids": [
       "GB104028058240",
