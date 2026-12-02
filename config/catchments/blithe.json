@@ -1,0 +1,40 @@
+{
+  "name": "blithe",
+  "river": "River Blithe",
+  "org_id": "1b34ac68-86e9-4612-8424-b74e00c2127a",
+  "county": "East Staffordshire",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028046491",
+      "GB104028046520",
+      "GB104028052290"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.742,
+      -2.124,
+      53.041,
+      -1.793
+    ],
+    "centre": [
+      52.8915,
+      -1.9586
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Blithe import: EDM + WFD C2 \u2014 3 river WBs contained in operational catchment opcat 3035 (Blithe Rivers and Lakes); estuaries none; auto-derived by gen_catchment_config.py"
+}

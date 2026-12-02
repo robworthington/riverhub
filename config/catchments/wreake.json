@@ -1,0 +1,53 @@
+{
+  "name": "wreake",
+  "river": "River Wreake",
+  "org_id": "620ff9fb-1e16-46e0-bef5-074616084283",
+  "county": "Melton",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028047440",
+      "GB104028047450",
+      "GB104028047460",
+      "GB104028047470",
+      "GB104028047481",
+      "GB104028047500",
+      "GB104028047510",
+      "GB104028047520",
+      "GB104028047540",
+      "GB104028047550",
+      "GB104028047560",
+      "GB104028047570",
+      "GB104028047580",
+      "GB104028047590",
+      "GB104028047600",
+      "GB104028047610"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.621,
+      -1.132,
+      52.861,
+      -0.665
+    ],
+    "centre": [
+      52.741,
+      -0.8982
+    ],
+    "radius_km": 21
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Wreake import: EDM + WFD C2 \u2014 16 river WBs contained in operational catchment opcat 3546 (Wreake River); estuaries none; auto-derived by gen_catchment_config.py"
+}

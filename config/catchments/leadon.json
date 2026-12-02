@@ -1,0 +1,45 @@
+{
+  "name": "leadon",
+  "river": "River Leadon",
+  "org_id": "07707cfc-c777-44e6-b9c6-d993ae9e3c99",
+  "county": "Forest of Dean",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054032480",
+      "GB109054032490",
+      "GB109054032511",
+      "GB109054032520",
+      "GB109054039550",
+      "GB109054039590",
+      "GB109054039620",
+      "GB109054039640"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.86,
+      -2.563,
+      52.161,
+      -2.255
+    ],
+    "centre": [
+      52.0107,
+      -2.4091
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Leadon import: EDM + WFD C2 \u2014 8 river WBs contained in operational catchment opcat 3250 (Leadon); estuaries none; auto-derived by gen_catchment_config.py"
+}

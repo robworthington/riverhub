@@ -1,0 +1,60 @@
+{
+  "name": "tame-west-midlands",
+  "river": "River Tame (West Midlands)",
+  "org_id": "8869724a-1bf5-4dee-841f-b26e8e43e14c",
+  "county": "Birmingham",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028042420",
+      "GB104028042490",
+      "GB104028042501",
+      "GB104028042502",
+      "GB104028042510",
+      "GB104028042520",
+      "GB104028042540",
+      "GB104028042550",
+      "GB104028042601",
+      "GB104028042630",
+      "GB104028042640",
+      "GB104028046440",
+      "GB104028046450",
+      "GB104028046480",
+      "GB104028046841",
+      "GB104028046842",
+      "GB104028046860",
+      "GB104028046901",
+      "GB104028046930",
+      "GB104028046950",
+      "GB104028046990",
+      "GB104028047000",
+      "GB104028047050"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.337,
+      -2.146,
+      52.748,
+      -1.569
+    ],
+    "centre": [
+      52.5424,
+      -1.8575
+    ],
+    "radius_km": 30
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Tame (West Midlands) import: EDM + WFD C2 \u2014 23 river WBs contained in operational catchment opcat 3437,3438 (Tame Lower Rivers and Lakes + Tame Upper Rivers); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,67 @@
+{
+  "name": "soar",
+  "river": "River Soar",
+  "org_id": "b8086f2a-2b40-4e1a-b722-a0d0f4e53b01",
+  "county": "Charnwood",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028042560",
+      "GB104028042580",
+      "GB104028042590",
+      "GB104028042620",
+      "GB104028046600",
+      "GB104028046620",
+      "GB104028046630",
+      "GB104028046650",
+      "GB104028046730",
+      "GB104028046810",
+      "GB104028046870",
+      "GB104028046880",
+      "GB104028046910",
+      "GB104028046920",
+      "GB104028046940",
+      "GB104028046960",
+      "GB104028046980",
+      "GB104028047010",
+      "GB104028047030",
+      "GB104028047060",
+      "GB104028047070",
+      "GB104028047080",
+      "GB104028047090",
+      "GB104028047100",
+      "GB104028047110",
+      "GB104028047150",
+      "GB104028047170",
+      "GB104028047211",
+      "GB104028047212",
+      "GB104028047410"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.441,
+      -1.423,
+      52.887,
+      -0.907
+    ],
+    "centre": [
+      52.6639,
+      -1.1649
+    ],
+    "radius_km": 31
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Soar import: EDM + WFD C2 \u2014 30 river WBs contained in operational catchment opcat 3407 (Soar River); estuaries none; auto-derived by gen_catchment_config.py"
+}

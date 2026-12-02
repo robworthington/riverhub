@@ -1,0 +1,46 @@
+{
+  "name": "sow",
+  "river": "River Sow",
+  "org_id": "9aa159fd-b33e-4255-b8bb-86d28ad9e855",
+  "county": "Stafford",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028046790",
+      "GB104028047141",
+      "GB104028047190",
+      "GB104028047220",
+      "GB104028052990",
+      "GB104028053000",
+      "GB104028053010",
+      "GB104028053050",
+      "GB104028053080"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.738,
+      -2.395,
+      53.016,
+      -1.997
+    ],
+    "centre": [
+      52.8773,
+      -2.1963
+    ],
+    "radius_km": 21
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Sow import: EDM + WFD C2 \u2014 9 river WBs contained in operational catchment opcat 3420 (Sow Rivers and Lakes); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "erewash",
+  "river": "River Erewash",
+  "org_id": "2e527c29-157e-4d41-a002-0204ccab50f5",
+  "county": "Erewash",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028052480",
+      "GB104028052511",
+      "GB104028052520",
+      "GB104028052570",
+      "GB104028052590",
+      "GB104028052620",
+      "GB104028052740"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.868,
+      -1.43,
+      53.129,
+      -1.213
+    ],
+    "centre": [
+      52.9982,
+      -1.3214
+    ],
+    "radius_km": 17
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Erewash import: EDM + WFD C2 \u2014 7 river WBs contained in operational catchment opcat 3174 (Erewash River); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,46 @@
+{
+  "name": "churnet",
+  "river": "River Churnet",
+  "org_id": "bb1bc8f7-f0b5-4a95-83ea-84e0f53717cc",
+  "county": "Staffordshire Moorlands",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028052651",
+      "GB104028052652",
+      "GB104028052690",
+      "GB104028052711",
+      "GB104028052730",
+      "GB104028052770",
+      "GB104028052790",
+      "GB104028052800",
+      "GB104028052820"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.922,
+      -2.154,
+      53.192,
+      -1.821
+    ],
+    "centre": [
+      53.0568,
+      -1.9874
+    ],
+    "radius_km": 19
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Churnet import: EDM + WFD C2 \u2014 9 river WBs contained in operational catchment opcat 3080 (Churnet Rivers and Lakes); estuaries none; auto-derived by gen_catchment_config.py"
+}

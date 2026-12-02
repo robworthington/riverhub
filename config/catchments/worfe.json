@@ -1,0 +1,45 @@
+{
+  "name": "worfe",
+  "river": "River Worfe",
+  "org_id": "68612c7f-b19d-4898-83f5-ca0210c6ef49",
+  "county": "Shropshire",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054045020",
+      "GB109054050060",
+      "GB109054050070",
+      "GB109054050080",
+      "GB109054050250",
+      "GB109054050260",
+      "GB109054050270",
+      "GB109054050280"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.479,
+      -2.487,
+      52.741,
+      -2.215
+    ],
+    "centre": [
+      52.6098,
+      -2.3511
+    ],
+    "radius_km": 18
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Worfe import: EDM + WFD C2 \u2014 8 river WBs contained in operational catchment opcat 3544 (Worfe River); estuaries none; auto-derived by gen_catchment_config.py"
+}

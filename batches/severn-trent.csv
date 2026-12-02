@@ -1,0 +1,55 @@
+approve,opcat_id,opcat_name,management_catchment,rbd,outlets,other_companies,river_name,slug,org_id,skip_estuaries,notes
+yes,3437,Tame Lower Rivers and Lakes,Tame Anker and Mease,Humber,265,,River Tame (West Midlands),tame-west-midlands,8869724a-1bf5-4dee-841f-b26e8e43e14c,,approved by Rob 1 Dec 2026
+yes,3407,Soar River,Soar,Humber,197,,River Soar,soar,b8086f2a-2b40-4e1a-b722-a0d0f4e53b01,,approved by Rob 1 Dec 2026
+yes,3470,Trent - Source to Sow Rivers,Trent Valley Staffordshire,Humber,135,,River Trent,trent,2bb3d608-0021-45ca-83f5-e0fec0360288,3228,approved by Rob 1 Dec 2026; estuary 3228 shared with ancholme: given to ancholme
+yes,3135,Derwent Middle - Derbyshire,Derwent Derbyshire,Humber,120,,River Derwent (Derbyshire),derwent-derbyshire,3de5f57e-029b-4ed5-8f1a-5b738a104254,,approved by Rob 1 Dec 2026
+yes,3020,Avon Rural Rivers and Lakes,Avon Warwickshire,Severn,108,,River Avon (Warwickshire),avon-warwickshire,56b02dca-79c5-4776-9687-092c7167cec8,,approved by Rob 1 Dec 2026
+yes,3229,Idle River,Idle and Torne,Humber,103,,River Idle,idle,6f4b69fc-2d13-4496-b88c-4f7d925fe242,,approved by Rob 1 Dec 2026
+yes,3438,Tame Upper Rivers,Tame Anker and Mease,Humber,90,,River Tame (West Midlands),tame-west-midlands,8869724a-1bf5-4dee-841f-b26e8e43e14c,,approved by Rob 1 Dec 2026
+yes,3341,Nottingham Urban,Lower Trent and Erewash,Humber,89,,River Leen and Nottingham brooks,leen-nottingham,6f66dd82-4dd0-4426-98d4-1d330ff19b29,,approved by Rob 1 Dec 2026
+yes,3502,Upper Stour Worcestershire Rivers and Lakes,Severn Middle Worcestershire,Severn,87,,River Stour (Worcestershire),stour-worcestershire,80e1b484-4194-49f7-bb9d-2e5609e64359,,approved by Rob 1 Dec 2026
+yes,3174,Erewash River,Lower Trent and Erewash,Humber,85,,River Erewash,erewash,2e527c29-157e-4d41-a002-0204ccab50f5,,approved by Rob 1 Dec 2026
+yes,3396,"Sence, Anker and Bourne Rivers and Lakes",Tame Anker and Mease,Humber,84,,River Anker,anker,3e101ed9-eb58-47ab-a2db-9405a08b134f,,approved by Rob 1 Dec 2026
+yes,3137,Derwent Upper -  Derbyshire,Derwent Derbyshire,Humber,75,,River Derwent (Derbyshire),derwent-derbyshire,3de5f57e-029b-4ed5-8f1a-5b738a104254,,approved by Rob 1 Dec 2026
+yes,3018,Avon - Midlands West,Avon Warwickshire,Severn,72,,River Avon (Warwickshire),avon-warwickshire,56b02dca-79c5-4776-9687-092c7167cec8,,approved by Rob 1 Dec 2026
+yes,3134,Derwent Lower - Derbyshire,Derwent Derbyshire,Humber,60,,River Derwent (Derbyshire),derwent-derbyshire,3de5f57e-029b-4ed5-8f1a-5b738a104254,,approved by Rob 1 Dec 2026
+yes,3546,Wreake River,Soar,Humber,54,,River Wreake,wreake,620ff9fb-1e16-46e0-bef5-074616084283,,approved by Rob 1 Dec 2026
+yes,3416,South Nottinghamshire B,Lower Trent and Erewash,Humber,46,,South Nottinghamshire rivers,south-nottinghamshire,84f87184-0b60-40b4-9b99-ca7ec4f334b0,,approved by Rob 1 Dec 2026
+yes,3473,Trent and Tributaries,Lower Trent and Erewash,Humber,45,,River Trent,trent,2bb3d608-0021-45ca-83f5-e0fec0360288,,approved by Rob 1 Dec 2026; estuary 3228 shared with ancholme: given to ancholme
+yes,3356,Penk Rivers and Lakes,Trent Valley Staffordshire,Humber,44,,River Penk,penk,debe6593-52b5-4109-99dd-ecab271a0821,,approved by Rob 1 Dec 2026
+yes,3143,Dove Lower Rivers and Lakes,Dove,Humber,40,,River Dove (Derbyshire and Staffordshire),dove-derbyshire,001b59eb-b21d-4052-9844-9f520d8705ed,,approved by Rob 1 Dec 2026
+yes,3321,Morda and Severn North Shropshire,Severn Uplands,Severn,39,,River Severn (Shropshire to Gloucester),severn,7fe9fcd6-21d8-493f-997b-fa542502619c,3400,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3021,Avon Urban Rivers and Lakes,Avon Warwickshire,Severn,39,,River Avon (Warwickshire),avon-warwickshire,56b02dca-79c5-4776-9687-092c7167cec8,,approved by Rob 1 Dec 2026
+yes,3472,Trent - Tame to Dove Rivers,Tame Anker and Mease,Humber,36,,River Trent,trent,2bb3d608-0021-45ca-83f5-e0fec0360288,,approved by Rob 1 Dec 2026; estuary 3228 shared with ancholme: given to ancholme
+yes,3359,Perry Roden and Tern North Shropshire,Severn Middle Shropshire,Severn,33,,River Tern,tern,da826dcc-2004-4e2b-a549-41940a9c2b6e,,approved by Rob 1 Dec 2026
+yes,3303,Mease Rivers,Tame Anker and Mease,Humber,28,,River Mease,mease,88b06fae-ab54-4841-be55-87080ed07c72,,approved by Rob 1 Dec 2026
+yes,3401,Severn River Worcestershire,Severn Middle Worcestershire,Severn,27,,River Severn (Shropshire to Gloucester),severn,7fe9fcd6-21d8-493f-997b-fa542502619c,,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3425,Stour River and Tributaries,Severn Middle Worcestershire,Severn,26,,River Stour (Worcestershire),stour-worcestershire,80e1b484-4194-49f7-bb9d-2e5609e64359,,approved by Rob 1 Dec 2026
+yes,3474,Trent River,Lower Trent and Erewash,Humber,25,,River Trent,trent,2bb3d608-0021-45ca-83f5-e0fec0360288,,approved by Rob 1 Dec 2026; estuary 3228 shared with ancholme: given to ancholme
+yes,3471,Trent - Sow to Tame Rivers and Lakes,Trent Valley Staffordshire,Humber,25,,River Trent,trent,2bb3d608-0021-45ca-83f5-e0fec0360288,,approved by Rob 1 Dec 2026; estuary 3228 shared with ancholme: given to ancholme
+yes,3194,Frome and Cam,Severn Vale,Severn,24,,Rivers Frome and Cam (Gloucestershire),frome-gloucestershire,63c83f19-3afb-4229-ab9d-e5b8846fa3de,3400,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3234,Isle of Axholme,Idle and Torne,Humber,23,,Isle of Axholme and River Torne,isle-of-axholme,3cf9ae30-7d55-4fb0-8366-370d5f4cdb12,3228,approved by Rob 1 Dec 2026; estuary 3228 shared with ancholme: given to ancholme
+yes,3144,Dove Upper Rivers and Lakes,Dove,Humber,22,,River Dove (Derbyshire and Staffordshire),dove-derbyshire,001b59eb-b21d-4052-9844-9f520d8705ed,,approved by Rob 1 Dec 2026
+yes,3080,Churnet Rivers and Lakes,Dove,Humber,22,,River Churnet,churnet,bb1bc8f7-f0b5-4a95-83ea-84e0f53717cc,,approved by Rob 1 Dec 2026
+yes,3038,Blythe Rivers,Tame Anker and Mease,Humber,20,,River Blythe,blythe,314f23db-594f-4e8a-b150-d95a7f290116,,approved by Rob 1 Dec 2026
+yes,3399,Severn River and Tributaries,Severn Vale,Severn,18,,River Severn (Shropshire to Gloucester),severn,7fe9fcd6-21d8-493f-997b-fa542502619c,,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3454,Telford North,Severn Middle Shropshire,Severn,18,,River Tern,tern,da826dcc-2004-4e2b-a549-41940a9c2b6e,,approved by Rob 1 Dec 2026
+yes,3456,Teme Lower,Teme,Severn,18,,River Teme,teme,68cde6d8-aee0-4500-89ad-c6c0743d5c2a,,approved by Rob 1 Dec 2026
+yes,3370,Rea Brook,Severn Uplands,Severn,18,,Rea Brook,rea-brook,eaf8d7ff-d1f2-48a7-977c-e5d725ed1ba6,,approved by Rob 1 Dec 2026
+yes,3455,Telford South,Severn Middle Worcestershire,Severn,17,,River Severn (Shropshire to Gloucester),severn,7fe9fcd6-21d8-493f-997b-fa542502619c,,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3415,South Nottinghamshire A,Lower Trent and Erewash,Humber,15,,South Nottinghamshire rivers,south-nottinghamshire,84f87184-0b60-40b4-9b99-ca7ec4f334b0,,approved by Rob 1 Dec 2026
+yes,3457,Teme Upper,Teme,Severn,13,,River Teme,teme,68cde6d8-aee0-4500-89ad-c6c0743d5c2a,,approved by Rob 1 Dec 2026
+yes,3189,Forest of Dean,Severn Vale,Severn,12,,Forest of Dean streams,forest-of-dean,086b2c4c-249f-4eb7-b045-4cf058756294,3400,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3420,Sow Rivers and Lakes,Trent Valley Staffordshire,Humber,12,,River Sow,sow,9aa159fd-b33e-4255-b8bb-86d28ad9e855,,approved by Rob 1 Dec 2026
+yes,3204,Gloucester Tributaries,Severn Vale,Severn,11,,River Severn (Shropshire to Gloucester),severn,7fe9fcd6-21d8-493f-997b-fa542502619c,,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3250,Leadon,Severn Vale,Severn,11,,River Leadon,leadon,07707cfc-c777-44e6-b9c6-d993ae9e3c99,3400,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3296,Malvern Hills,Severn Vale,Severn,11,,River Severn (Shropshire to Gloucester),severn,7fe9fcd6-21d8-493f-997b-fa542502619c,,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3404,Shropshire West,Severn Middle Worcestershire,Severn,10,,River Severn (Shropshire to Gloucester),severn,7fe9fcd6-21d8-493f-997b-fa542502619c,,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3544,Worfe River,Severn Middle Worcestershire,Severn,10,,River Worfe,worfe,68612c7f-b19d-4898-83f5-ca0210c6ef49,,approved by Rob 1 Dec 2026
+yes,3389,Salwarpe River,Severn Middle Worcestershire,Severn,9,,River Salwarpe,salwarpe,27798194-fe31-4a5f-a101-ee411d795436,,approved by Rob 1 Dec 2026
+yes,3078,"Chelt, Hatherley and Normans Brook",Severn Vale,Severn,7,,River Chelt,chelt,717d892f-3212-4037-a67f-8029e09f3512,,approved by Rob 1 Dec 2026
+yes,3035,Blithe Rivers and Lakes,Trent Valley Staffordshire,Humber,6,,River Blithe,blithe,1b34ac68-86e9-4612-8424-b74e00c2127a,,approved by Rob 1 Dec 2026
+yes,3110,Cound Brook,Severn Uplands,Severn,2,,River Severn (Shropshire to Gloucester),severn,7fe9fcd6-21d8-493f-997b-fa542502619c,,approved by Rob 1 Dec 2026; estuary 3400 shared with lower-severn-vale: given to lower-severn-vale
+yes,3081,Clun River,Teme,Severn,2,,River Teme,teme,68cde6d8-aee0-4500-89ad-c6c0743d5c2a,,approved by Rob 1 Dec 2026
+done,3012,Ancholme,Louth Grimsby and Ancholme,Humber,2,Anglian Water (39),River Ancholme,ancholme,,,already onboarded as 'ancholme'
+,3439,Tanat,Severn Uplands,Severn,1,,River Tanat,tanat,,,leave for Welsh W5c (upper Severn); 1 outlet

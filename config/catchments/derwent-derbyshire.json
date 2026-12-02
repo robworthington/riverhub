@@ -1,0 +1,76 @@
+{
+  "name": "derwent-derbyshire",
+  "river": "River Derwent (Derbyshire)",
+  "org_id": "3de5f57e-029b-4ed5-8f1a-5b738a104254",
+  "county": "Derbyshire Dales",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028052300",
+      "GB104028052310",
+      "GB104028052320",
+      "GB104028052330",
+      "GB104028052340",
+      "GB104028052350",
+      "GB104028052360",
+      "GB104028052370",
+      "GB104028052380",
+      "GB104028052390",
+      "GB104028052430",
+      "GB104028052610",
+      "GB104028052720",
+      "GB104028052760",
+      "GB104028052810",
+      "GB104028052830",
+      "GB104028052840",
+      "GB104028052850",
+      "GB104028053240",
+      "GB104028053450",
+      "GB104028053460",
+      "GB104028057800",
+      "GB104028057810",
+      "GB104028057820",
+      "GB104028057830",
+      "GB104028057850",
+      "GB104028057860",
+      "GB104028057870",
+      "GB104028057880",
+      "GB104028057890",
+      "GB104028057900",
+      "GB104028057910",
+      "GB104028057930",
+      "GB104028057940",
+      "GB104028057950",
+      "GB104028057960",
+      "GB104028058450",
+      "GB104028058460",
+      "GB104028058470"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.853,
+      -1.975,
+      53.497,
+      -1.268
+    ],
+    "centre": [
+      53.1752,
+      -1.6218
+    ],
+    "radius_km": 43
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Derwent (Derbyshire) import: EDM + WFD C2 \u2014 39 river WBs contained in operational catchment opcat 3135,3137,3134 (Derwent Middle - Derbyshire + Derwent Upper -  Derbyshire + Derwent Lower - Derbyshire); estuaries none; auto-derived by gen_catchment_config.py"
+}

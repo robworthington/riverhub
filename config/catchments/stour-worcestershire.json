@@ -1,0 +1,48 @@
+{
+  "name": "stour-worcestershire",
+  "river": "River Stour (Worcestershire)",
+  "org_id": "80e1b484-4194-49f7-bb9d-2e5609e64359",
+  "county": "South Staffordshire",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054044530",
+      "GB109054044570",
+      "GB109054044610",
+      "GB109054044710",
+      "GB109054044740",
+      "GB109054044750",
+      "GB109054044781",
+      "GB109054044811",
+      "GB109054044830",
+      "GB109054044930",
+      "GB109054049340"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.323,
+      -2.331,
+      52.634,
+      -1.999
+    ],
+    "centre": [
+      52.4785,
+      -2.1649
+    ],
+    "radius_km": 21
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Stour (Worcestershire) import: EDM + WFD C2 \u2014 11 river WBs contained in operational catchment opcat 3502,3425 (Upper Stour Worcestershire Rivers and Lakes + Stour River and Tributaries); estuaries none; auto-derived by gen_catchment_config.py"
+}

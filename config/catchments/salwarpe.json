@@ -1,0 +1,43 @@
+{
+  "name": "salwarpe",
+  "river": "River Salwarpe",
+  "org_id": "27798194-fe31-4a5f-a101-ee411d795436",
+  "county": "Wychavon",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054044170",
+      "GB109054044180",
+      "GB109054044200",
+      "GB109054044220",
+      "GB109054044230",
+      "GB109054044240"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.213,
+      -2.263,
+      52.411,
+      -1.989
+    ],
+    "centre": [
+      52.3122,
+      -2.126
+    ],
+    "radius_km": 15
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Salwarpe import: EDM + WFD C2 \u2014 6 river WBs contained in operational catchment opcat 3389 (Salwarpe River); estuaries none; auto-derived by gen_catchment_config.py"
+}

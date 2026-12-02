@@ -1,0 +1,55 @@
+{
+  "name": "dove-derbyshire",
+  "river": "River Dove (Derbyshire and Staffordshire)",
+  "org_id": "001b59eb-b21d-4052-9844-9f520d8705ed",
+  "county": "Derbyshire Dales",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028046530",
+      "GB104028046540",
+      "GB104028052410",
+      "GB104028052420",
+      "GB104028052440",
+      "GB104028052450",
+      "GB104028052460",
+      "GB104028052470",
+      "GB104028052580",
+      "GB104028052670",
+      "GB104028052700",
+      "GB104028052750",
+      "GB104028052870",
+      "GB104028052891",
+      "GB104028052900",
+      "GB104028053090",
+      "GB104028053100",
+      "GB104028057780"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.8,
+      -2.08,
+      53.244,
+      -1.574
+    ],
+    "centre": [
+      53.0223,
+      -1.8269
+    ],
+    "radius_km": 30
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Dove (Derbyshire and Staffordshire) import: EDM + WFD C2 \u2014 18 river WBs contained in operational catchment opcat 3143,3144 (Dove Lower Rivers and Lakes + Dove Upper Rivers and Lakes); estuaries none; auto-derived by gen_catchment_config.py"
+}

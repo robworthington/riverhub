@@ -1,0 +1,60 @@
+{
+  "name": "south-nottinghamshire",
+  "river": "South Nottinghamshire rivers",
+  "org_id": "84f87184-0b60-40b4-9b99-ca7ec4f334b0",
+  "county": "Rushcliffe",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028047230",
+      "GB104028047240",
+      "GB104028052490",
+      "GB104028052501",
+      "GB104028052631",
+      "GB104028052632",
+      "GB104028052633",
+      "GB104028053020",
+      "GB104028053030",
+      "GB104028053040",
+      "GB104028053060",
+      "GB104028053070",
+      "GB104028053150",
+      "GB104028053180",
+      "GB104028053200",
+      "GB104028053230",
+      "GB104028053290",
+      "GB104028053330",
+      "GB104028053350",
+      "GB104028053370",
+      "GB104028053390",
+      "GB104028053410",
+      "GB104028053420"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.78,
+      -1.24,
+      53.152,
+      -0.725
+    ],
+    "centre": [
+      52.9661,
+      -0.9826
+    ],
+    "radius_km": 27
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "South Nottinghamshire rivers import: EDM + WFD C2 \u2014 23 river WBs contained in operational catchment opcat 3416,3415 (South Nottinghamshire B + South Nottinghamshire A); estuaries none; auto-derived by gen_catchment_config.py"
+}

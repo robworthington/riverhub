@@ -1,0 +1,42 @@
+{
+  "name": "forest-of-dean",
+  "river": "Forest of Dean streams",
+  "org_id": "086b2c4c-249f-4eb7-b045-4cf058756294",
+  "county": "Forest of Dean",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB109054032530",
+      "GB109054032560",
+      "GB109054032610",
+      "GB109054032640",
+      "GB109054032710"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      51.599,
+      -2.672,
+      51.891,
+      -2.392
+    ],
+    "centre": [
+      51.7449,
+      -2.5322
+    ],
+    "radius_km": 19
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Forest of Dean streams import: EDM + WFD C2 \u2014 5 river WBs contained in operational catchment opcat 3189 (Forest of Dean); estuaries none; auto-derived by gen_catchment_config.py"
+}

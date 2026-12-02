@@ -1,0 +1,42 @@
+{
+  "name": "mease",
+  "river": "River Mease",
+  "org_id": "88b06fae-ab54-4841-be55-87080ed07c72",
+  "county": "North West Leicestershire",
+  "company": {
+    "name": "Severn Trent Water",
+    "edm_feed": "https://services1.arcgis.com/NO7lTIlnxRMMG9Gw/arcgis/rest/services/Severn_Trent_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Severn Trent Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104028046550",
+      "GB104028046560",
+      "GB104028046570",
+      "GB104028046580",
+      "GB104028046590"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      52.638,
+      -1.732,
+      52.792,
+      -1.404
+    ],
+    "centre": [
+      52.7153,
+      -1.5677
+    ],
+    "radius_km": 15
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Mease import: EDM + WFD C2 \u2014 5 river WBs contained in operational catchment opcat 3303 (Mease Rivers); estuaries none; auto-derived by gen_catchment_config.py"
+}
