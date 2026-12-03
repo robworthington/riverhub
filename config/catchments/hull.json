@@ -1,0 +1,64 @@
+{
+  "name": "hull",
+  "river": "River Hull",
+  "org_id": "f3d039c7-71d8-48d5-92c7-9e3c6bdebf8e",
+  "county": "East Riding of Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104026066750",
+      "GB104026066790",
+      "GB104026066800",
+      "GB104026066820",
+      "GB104026066841",
+      "GB104026066860",
+      "GB104026066890",
+      "GB104026066901",
+      "GB104026066910",
+      "GB104026066941",
+      "GB104026066950",
+      "GB104026066960",
+      "GB104026066970",
+      "GB104026066980",
+      "GB104026066990",
+      "GB104026067000",
+      "GB104026067010",
+      "GB104026067021",
+      "GB104026067031",
+      "GB104026067040",
+      "GB104026067041",
+      "GB104026067080",
+      "GB104026067090",
+      "GB104026067101",
+      "GB104026067130",
+      "GB104026067211",
+      "GB104026067212"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.697,
+      -0.796,
+      54.124,
+      -0.074
+    ],
+    "centre": [
+      53.9104,
+      -0.4351
+    ],
+    "radius_km": 34
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Hull import: EDM + WFD C2 \u2014 27 river WBs contained in operational catchment opcat 3274,3492 (Lower Hull + Upper Hull); estuaries none; auto-derived by gen_catchment_config.py"
+}

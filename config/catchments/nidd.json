@@ -1,0 +1,54 @@
+{
+  "name": "nidd",
+  "river": "River Nidd",
+  "org_id": "7e7f0dcf-2406-4d45-9ae2-8f7324a80702",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027063700",
+      "GB104027063741",
+      "GB104027063742",
+      "GB104027063760",
+      "GB104027063770",
+      "GB104027063810",
+      "GB104027063850",
+      "GB104027063880",
+      "GB104027063890",
+      "GB104027068292",
+      "GB104027068294",
+      "GB104027068295",
+      "GB104027068296",
+      "GB104027068297",
+      "GB104027068298",
+      "GB104027068300",
+      "GB104027068380"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.907,
+      -2.016,
+      54.222,
+      -1.202
+    ],
+    "centre": [
+      54.0646,
+      -1.6093
+    ],
+    "radius_km": 32
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Nidd import: EDM + WFD C2 \u2014 17 river WBs contained in operational catchment opcat 3308,3497 (Middle and Lower Nidd + Upper Nidd); estuaries none; auto-derived by gen_catchment_config.py"
+}

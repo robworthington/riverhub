@@ -1,0 +1,43 @@
+{
+  "name": "foss",
+  "river": "River Foss",
+  "org_id": "eef3e519-9610-4924-a4f1-f8b014ca0b5e",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027063500",
+      "GB104027063520",
+      "GB104027063530",
+      "GB104027063540",
+      "GB104027063560",
+      "GB104027067760"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.937,
+      -1.173,
+      54.182,
+      -0.915
+    ],
+    "centre": [
+      54.0595,
+      -1.044
+    ],
+    "radius_km": 16
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Foss import: EDM + WFD C2 \u2014 6 river WBs contained in operational catchment opcat 3190 (Foss); estuaries none; auto-derived by gen_catchment_config.py"
+}

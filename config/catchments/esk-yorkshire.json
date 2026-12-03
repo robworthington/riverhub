@@ -1,0 +1,61 @@
+{
+  "name": "esk-yorkshire",
+  "river": "River Esk and North Yorkshire coast",
+  "org_id": "b484d16b-29b7-4ca8-ba9d-e8c5be0e6063",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027068010",
+      "GB104027068020",
+      "GB104027068030",
+      "GB104027068050",
+      "GB104027068060",
+      "GB104027068070",
+      "GB104027068080",
+      "GB104027068090",
+      "GB104027068100",
+      "GB104027068110",
+      "GB104027068120",
+      "GB104027068130",
+      "GB104027068140",
+      "GB104027068150",
+      "GB104027068160",
+      "GB104027068170",
+      "GB104027068610",
+      "GB104027068710",
+      "GB104027068720",
+      "GB104027068750",
+      "GB104027068770"
+    ],
+    "estuary_opcat_ids": [
+      3179,
+      3446
+    ],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.103,
+      -1.311,
+      54.748,
+      -0.036
+    ],
+    "centre": [
+      54.4251,
+      -0.6733
+    ],
+    "radius_km": 55
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Esk and North Yorkshire coast import: EDM + WFD C2 \u2014 21 river WBs contained in operational catchment opcat 3177,3390,3381 (Esk + Sandsend and Staithes + Robin Hoods Bay); estuaries Esk TraC (3179), Tees Lower and Estuary TraC (3446); auto-derived by gen_catchment_config.py"
+}

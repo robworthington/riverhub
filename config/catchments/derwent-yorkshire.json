@@ -1,0 +1,71 @@
+{
+  "name": "derwent-yorkshire",
+  "river": "River Derwent (Yorkshire)",
+  "org_id": "cf07ab9a-c5ee-4921-9836-5e911b99e1bc",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027063420",
+      "GB104027063430",
+      "GB104027063440",
+      "GB104027063450",
+      "GB104027063460",
+      "GB104027063470",
+      "GB104027063480",
+      "GB104027063490",
+      "GB104027063510",
+      "GB104027063550",
+      "GB104027063570",
+      "GB104027063580",
+      "GB104027063630",
+      "GB104027067750",
+      "GB104027067790",
+      "GB104027067800",
+      "GB104027067811",
+      "GB104027067870",
+      "GB104027067880",
+      "GB104027067890",
+      "GB104027067900",
+      "GB104027067910",
+      "GB104027067930",
+      "GB104027067950",
+      "GB104027067960",
+      "GB104027067971",
+      "GB104027067980",
+      "GB104027067990",
+      "GB104027068040",
+      "GB104027068311",
+      "GB104027068312",
+      "GB104027068313",
+      "GB104027068460",
+      "GB104027073281"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.729,
+      -1.107,
+      54.424,
+      -0.172
+    ],
+    "centre": [
+      54.0764,
+      -0.6393
+    ],
+    "radius_km": 50
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Derwent (Yorkshire) import: EDM + WFD C2 \u2014 34 river WBs contained in operational catchment opcat 3311,3489,3271 (Middle Derwent Yorkshire + Upper Derwent Yorkshire + Lower Derwent Yorkshire); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,65 @@
+{
+  "name": "calder-yorkshire",
+  "river": "River Calder (West Yorkshire)",
+  "org_id": "d80b811a-f562-491f-8da0-70a02137c953",
+  "county": "Calderdale",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB104027062510",
+      "GB104027062520",
+      "GB104027062530",
+      "GB104027062540",
+      "GB104027062560",
+      "GB104027062570",
+      "GB104027062580",
+      "GB104027062590",
+      "GB104027062600",
+      "GB104027062610",
+      "GB104027062620",
+      "GB104027062631",
+      "GB104027062632",
+      "GB104027062641",
+      "GB104027062642",
+      "GB104027062650",
+      "GB104027062660",
+      "GB104027062670",
+      "GB104027062690",
+      "GB104027062700",
+      "GB104027062710",
+      "GB104027062720",
+      "GB104027062731",
+      "GB104027062770",
+      "GB104027062780",
+      "GB104027062820",
+      "GB104027062840",
+      "GB104027062850"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.569,
+      -2.202,
+      53.841,
+      -1.313
+    ],
+    "centre": [
+      53.7051,
+      -1.7575
+    ],
+    "radius_km": 34
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Calder (West Yorkshire) import: EDM + WFD C2 \u2014 28 river WBs contained in operational catchment opcat 3268,3310,3487 (Lower Calder + Middle Calder + Upper Calder); estuaries none; auto-derived by gen_catchment_config.py"
+}
