@@ -17,7 +17,12 @@
       "GB104026066720"
     ],
     "estuary_opcat_ids": [],
-    "buffer_m": 150
+    "buffer_m": 150,
+    "extra_outlet_ids": [
+      "YWS01136",
+      "YWS01174",
+      "YWS01186"
+    ]
   },
   "geo": {
     "bbox": [
@@ -38,5 +43,5 @@
     2023,
     2024
   ],
-  "provenance": "River Foulness import: EDM + WFD C2 \u2014 5 river WBs contained in operational catchment opcat 3191 (Foulness); estuaries none; auto-derived by gen_catchment_config.py"
+  "provenance": "River Foulness import: EDM + WFD C2 \u2014 5 river WBs contained in operational catchment opcat 3191 (Foulness); estuaries none; auto-derived by gen_catchment_config.py; + 3 coastal/tidal Yorkshire Water outlet(s) just outside the outline pinned by id (extra_outlet_ids, 4 Dec 2026)"
 }
