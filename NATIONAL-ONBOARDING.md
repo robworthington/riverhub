@@ -264,8 +264,9 @@ Teise and Eden). From Southern onwards the review sheet can merge them, and can 
 - **Rows sharing a `slug` are one river.** `configs` passes all their opcat ids to
   `gen_catchment_config.py` (comma-separated), which unions water bodies, estuaries and extent.
 - **A group whose rows are all `… TraC` opcats is a coastal stretch** (`--coastal`): no river water
-  bodies, the TraC opcats are the outline, and `wfd.exclude_other_orgs` makes `import_catchment.py`
-  skip any outlet a river page already has. **Load coastal configs after the rivers**:
+  bodies and the TraC opcats are the outline. `import_catchment.py` skips any outlet another page
+  already has (`wfd.exclude_other_orgs`, the default for every page since 4 Dec 2026; set it to
+  `false` only to share an overflow deliberately). **Load coastal configs after the rivers**:
   `run_batch.py --sheet … --kind rivers`, then `--kind coastal` (results go to
   `<sheet>.rivers.results.csv` / `<sheet>.coastal.results.csv`), or a river-mouth overflow could land
   on the coast page first.
