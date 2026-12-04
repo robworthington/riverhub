@@ -19,7 +19,7 @@ Usage:
 
 All fetches are HTTP; geometry is done in SQL, so no Python geo/Excel deps are needed.
 """
-import json, sys, ssl, urllib.parse, urllib.request, datetime
+import json, sys, ssl, time, urllib.parse, urllib.request, datetime
 
 # Public open-data GET endpoints; this Python build lacks a root-cert bundle.
 _SSL = ssl.create_default_context()
@@ -108,15 +108,34 @@ def fetch_outlets(cfg):
     # Paged: a feed can hold more outlets than one page (Southern: 1,004 at 1,000 a page).
     meta = get(re.sub(r"/query/?$", "", cfg["feed"]), {"f": "json"})
     oid = meta.get("objectIdField") or "OBJECTID"   # SWW: ObjectId; NSOH: OBJECTID
-    out, offset, seen = [], 0, set()
+    # Page in order of the outlet's own id, not the object id: the feeds are rebuilt on every refresh and
+    # Yorkshire Water reissues every OBJECTID when it does, so a refresh between two pages shifted rows
+    # across the page boundary and silently dropped a few outlets (4 Dec 2026). The outlet id is stable.
+    names = [f.get("name", "") for f in meta.get("fields", [])]
+    order = next((n for n in names if n.lower() == "id"), oid)
+    for attempt in range(3):
+        out, rows = _fetch_outlet_pages(cfg, order)
+        expected = get(cfg["feed"], {"where": "1=1", "returnCountOnly": "true", "f": "json"}).get("count")
+        if out and (expected is None or rows >= expected):
+            break
+        print(f"-- WARN feed returned {rows} rows, expected {expected}; retrying", file=sys.stderr)
+        time.sleep(30)
+    if not out:
+        sys.exit(f"feed returned no outlets: {cfg['feed']}")
+    return out
+
+
+def _fetch_outlet_pages(cfg, order):
+    out, offset, seen, rows = [], 0, set(), 0
     while True:
         d = get(cfg["feed"], {
             "where": "1=1",
             "outFields": "*",
-            "orderByFields": oid,
+            "orderByFields": order,
             "resultOffset": offset, "resultRecordCount": 1000,
             "returnGeometry": "false", "f": "json"})
         feats = d.get("features", [])
+        rows += len(feats)
         for f in feats:
             a = {k.lower(): v for k, v in f["attributes"].items()}
             if a.get("longitude") is None or a.get("latitude") is None:
@@ -131,7 +150,7 @@ def fetch_outlets(cfg):
         offset += len(feats)
         if not feats or not d.get("exceededTransferLimit"):
             break
-    return out
+    return out, rows
 
 
 def read_annual(cfg):

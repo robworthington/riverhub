@@ -10,6 +10,7 @@
   },
   "wfd": {
     "wb_ids": [],
+    "coastal": true,
     "estuary_opcat_ids": [
       3228
     ],
