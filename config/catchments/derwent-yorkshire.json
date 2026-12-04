@@ -46,7 +46,7 @@
       "GB104027073281"
     ],
     "estuary_opcat_ids": [],
-    "buffer_m": 150
+    "buffer_m": 400
   },
   "geo": {
     "bbox": [
@@ -67,5 +67,5 @@
     2023,
     2024
   ],
-  "provenance": "River Derwent (Yorkshire) import: EDM + WFD C2 \u2014 34 river WBs contained in operational catchment opcat 3311,3489,3271 (Middle Derwent Yorkshire + Upper Derwent Yorkshire + Lower Derwent Yorkshire); estuaries none; auto-derived by gen_catchment_config.py"
+  "provenance": "River Derwent (Yorkshire) import: EDM + WFD C2 \u2014 34 river WBs contained in operational catchment opcat 3311,3489,3271 (Middle Derwent Yorkshire + Upper Derwent Yorkshire + Lower Derwent Yorkshire); estuaries none; auto-derived by gen_catchment_config.py; buffer_m 150->400 (4 Dec 2026) to pick up coastal/tidal Yorkshire Water outlets just outside the outline"
 }

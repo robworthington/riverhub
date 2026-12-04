@@ -28,7 +28,7 @@
       "GB104026077780"
     ],
     "estuary_opcat_ids": [],
-    "buffer_m": 150
+    "buffer_m": 1850
   },
   "geo": {
     "bbox": [
@@ -49,5 +49,5 @@
     2023,
     2024
   ],
-  "provenance": "Holderness and Bridlington streams import: EDM + WFD C2 \u2014 15 river WBs contained in operational catchment opcat 3057,3214,3025 (Burstwick and Eastern Drains + Gypsey Race + Barmston Sea Drain); estuaries none; auto-derived by gen_catchment_config.py; + Cycle 2 WB(s) GB104026072780 added by hand (CDE lists their Cycle 3 replacements, which the Cycle 2 outline layer lacks)"
+  "provenance": "Holderness and Bridlington streams import: EDM + WFD C2 \u2014 15 river WBs contained in operational catchment opcat 3057,3214,3025 (Burstwick and Eastern Drains + Gypsey Race + Barmston Sea Drain); estuaries none; auto-derived by gen_catchment_config.py; + Cycle 2 WB(s) GB104026072780 added by hand (CDE lists their Cycle 3 replacements, which the Cycle 2 outline layer lacks); buffer_m 150->1850 (4 Dec 2026) to pick up coastal/tidal Yorkshire Water outlets just outside the outline"
 }

@@ -1,0 +1,38 @@
+{
+  "name": "humber-estuary",
+  "river": "Humber Estuary",
+  "org_id": "7efdd028-ae90-440f-a291-105ab06c1f0c",
+  "county": "East Riding of Yorkshire",
+  "company": {
+    "name": "Yorkshire Water",
+    "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "Yorkshire Water"
+  },
+  "wfd": {
+    "wb_ids": [],
+    "estuary_opcat_ids": [
+      3228
+    ],
+    "buffer_m": 2100
+  },
+  "geo": {
+    "bbox": [
+      53.482,
+      -0.939,
+      53.783,
+      0.148
+    ],
+    "centre": [
+      53.65,
+      -0.4
+    ],
+    "radius_km": 40
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Humber Estuary page: Yorkshire Water outlets discharging to the Humber Estuary TraC (opcat 3228) and the tidal Ouse, which fell outside every river page. Outline = opcat 3228; buffer_m 2100 so the Easington and Welton drains to the Humber are included. Hand-made 4 Dec 2026 (not from gen_catchment_config.py)."
+}

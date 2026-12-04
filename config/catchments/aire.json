@@ -50,7 +50,7 @@
       "GB104027064230"
     ],
     "estuary_opcat_ids": [],
-    "buffer_m": 150
+    "buffer_m": 600
   },
   "geo": {
     "bbox": [
@@ -71,5 +71,5 @@
     2023,
     2024
   ],
-  "provenance": "River Aire import: EDM + WFD C2 \u2014 36 river WBs contained in operational catchment opcat 3265,3307,3484 (Lower Aire + Middle Aire + Upper Aire); estuaries none; auto-derived by gen_catchment_config.py; + Cycle 2 WB(s) GB104027063032, GB104027062760 added by hand (CDE lists their Cycle 3 replacements, which the Cycle 2 outline layer lacks)"
+  "provenance": "River Aire import: EDM + WFD C2 \u2014 36 river WBs contained in operational catchment opcat 3265,3307,3484 (Lower Aire + Middle Aire + Upper Aire); estuaries none; auto-derived by gen_catchment_config.py; + Cycle 2 WB(s) GB104027063032, GB104027062760 added by hand (CDE lists their Cycle 3 replacements, which the Cycle 2 outline layer lacks); buffer_m 150->600 (4 Dec 2026) to pick up coastal/tidal Yorkshire Water outlets just outside the outline"
 }
