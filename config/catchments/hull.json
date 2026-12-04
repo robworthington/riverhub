@@ -39,7 +39,10 @@
       "GB104026067212"
     ],
     "estuary_opcat_ids": [],
-    "buffer_m": 250
+    "buffer_m": 150,
+    "extra_outlet_ids": [
+      "YWS01483"
+    ]
   },
   "geo": {
     "bbox": [
@@ -60,5 +63,5 @@
     2023,
     2024
   ],
-  "provenance": "River Hull import: EDM + WFD C2 \u2014 27 river WBs contained in operational catchment opcat 3274,3492 (Lower Hull + Upper Hull); estuaries none; auto-derived by gen_catchment_config.py; buffer_m 150->250 (4 Dec 2026) to pick up coastal/tidal Yorkshire Water outlets just outside the outline"
+  "provenance": "River Hull import: EDM + WFD C2 \u2014 27 river WBs contained in operational catchment opcat 3274,3492 (Lower Hull + Upper Hull); estuaries none; auto-derived by gen_catchment_config.py; + 1 coastal/tidal Yorkshire Water outlet(s) just outside the outline pinned by id (extra_outlet_ids, 4 Dec 2026)"
 }

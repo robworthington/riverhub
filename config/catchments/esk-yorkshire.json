@@ -36,7 +36,18 @@
       3179,
       3446
     ],
-    "buffer_m": 900
+    "buffer_m": 150,
+    "extra_outlet_ids": [
+      "YWS00506",
+      "YWS00586",
+      "YWS00594",
+      "YWS00602",
+      "YWS00605",
+      "YWS01130",
+      "YWS01242",
+      "YWS01342",
+      "YWS02294"
+    ]
   },
   "geo": {
     "bbox": [
@@ -57,5 +68,5 @@
     2023,
     2024
   ],
-  "provenance": "River Esk and North Yorkshire coast import: EDM + WFD C2 \u2014 21 river WBs contained in operational catchment opcat 3177,3390,3381 (Esk + Sandsend and Staithes + Robin Hoods Bay); estuaries Esk TraC (3179), Tees Lower and Estuary TraC (3446); auto-derived by gen_catchment_config.py; buffer_m 150->900 (4 Dec 2026) to pick up coastal/tidal Yorkshire Water outlets just outside the outline"
+  "provenance": "River Esk and North Yorkshire coast import: EDM + WFD C2 \u2014 21 river WBs contained in operational catchment opcat 3177,3390,3381 (Esk + Sandsend and Staithes + Robin Hoods Bay); estuaries Esk TraC (3179), Tees Lower and Estuary TraC (3446); auto-derived by gen_catchment_config.py; + 9 coastal/tidal Yorkshire Water outlet(s) just outside the outline pinned by id (extra_outlet_ids, 4 Dec 2026)"
 }

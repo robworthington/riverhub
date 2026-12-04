@@ -28,7 +28,23 @@
       "GB104026077780"
     ],
     "estuary_opcat_ids": [],
-    "buffer_m": 1850
+    "buffer_m": 150,
+    "extra_outlet_ids": [
+      "YWS00930",
+      "YWS00931",
+      "YWS00966",
+      "YWS01002",
+      "YWS01003",
+      "YWS01125",
+      "YWS01144",
+      "YWS01341",
+      "YWS01373",
+      "YWS01374",
+      "YWS01452",
+      "YWS01453",
+      "YWS01482",
+      "YWS01744"
+    ]
   },
   "geo": {
     "bbox": [
@@ -49,5 +65,5 @@
     2023,
     2024
   ],
-  "provenance": "Holderness and Bridlington streams import: EDM + WFD C2 \u2014 15 river WBs contained in operational catchment opcat 3057,3214,3025 (Burstwick and Eastern Drains + Gypsey Race + Barmston Sea Drain); estuaries none; auto-derived by gen_catchment_config.py; + Cycle 2 WB(s) GB104026072780 added by hand (CDE lists their Cycle 3 replacements, which the Cycle 2 outline layer lacks); buffer_m 150->1850 (4 Dec 2026) to pick up coastal/tidal Yorkshire Water outlets just outside the outline"
+  "provenance": "Holderness and Bridlington streams import: EDM + WFD C2 \u2014 15 river WBs contained in operational catchment opcat 3057,3214,3025 (Burstwick and Eastern Drains + Gypsey Race + Barmston Sea Drain); estuaries none; auto-derived by gen_catchment_config.py; + Cycle 2 WB(s) GB104026072780 added by hand (CDE lists their Cycle 3 replacements, which the Cycle 2 outline layer lacks); + 14 coastal/tidal Yorkshire Water outlet(s) just outside the outline pinned by id (extra_outlet_ids, 4 Dec 2026)"
 }
