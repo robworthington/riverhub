@@ -56,9 +56,11 @@ CONFIG = {
         "https://services1.arcgis.com/JZM7qJpmv7vJ0Hzx/arcgis/rest/services/edm_annual_returns_all_years_public/FeatureServer/0/query",
     ),
     "provenance": _CC.get("provenance", f"{_CC['river']} import: EDM + WFD C2 + buffer"),
-    # a coastal stretch only takes outlets no river page already has, so an overflow at a river mouth
-    # is counted once (load coastal configs after the rivers; ENGLAND-ROLLOUT-PLAN.md Phase 2)
-    "exclude_other_orgs": bool(_CC.get("wfd", {}).get("exclude_other_orgs")),
+    # A page only takes outlets no other page already has, so each overflow sits on one page. This was
+    # opt-in (coastal stretches only) until 4 Dec 2026, when 197 overflows were found on two pages at
+    # once: their point lies within buffer_m of two neighbouring outlines. Now the default; a config
+    # can still set wfd.exclude_other_orgs: false to share deliberately.
+    "exclude_other_orgs": _CC.get("wfd", {}).get("exclude_other_orgs", True) is not False,
     # outlets outside every outline (sea outfalls etc.) pinned to their nearest page by hand
     "extra_outlet_ids": list(_CC.get("wfd", {}).get("extra_outlet_ids") or []),
 }
