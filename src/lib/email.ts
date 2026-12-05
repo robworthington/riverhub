@@ -103,7 +103,7 @@ export function adoptionReceivedHtml(o: { groupName: string; riverName: string; 
 export function adoptionApprovedInviteHtml(o: { groupName: string; riverName: string; link: string }): string {
   return shell(
     `${esc(o.groupName)} now looks after the ${esc(o.riverName)}`,
-    `Your request has been approved. The ${esc(o.riverName)}'s pages on ${APP} now name ${esc(o.groupName)}, and you're invited to be its first lead. Set your password, accept the invitation (it lasts 14 days), then invite your volunteers and start filling the gaps.`,
+    `Your request has been approved. The ${esc(o.riverName)}'s pages on ${APP} now name ${esc(o.groupName)}, and you're invited to be its first lead. Set your password and accept the invitation, then invite your volunteers and start filling the gaps. The link in this email expires after 24 hours; if it does, ask for a new one.`,
     "Set your password",
     o.link,
     "This invitation was sent by a River Hub moderator after reviewing your request.",
@@ -156,7 +156,7 @@ export function groupInviteNewHtml(o: { link: string; groupName: string; riverNa
     `${o.inviter ? `${esc(o.inviter)} has` : "You've been"} invited you to join ${esc(o.groupName)} as ${ROLE_WORD[o.role] ?? "a member"}. ${esc(o.groupName)} uses ${APP} to record water quality and track sewage spills on the ${esc(o.riverName)}. Set a password to get started.`,
     "Accept the invitation",
     o.link,
-    "The invitation lasts 14 days. If you weren't expecting it, you can ignore this email.",
+    "The link in this email expires after 24 hours; if it does, ask for a new one. If you weren't expecting it, you can ignore this email.",
     o.groupName,
   );
 }
