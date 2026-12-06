@@ -85,6 +85,13 @@ COMPANIES = {
         "edm_feed": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query",
         "annual_sheet_match": "Yorkshire Water",
     },
+    # NSOH standard PascalCase schema (objectIdField "OBJECTID"), ids NWL#####, ~1,578 outlets, CC BY 4.0
+    # (item 2d91e4a41b884c9a9dd58dec4ee49b75, Dec 2026). Northumbria RBD = 29 river opcats.
+    "northumbrian": {
+        "name": "Northumbrian Water",
+        "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
+        "annual_sheet_match": "Northumbrian Water",
+    },
 }
 # TraC opcats that are genuine estuaries/rias but whose name does not end in "Estuary".
 RIA_NAMES = {"Carrick Roads"}
