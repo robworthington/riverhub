@@ -1,8 +1,9 @@
 // Transactional email via Resend. If RESEND_API_KEY / RESEND_FROM are unset, callers fall back
-// to Supabase's built-in emails. Env: RESEND_API_KEY, RESEND_FROM ("River Hub <no-reply@domain>"),
+// to Supabase's built-in emails. Env: RESEND_API_KEY, RESEND_FROM ("Clear Rivers <no-reply@clearrivers.now>"),
 // optional RESEND_REPLY_TO.
 
 import { INSTANCE, MODE } from "@/lib/instance";
+import { BRAND_NAME, CONTACT_EMAIL } from "@/lib/brand";
 
 export function emailConfigured(): boolean {
   return !!(process.env.RESEND_API_KEY && process.env.RESEND_FROM);
@@ -29,7 +30,7 @@ export async function sendEmail(opts: { to: string; subject: string; html: strin
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-const APP = "River Hub";
+const APP = BRAND_NAME;
 // the national deploy serves every river, so its emails carry no single group's name by default
 const ORG = MODE === "national" ? APP : INSTANCE.orgName;
 
@@ -84,7 +85,7 @@ export function adoptionAlertHtml(o: { groupName: string; riverName: string; con
     `${esc(o.groupName)} (contact: ${esc(o.contactName)}) has asked to look after the ${esc(o.riverName)} on ${APP}. Review it in the adoption queue.`,
     "Review the request",
     o.queueUrl,
-    "You're receiving this because you're a River Hub moderator.",
+    "You're receiving this because you're a Clear Rivers moderator.",
   );
 }
 
@@ -92,10 +93,10 @@ export function adoptionAlertHtml(o: { groupName: string; riverName: string; con
 export function adoptionReceivedHtml(o: { groupName: string; riverName: string; riverUrl: string }): string {
   return shell(
     `Thanks for offering to adopt the ${esc(o.riverName)}`,
-    `We've received ${esc(o.groupName)}'s request to look after the ${esc(o.riverName)} on ${APP}. A River Hub moderator will review it, usually within a week, and email you either way.`,
-    "See the river on River Hub",
+    `We've received ${esc(o.groupName)}'s request to look after the ${esc(o.riverName)} on ${APP}. A Clear Rivers moderator will review it, usually within a week, and email you either way.`,
+    "See the river on Clear Rivers",
     o.riverUrl,
-    `If you didn't send this request, you can ignore this email, or tell us at hello@riverhub.org.`,
+    `If you didn't send this request, you can ignore this email, or tell us at ${CONTACT_EMAIL}.`,
   );
 }
 
@@ -106,7 +107,7 @@ export function adoptionApprovedInviteHtml(o: { groupName: string; riverName: st
     `Your request has been approved. The ${esc(o.riverName)}'s pages on ${APP} now name ${esc(o.groupName)}, and you're invited to be its first lead. Set your password and accept the invitation, then invite your volunteers and start filling the gaps. The link in this email expires after 24 hours; if it does, ask for a new one.`,
     "Set your password",
     o.link,
-    "This invitation was sent by a River Hub moderator after reviewing your request.",
+    "This invitation was sent by a Clear Rivers moderator after reviewing your request.",
   );
 }
 
@@ -117,7 +118,7 @@ export function adoptionApprovedExistingHtml(o: { groupName: string; riverName: 
     `Your request has been approved. The ${esc(o.riverName)}'s pages on ${APP} now name ${esc(o.groupName)}, and you've been invited to lead the group. Sign in with your ${APP} account to accept; the invitation lasts 14 days.`,
     "Accept the invitation",
     o.link,
-    "Sent by a River Hub moderator after reviewing your request.",
+    "Sent by a Clear Rivers moderator after reviewing your request.",
   );
 }
 
@@ -125,10 +126,10 @@ export function adoptionApprovedExistingHtml(o: { groupName: string; riverName: 
 export function adoptionDeclinedHtml(o: { groupName: string; riverName: string; note: string | null; riverUrl: string }): string {
   return shell(
     `About your request to adopt the ${esc(o.riverName)}`,
-    `Thank you for ${esc(o.groupName)}'s request. We haven't been able to approve it this time.${o.note ? ` ${esc(o.note)}` : ""} If you'd like to talk it through, reply to this email or write to hello@riverhub.org.`,
-    "See the river on River Hub",
+    `Thank you for ${esc(o.groupName)}'s request. We haven't been able to approve it this time.${o.note ? ` ${esc(o.note)}` : ""} If you'd like to talk it through, reply to this email or write to ${CONTACT_EMAIL}.`,
+    "See the river on Clear Rivers",
     o.riverUrl,
-    "Sent by a River Hub moderator.",
+    "Sent by a Clear Rivers moderator.",
   );
 }
 
@@ -141,7 +142,7 @@ export function photoReportAlertHtml(o: { riverName: string; caption: string; re
     `Someone reported the photo &ldquo;${esc(o.caption)}&rdquo;: ${esc(o.reason)}.${o.hidden ? " It has been taken off the public pages until someone reviews it." : ""} Keep it or hide it from the Photos page.`,
     "Review the report",
     o.reviewUrl,
-    "You're receiving this because you're an admin of this river on River Hub, or a River Hub moderator.",
+    "You're receiving this because you're an admin of this river on Clear Rivers, or a Clear Rivers moderator.",
   );
 }
 

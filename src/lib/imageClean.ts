@@ -1,5 +1,5 @@
 // Browser-side photo cleaning. Drawing a photo onto a canvas and re-encoding it keeps the pixels but
-// drops every bit of metadata: GPS position, camera serial number, timestamps. So River Hub never
+// drops every bit of metadata: GPS position, camera serial number, timestamps. So Clear Rivers never
 // stores, and never could publish, where someone was standing when they took a photo. The browser
 // applies the photo's rotation flag first, so portrait shots stay upright.
 

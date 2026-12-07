@@ -77,7 +77,7 @@ export async function GET(req: NextRequest) {
   const { data, error } = await supabase.rpc("rivers_near" as never, { p_lat: lat, p_lng: lng, p_limit: 5 } as never);
   if (error) return bad("Couldn't look up rivers right now. Please try again.", 503);
   const rivers = (data ?? []) as Near[];
-  if (rivers.length === 0) return bad("That location is outside the area River Hub covers (Great Britain).", 422);
+  if (rivers.length === 0) return bad("That location is outside the area Clear Rivers covers (Great Britain).", 422);
 
   return NextResponse.json({ label, rivers }, { headers: HEADERS });
 }

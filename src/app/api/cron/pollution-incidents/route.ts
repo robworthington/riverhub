@@ -10,7 +10,7 @@ const BATCH = 2000;
 
 // Weekly import of the EA's pollution incidents (see vercel.json). Downloads the whole dataset (the EA
 // refreshes it quarterly; re-downloading also renews the one-year Conditional Licence), upserts it in
-// batches, then links each incident to the nearest River Hub overflow or works within 1 km.
+// batches, then links each incident to the nearest Clear Rivers overflow or works within 1 km.
 //
 // Vercel Cron sends `Authorization: Bearer ${CRON_SECRET}`; the same call works by hand:
 //   curl -sH "authorization: Bearer $CRON_SECRET" https://<domain>/api/cron/pollution-incidents

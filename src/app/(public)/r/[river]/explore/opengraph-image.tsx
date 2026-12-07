@@ -9,7 +9,7 @@ import { primeRiverSlug } from "@/lib/river-context";
 import { riverLive } from "@/lib/riverLive";
 import type { NationalRiver } from "@/lib/national-data";
 
-export const alt = "River Hub: sewage overflows spilling into this river right now";
+export const alt = "Clear Rivers: sewage overflows spilling into this river right now";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const revalidate = 600;
@@ -24,7 +24,7 @@ function riverTitle(name: string): string {
 
 // "River right now" share card (canvas card 1), for every page under /r/<river>/explore that doesn't
 // set its own. Live figures come from the live board's own cached data (riverLive); branding is
-// River Hub plus the river's own group, never another group's mark. When the feeds are more than a day
+// Clear Rivers plus the river's own group, never another group's mark. When the feeds are more than a day
 // behind it shows the river's record instead of a stale live count.
 export default async function RiverOgImage({ params }: { params: Promise<{ river: string }> }) {
   const { river: slug } = await params;

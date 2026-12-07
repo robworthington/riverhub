@@ -77,7 +77,7 @@ export function GroupSettingsForm({ group, canComms, canSettings, slug, riverSlu
         <label className="flex items-start gap-2 text-sm">
           <input type="checkbox" className="mt-1" checked={g.publishResults} disabled={!g.resultsNeedApproval} onChange={set("publishResults")} />
           <span>
-            Publish our testing on River Hub
+            Publish our testing on Clear Rivers
             <span className="block text-xs text-gray-500">
               {g.resultsNeedApproval ? "" : "Switch approval on first. "}
               Shows your sampling sites, approved results, the method and each site&rsquo;s bathing-water class on the river&rsquo;s

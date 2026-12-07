@@ -9,7 +9,7 @@ import { PhotoGrid, type GridPhoto } from "@/components/photos/PhotoGrid";
 import { ReportedPhotos, type ReportedPhoto } from "@/components/photos/ReportedPhotos";
 import { resolvePhotoReports } from "@/app/(app)/photos/actions";
 
-export const metadata = { title: "Photos — River Hub" };
+export const metadata = { title: "Photos — Clear Rivers" };
 
 type Filter = "pending" | "approved" | "hidden";
 const FILTERS: { key: Filter; label: string }[] = [
@@ -89,7 +89,7 @@ export default async function PhotosPage({ searchParams }: { searchParams: Promi
         <h1 className="text-xl font-semibold">Photos of the {riverName}</h1>
         <p className="max-w-3xl text-sm text-gray-500">
           Photos your group adds appear on the river&rsquo;s public pages once an admin approves them, credited and
-          licensed. River Hub removes the location and camera details from every photo before it&rsquo;s stored.
+          licensed. Clear Rivers removes the location and camera details from every photo before it&rsquo;s stored.
           {org?.river_slug && (
             <> See them on <Link href={`/r/${org.river_slug}/explore/spills`} className="text-river-700 hover:underline">the river&rsquo;s live board</Link>.</>
           )}

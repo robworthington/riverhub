@@ -18,7 +18,7 @@ export function AppShell({
   /** The member's tasks in their current group (migration 0126): decide which tabs and links show. */
   tasks: readonly string[];
   orgs: MemberOrg[];
-  /** Set for River Hub moderators: the number of adoption requests waiting. */
+  /** Set for Clear Rivers moderators: the number of adoption requests waiting. */
   moderator?: { pending: number; photoReports?: number } | null;
   /** The site owner sees the onboarding pages (migration 0131). */
   owner?: boolean;

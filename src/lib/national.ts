@@ -2,7 +2,7 @@ import { MODE } from "@/lib/instance";
 import { riverSlugForHost } from "@/lib/hostRivers";
 
 /**
- * Where "England" / the River Hub wordmark should point from a river page.
+ * Where "England" / the Clear Rivers wordmark should point from a river page.
  *
  * On the national host the root serves the summary + chooser, so "/" works, and stays on whichever
  * national domain the visitor is using (riverhub.app, the vercel.app address, a preview). On a river's

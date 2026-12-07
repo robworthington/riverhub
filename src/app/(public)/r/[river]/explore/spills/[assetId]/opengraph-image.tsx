@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/site";
 import { loadCardFonts, loadCardPhoto } from "@/lib/og";
 import { ShareCard } from "@/components/og/ShareCard";
 
-export const alt = "River Hub: this sewage overflow's spill record";
+export const alt = "Clear Rivers: this sewage overflow's spill record";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const revalidate = 3600;
@@ -28,7 +28,7 @@ export default async function OverflowOgImage({ params }: { params: Promise<{ ri
   const a = rows[0];
   // this overflow's own photo, else the river's lead photo (plain card when there's none)
   const photo = await loadCardPhoto(river?.orgId, assetId);
-  const riverName = river?.riverName ? (/^river\b/i.test(river.riverName) ? river.riverName : `River ${river.riverName}`) : "River Hub";
+  const riverName = river?.riverName ? (/^river\b/i.test(river.riverName) ? river.riverName : `River ${river.riverName}`) : "Clear Rivers";
   const host = new URL(SITE_URL).hostname;
   const name = a ? overflowLabel(a.asset_name, a.asset_type) : "Sewage overflow";
   const dry = (a?.dry_all ?? 0) > 0;

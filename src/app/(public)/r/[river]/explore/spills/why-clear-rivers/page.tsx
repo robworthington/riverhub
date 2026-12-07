@@ -9,9 +9,9 @@ export const revalidate = 3600; // hourly, so the petition card flips live promp
 export async function generateMetadata(): Promise<Metadata> {
   const b = await getBranding();
   return {
-  title: `Why River Hub exists — ${b.portalName}`,
+  title: `Why Clear Rivers exists — ${b.portalName}`,
   description:
-    "Bills in the South West rose about a third in April 2025 to fix sewage infrastructure, but there is no public, asset-level plan. River Hub is a volunteer effort to build the evidence a plan would need — and two things you can do about it.",
+    "Bills in the South West rose about a third in April 2025 to fix sewage infrastructure, but there is no public, asset-level plan. Clear Rivers is a volunteer effort to build the evidence a plan would need — and two things you can do about it.",
   };
 }
 
@@ -56,7 +56,7 @@ const SOURCES = [
   "Spills: Environment Agency EDM annual returns, 2024 (England total 3.61m hours; South West Water approx. 550,000 hours).",
 ];
 
-export default async function WhyRiverHubPage() {
+export default async function WhyClearRiversPage() {
   const b = await getBranding();
   const petition = await getPetition(); // null while the petition is still in moderation
   return (
@@ -64,7 +64,7 @@ export default async function WhyRiverHubPage() {
       {/* hero */}
       <div className={`${bleed} -mt-8 bg-brand-navyDeep`}>
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-[18px] px-5 py-[46px] sm:px-8">
-          <span className="text-[12px] font-semibold uppercase tracking-[.16em] text-brand-onNavy4">Why River Hub exists</span>
+          <span className="text-[12px] font-semibold uppercase tracking-[.16em] text-brand-onNavy4">Why Clear Rivers exists</span>
           <h1 className="max-w-[26ch] font-serif text-[34px] font-bold leading-[1.1] tracking-[-0.015em] text-white sm:text-[46px]">
             You are paying again to fix this. Nobody has shown you the plan.
           </h1>
@@ -72,7 +72,7 @@ export default async function WhyRiverHubPage() {
             Bills in the South West rose by about a third in April 2025, to pay for infrastructure that thirty years of
             billing was already meant to deliver. If we are paying twice, the least we should get is a public,
             evidence-based plan: which assets are failing, why, what fixing them costs, and in what order they get fixed.
-            That plan does not exist in public. River Hub is a group of volunteers building the evidence for it.
+            That plan does not exist in public. Clear Rivers is a group of volunteers building the evidence for it.
           </p>
         </div>
       </div>
@@ -121,7 +121,7 @@ export default async function WhyRiverHubPage() {
           <div className="flex flex-col gap-3.5">
             <h2 className="font-serif text-[27px] font-bold leading-[1.2] text-brand-navyDeep">So we did the regulator’s job, badly funded and in our spare time</h2>
             <p className="text-[16.5px] leading-[1.7] text-brand-body [text-wrap:pretty]">
-              River Hub is built by volunteers at Friends of the Dart. To answer basic questions we had to invent our own
+              Clear Rivers is built by volunteers at Friends of the Dart. To answer basic questions we had to invent our own
               methods — for example, estimating whether a treatment works can serve its local population, and how much
               headroom remains. Devising and publishing methods like that is the regulator’s and the water companies’ job,
               not ours.
@@ -134,7 +134,7 @@ export default async function WhyRiverHubPage() {
             </p>
           </div>
           <div className="flex flex-col gap-2.5 rounded-[6px] border border-l-[6px] border-brand-cautionBorder bg-brand-cautionBg px-[26px] py-6">
-            <span className="text-[15px] font-bold leading-[1.3] text-brand-cautionText">What River Hub does not claim</span>
+            <span className="text-[15px] font-bold leading-[1.3] text-brand-cautionText">What Clear Rivers does not claim</span>
             <p className="text-[15px] leading-[1.65] text-brand-cautionText2 [text-wrap:pretty]">
               We do not claim these are the right answers. Our methods are the best a volunteer group could build from the
               public record, and we expect them to be improved on — or corrected.
@@ -161,16 +161,16 @@ export default async function WhyRiverHubPage() {
             {/* fund it */}
             <div className="flex flex-col gap-3.5 rounded-[6px] bg-brand-navyDeep px-[30px] py-7">
               <span className="text-[12px] font-semibold uppercase tracking-[.14em] text-brand-onNavy4">1 — Fund it</span>
-              <span className="font-serif text-[23px] font-bold leading-[1.25] text-white">Help River Hub reach every river in the country</span>
+              <span className="font-serif text-[23px] font-bold leading-[1.25] text-white">Help Clear Rivers reach every river in the country</span>
               <p className="text-[15px] leading-[1.65] text-brand-onNavy2 [text-wrap:pretty]">
-                River Hub is free to use and run by volunteers. Every river needs the same evidence, in time for the next
+                Clear Rivers is free to use and run by volunteers. Every river needs the same evidence, in time for the next
                 WINEP cycle. Donations pay for the data work, the information requests and the platform, for every river,
                 not salaries.
               </p>
               <a href={SUPPORT_URL} target="_blank" rel="noopener" className="mt-1 self-start rounded-[4px] bg-white px-[26px] py-3.5 text-[15px] font-semibold text-brand-navyDeep transition-colors hover:bg-brand-onNavy">{SUPPORT_LABEL}</a>
               <span className="text-[12px] leading-[1.5] text-brand-onNavy4">{SUPPORT_HANDLER_NOTE}</span>
             </div>
-            {/* demand it — the national petition (write-to-MP hidden for now; see /why-river-hub/write) */}
+            {/* demand it — the national petition (write-to-MP hidden for now; see /why-clear-rivers/write) */}
             <div className="flex flex-col gap-3.5 rounded-[6px] border border-brand-line2 bg-brand-band px-[30px] py-7">
               <span className="text-[12px] font-semibold uppercase tracking-[.14em] text-brand-label">2 — Demand it</span>
               <span className="font-serif text-[23px] font-bold leading-[1.25] text-brand-navyDeep">Sign the petition for a debate in Parliament</span>

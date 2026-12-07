@@ -75,7 +75,7 @@ export async function submitAdoption(_prev: SubmitState, fd: FormData): Promise<
     const code = Object.keys(SUBMIT_ERROR).find((k) => error.message.includes(k));
     if (code) return { error: SUBMIT_ERROR[code] };
     if (error.code === "23514") return { error: "Something in the form doesn't look right. Check the email address, website and lengths, then try again." };
-    return { error: "Your request couldn't be sent just now. Please try again, or email hello@riverhub.org." };
+    return { error: "Your request couldn't be sent just now. Please try again, or email hello@clearrivers.now." };
   }
 
   const riverName = river.riverName ?? "river";

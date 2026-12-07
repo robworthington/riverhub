@@ -9,7 +9,7 @@ import { PhotoReportForm } from "@/components/public/PhotoReportForm";
 // Report a river photo (migration 0110). Linked from "Report" under each public photo.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Report a photo — River Hub", robots: { index: false } };
+export const metadata: Metadata = { title: "Report a photo — Clear Rivers", robots: { index: false } };
 
 type Reportable = { id: string; organisation_id: string; caption: string; credit: string; thumb_public_path: string | null };
 
@@ -27,11 +27,11 @@ export default async function ReportPhotoPage({ params }: { params: Promise<{ ph
 
   return (
     <>
-      <PageHeaderBand title="Report a photo" intro={<>Tell the {b.riverName}&rsquo;s admins what&rsquo;s wrong with a photo on River Hub.</>} />
+      <PageHeaderBand title="Report a photo" intro={<>Tell the {b.riverName}&rsquo;s admins what&rsquo;s wrong with a photo on Clear Rivers.</>} />
       <PageBody className="space-y-5">
         {!photo ? (
           <p className="max-w-[560px] text-[14.5px] text-rh-ink2">
-            That photo isn&rsquo;t on River Hub any more.{" "}
+            That photo isn&rsquo;t on Clear Rivers any more.{" "}
             <RiverLink href="/explore/spills" className="font-semibold text-brand-navy hover:underline">Back to the live board</RiverLink>
           </p>
         ) : (

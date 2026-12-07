@@ -52,7 +52,7 @@ const MEASURES: Measure[] = [
   {
     key: "overflows", label: "Overflows", value: (r) => r.overflows, format: (v) => v.toLocaleString(),
     href: "/explore/spills",
-    note: "Storm overflows River Hub tracks on each river.",
+    note: "Storm overflows Clear Rivers tracks on each river.",
   },
 ];
 
@@ -63,10 +63,10 @@ function companySlug(name: string): string {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { district } = await params;
   const d = MODE === "national" ? await districtDetail(district) : null;
-  if (!d) return { title: "River Hub" };
+  if (!d) return { title: "Clear Rivers" };
   return {
-    title: `Compare rivers — ${districtLabel(d.name)} — River Hub`,
-    description: `The ${d.rivers} rivers River Hub covers in the ${districtLabel(d.name)}, side by side: gaps, dry-weather spills, spill hours and overflows.`,
+    title: `Compare rivers — ${districtLabel(d.name)} — Clear Rivers`,
+    description: `The ${d.rivers} rivers Clear Rivers covers in the ${districtLabel(d.name)}, side by side: gaps, dry-weather spills, spill hours and overflows.`,
   };
 }
 
@@ -151,7 +151,7 @@ export default async function DistrictComparePage({ params, searchParams }: { pa
       </section>
 
       {rows.length === 0 && unranked.length === 0 ? (
-        <p className="text-[14px] text-brand-body">River Hub doesn&rsquo;t cover any rivers in this district yet.</p>
+        <p className="text-[14px] text-brand-body">Clear Rivers doesn&rsquo;t cover any rivers in this district yet.</p>
       ) : (
         <section aria-label={`Rivers by ${measure.label.toLowerCase()}`}>
           {rows.length > 0 && (

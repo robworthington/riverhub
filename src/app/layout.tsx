@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { INSTANCE } from "@/lib/instance";
+import { BRAND_NAME } from "@/lib/brand";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "River Hub",
+  title: BRAND_NAME,
   description: `Water-quality and sewage monitoring for ${INSTANCE.orgName}`,
   openGraph: {
     siteName: INSTANCE.portalName,

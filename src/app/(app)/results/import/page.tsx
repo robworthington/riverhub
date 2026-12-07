@@ -32,7 +32,7 @@ export default async function ImportResultsPage() {
       <div className="card text-sm text-gray-600">
         <h2 className="mb-1 text-sm font-semibold text-gray-700">Importing automatically</h2>
         <p>
-          A lab or logger can send results straight to River Hub with an API key, instead of a file.
+          A lab or logger can send results straight to Clear Rivers with an API key, instead of a file.
           {me.tasks?.includes("settings")
             ? <> <Link href="/admin/api-keys" className="text-river-700 hover:underline">Manage API keys</Link>.</>
             : <> Someone with the settings task in your group can create a key.</>}

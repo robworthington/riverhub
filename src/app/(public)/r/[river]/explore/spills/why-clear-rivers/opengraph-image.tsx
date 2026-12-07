@@ -3,17 +3,17 @@ import { resolveRiver } from "@/lib/river";
 import { SITE_URL } from "@/lib/site";
 import { loadSerif } from "@/lib/og";
 
-export const alt = "Why River Hub — you are paying again to fix this, and nobody has shown you the plan";
+export const alt = "Why Clear Rivers — you are paying again to fix this, and nobody has shown you the plan";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Share card for the intro / campaign page — leads with its argument instead of the generic tagline.
 // Branded with the river's own group (never a fixed group's mark), so it is safe on every river.
-export default async function WhyRiverHubOgImage({ params }: { params: Promise<{ river: string }> }) {
+export default async function WhyClearRiversOgImage({ params }: { params: Promise<{ river: string }> }) {
   const { river: slug } = await params;
   const [fonts, river] = await Promise.all([loadSerif(700), resolveRiver(slug)]);
   const group = river?.groupName ?? null;
-  const kicker = group ? `${group.toUpperCase()} · RIVER HUB` : "RIVER HUB";
+  const kicker = group ? `${group.toUpperCase()} · CLEAR RIVERS` : "CLEAR RIVERS";
   return new ImageResponse(
     (
       <div
@@ -46,7 +46,7 @@ export default async function WhyRiverHubOgImage({ params }: { params: Promise<{
           </div>
         </div>
 
-        <div style={{ display: "flex", fontSize: 27, color: "#8FB2CC" }}>{new URL(SITE_URL).hostname}/r/{slug}/explore/spills/why-river-hub</div>
+        <div style={{ display: "flex", fontSize: 27, color: "#8FB2CC" }}>{new URL(SITE_URL).hostname}/r/{slug}/explore/spills/why-clear-rivers</div>
       </div>
     ),
     { ...size, fonts },

@@ -21,7 +21,7 @@ export function VolunteerCaveat({ group }: { group?: { name: string; slug: strin
       Agency&rsquo;s. The class uses the bathing-water method on culture tests (E. coli and intestinal enterococci) and needs
       at least 10 samples; other methods are listed but don&rsquo;t count towards it. Results are offered under{" "}
       <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" className="hover:underline">CC BY 4.0</a>:
-      reuse them freely, crediting the group and River Hub.
+      reuse them freely, crediting the group and Clear Rivers.
     </p>
   );
 }

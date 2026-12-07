@@ -52,7 +52,7 @@ export default async function EmergencyOverflowsPage() {
             <span className="inline-block rounded-full border border-rh-line bg-white px-2.5 py-0.5 text-[12px] font-semibold text-rh-ink3">Not yet loaded</span>
             <p>
               Pumping-station emergency overflows aren&rsquo;t in any live feed or national dataset. Their records have to
-              be requested from {company} under the Environmental Information Regulations (EIR), and River Hub
+              be requested from {company} under the Environmental Information Regulations (EIR), and Clear Rivers
               doesn&rsquo;t hold them for the {b.riverName} yet.
             </p>
             <p>
@@ -60,7 +60,7 @@ export default async function EmergencyOverflowsPage() {
               year.{" "}
               <a href="/r/dart/explore/spills/emergency-overflows" className="font-semibold text-brand-navy hover:underline">See what it found</a>.
               Have an EIR reply for the {b.riverName}?{" "}
-              <a href="mailto:hello@riverhub.org?subject=River%20Hub%20—%20emergency%20overflow%20records" className="font-semibold text-brand-navy hover:underline">Send it to us</a>.
+              <a href="mailto:hello@clearrivers.now?subject=Clear%20Rivers%20—%20emergency%20overflow%20records" className="font-semibold text-brand-navy hover:underline">Send it to us</a>.
             </p>
           </div>
         </PageBody>

@@ -4,7 +4,7 @@ import { emailConfigured } from "@/lib/email";
 import { GROUP_KIND_LABEL, STATUS_LABEL, type AdoptionRequest } from "@/lib/adoption";
 import { AdoptionDecision, RetryInvitation } from "@/components/AdoptionReview";
 
-// River Hub moderators' queue for adopt-a-river requests (migration 0107). Pending requests first,
+// Clear Rivers moderators' queue for adopt-a-river requests (migration 0107). Pending requests first,
 // with everything a moderator needs to check the group; then recent decisions.
 export const dynamic = "force-dynamic";
 
@@ -36,7 +36,7 @@ export default async function AdoptionsPage() {
       <div>
         <h1 className="text-xl font-semibold">River adoption requests</h1>
         <p className="mt-1 text-sm text-gray-600">
-          Groups asking to look after a river on River Hub. Approving names the group on the river&rsquo;s pages and
+          Groups asking to look after a river on Clear Rivers. Approving names the group on the river&rsquo;s pages and
           invites the contact as the river&rsquo;s first admin.
           {!emailConfigured() && " Branded email isn't set up (RESEND_API_KEY, RESEND_FROM), so there are no alert emails, and invitations use Supabase's standard email."}
         </p>

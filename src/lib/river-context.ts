@@ -56,7 +56,7 @@ export type Branding = {
   mapZoom: number;
   slug: string;
   capacityResponse: boolean;
-  /** The local group that looks after the river, or null when River Hub does (steward, migration 0101).
+  /** The local group that looks after the river, or null when Clear Rivers does (steward, migration 0101).
    *  Instance deployments (no resolved river) keep their build-time org. Use this, not orgName, wherever
    *  the page credits "the group": orgName on an unclaimed river is a placeholder like "River Camel". */
   groupName: string | null;

@@ -5,7 +5,7 @@
 //                         headline figure and the unit the Storm Overflows
 //                         Discharge Reduction Plan's "10 spills a year" cap and
 //                         Ofwat's performance commitments are written in.
-//  • "discharge events" = River Hub's count of every discrete monitor
+//  • "discharge events" = Clear Rivers' count of every discrete monitor
 //                         discharge (>= 15 minutes). Dry / wet / before-works
 //                         are all classifications of these events.
 //
@@ -25,7 +25,7 @@ export const BASIS_META: Record<CountBasis, { noun: string; nounSingular: string
   events: {
     noun: "discharge events",
     nounSingular: "discharge event",
-    short: "River Hub",
+    short: "Clear Rivers",
     hint: "Discharge events — every discrete monitor discharge over 15 minutes. Runs higher than counted spills for short, frequent overflows.",
   },
 };

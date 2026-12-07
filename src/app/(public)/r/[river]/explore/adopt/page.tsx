@@ -5,7 +5,7 @@ import { PageHeaderBand, PageBody } from "@/components/public/PublicNav";
 import { RiverLink } from "@/components/public/RiverLink";
 import { AdoptForm } from "@/components/public/AdoptForm";
 
-// Adopt a river (migration 0107): a local group asks to look after this river on River Hub. Requests
+// Adopt a river (migration 0107): a local group asks to look after this river on Clear Rivers. Requests
 // go to the moderators' queue; approval names the group on every page and invites the contact.
 export const dynamic = "force-dynamic";
 
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const b = await getBranding();
   return {
     title: `Adopt the ${b.riverName} — ${b.portalName}`,
-    description: `Ask for your local group to look after the ${b.riverName} on River Hub.`,
+    description: `Ask for your local group to look after the ${b.riverName} on Clear Rivers.`,
   };
 }
 
@@ -30,10 +30,10 @@ export default async function AdoptPage() {
         title={`Adopt the ${b.riverName}`}
         intro={
           adopted ? (
-            <>{river?.groupName ?? "A local group"} already looks after the {b.riverName} on River Hub.</>
+            <>{river?.groupName ?? "A local group"} already looks after the {b.riverName} on Clear Rivers.</>
           ) : (
             <>
-              River Hub works best when a local group looks after each river. Your group&rsquo;s name goes on every page
+              Clear Rivers works best when a local group looks after each river. Your group&rsquo;s name goes on every page
               for the {b.riverName}, and your members get the tools to fill the gaps: information requests, photos and
               local knowledge.
             </>
@@ -53,7 +53,7 @@ export default async function AdoptPage() {
               {[
                 ["Your name on the river", `Every ${b.riverName} page credits your group, links to your website and shows who to contact.`],
                 ["Tools for your members", "Log information requests, add photos and keep the evidence up to date."],
-                ["Reviewed by a person", "A River Hub moderator checks each request, usually within a week, and emails you either way."],
+                ["Reviewed by a person", "A Clear Rivers moderator checks each request, usually within a week, and emails you either way."],
               ].map(([h, p]) => (
                 <div key={h} className="rounded-[3px] border border-rh-line bg-rh-card px-4 py-3.5">
                   <h2 className="text-[14.5px] font-bold text-rh-ink">{h}</h2>

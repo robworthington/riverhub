@@ -109,7 +109,7 @@ export default function NationalMapView({
 
   const active = level ? districts.find((d) => d.slug === level) ?? null : null;
   const shownRivers = rivers.filter((r) => r.lat != null && r.lng != null && (!active || r.district_slug === active.slug));
-  // Zoomed in, fit to the rivers River Hub covers there (padded) rather than the whole district, which
+  // Zoomed in, fit to the rivers Clear Rivers covers there (padded) rather than the whole district, which
   // can be mostly empty while coverage is partial; fall back to the district outline.
   const riverKey = shownRivers.map((r) => r.slug).join(",");
   const bounds = useMemo<L.LatLngBoundsExpression>(() => {
@@ -223,7 +223,7 @@ export default function NationalMapView({
                   <br />
                   {isCovered
                     ? `${d.rivers} ${d.rivers === 1 ? "river" : "rivers"} · ${d.spilling_now} spilling now · ${d.gaps.toLocaleString()} gaps`
-                    : "Not yet covered by River Hub"}
+                    : "Not yet covered by Clear Rivers"}
                   {isCovered && !isActive && (
                     <>
                       <br />
@@ -308,8 +308,8 @@ export default function NationalMapView({
       </div>
       {layer === "incidents" && (
         <p className="text-[12.5px] text-brand-label">
-          Pollution incidents: sewage incidents rated major or significant within 1 km of River Hub&rsquo;s overflows and
-          works, from the Environment Agency in England (since 2001) and Natural Resources Wales in Wales (since 2016).
+          Pollution incidents: sewage incidents rated major or significant within 1 km of the overflows and works
+          Clear Rivers tracks, from the Environment Agency in England (since 2001) and Natural Resources Wales in Wales (since 2016).
           Click a river to see them.
         </p>
       )}

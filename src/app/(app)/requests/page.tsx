@@ -5,7 +5,7 @@ import { CLOSED_STATUSES, LAYER_LABEL, OPEN_STATUSES, STATUS_LABEL, daysUntil, d
 import type { InfoRequest } from "@/lib/types";
 import { StatusChip } from "@/components/requests/StatusChip";
 
-export const metadata = { title: "Requests — River Hub" };
+export const metadata = { title: "Requests — Clear Rivers" };
 
 type Filter = "open" | "overdue" | "closed" | "drafts" | "all";
 const FILTERS: { key: Filter; label: string }[] = [
@@ -80,7 +80,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
         <div className="card text-sm text-gray-600">
           {all.length === 0 ? (
             <>
-              No requests yet. Start with a template: permits for your treatment works (so River Hub can check
+              No requests yet. Start with a template: permits for your treatment works (so Clear Rivers can check
               their capacity), emergency-overflow records, or pollution incidents.{" "}
               {canEdit(profile.role) && <Link href="/requests/new" className="font-medium text-river-700 hover:underline">Start a request →</Link>}
             </>

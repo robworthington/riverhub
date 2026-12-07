@@ -120,7 +120,7 @@ export function UserRow({ u, canMakeLead }: { u: UserRowData; canMakeLead: boole
             <button className="btn-secondary py-1 text-red-700" disabled={busy} onClick={() => { if (confirm("Remove them from this group? Their account, any other groups and the results they entered are kept.")) run(() => removeMember(u.id), "Removed from the group"); }}>Remove from group</button>
           )}
           {!locked && (u.active ? (
-            u.status !== "invited" && <button className="btn-secondary py-1 text-red-700" disabled={busy} onClick={() => { if (confirm("Deactivate this account? They'll be signed out and blocked everywhere on River Hub.")) run(() => setUserActive(u.id, false)); }}>Deactivate</button>
+            u.status !== "invited" && <button className="btn-secondary py-1 text-red-700" disabled={busy} onClick={() => { if (confirm("Deactivate this account? They'll be signed out and blocked everywhere on Clear Rivers.")) run(() => setUserActive(u.id, false)); }}>Deactivate</button>
           ) : (
             <button className="btn-secondary py-1" disabled={busy} onClick={() => run(() => setUserActive(u.id, true))}>Reactivate</button>
           ))}

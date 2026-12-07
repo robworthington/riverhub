@@ -90,7 +90,7 @@ export default async function RiverHealthPage() {
             {health?.year ? (
               <>
                 {reg.TheName} hasn&rsquo;t tested any sampling point in the {b.riverName} catchment often enough
-                in {period} to give a verdict: River Hub needs at least six tests at a point
+                in {period} to give a verdict: Clear Rivers needs at least six tests at a point
                 {health.points_tested ? ` (${health.points_tested} ${health.points_tested === 1 ? "point was" : "points were"} tested less often)` : ""}.
               </>
             ) : (

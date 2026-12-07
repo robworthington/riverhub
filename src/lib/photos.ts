@@ -5,7 +5,7 @@ export type PhotoStatus = "pending" | "approved" | "hidden";
 
 export const LICENCE_LABEL: Record<PhotoLicence, string> = {
   cc_by_4: "CC BY 4.0",
-  river_hub_only: "River Hub use only",
+  river_hub_only: "Clear Rivers use only",
 };
 
 export const LICENCE_URL: Partial<Record<PhotoLicence, string>> = {

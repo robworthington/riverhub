@@ -12,7 +12,7 @@ import { BASE_ROLES, type BaseRole } from "@/lib/tasks";
 type Res = { ok?: boolean; error?: string; note?: string };
 
 const ERRORS: Record<string, string> = {
-  not_owner: "Only the River Hub owner can do that.",
+  not_owner: "Only the Clear Rivers owner can do that.",
   river_not_found: "River not found.",
   name_required: "Give the group a name.",
   bad_slug: "The web address may use only lower-case letters, numbers and single hyphens (e.g. friends-of-the-tamar).",

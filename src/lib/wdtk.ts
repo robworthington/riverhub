@@ -1,4 +1,4 @@
-// WhatDoTheyKnow sync (migration 0108): read the public search feed for River Hub's requests and turn
+// WhatDoTheyKnow sync (migration 0108): read the public search feed for Clear Rivers' requests and turn
 // it into one update per request for apply_wdtk_sync().
 //
 // WhatDoTheyKnow has no read API, but every search has a JSON feed (help/api): a list of events (sent,
@@ -32,7 +32,7 @@ export type WdtkUpdate = {
   topic: string | null;
 };
 
-/** WhatDoTheyKnow's states (Alaveteli described_state) in River Hub's terms. Unknown or
+/** WhatDoTheyKnow's states (Alaveteli described_state) in Clear Rivers' terms. Unknown or
  *  housekeeping states (gone_postal, error_message, requires_admin…) leave the status alone. */
 const STATE_MAP: Record<string, InfoRequestStatus> = {
   waiting_response: "sent",
@@ -50,7 +50,7 @@ const STATE_MAP: Record<string, InfoRequestStatus> = {
 
 export class WdtkBlocked extends Error {}
 
-/** Every event in the feed for River Hub's requests, newest first. Throws WdtkBlocked if the site
+/** Every event in the feed for Clear Rivers' requests, newest first. Throws WdtkBlocked if the site
  *  answers with anything other than JSON (e.g. a Cloudflare challenge). */
 export async function fetchWdtkEvents(query = WDTK_FEED_QUERY): Promise<FeedEvent[]> {
   const all: FeedEvent[] = [];

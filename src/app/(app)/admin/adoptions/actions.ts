@@ -16,7 +16,7 @@ type Res = { ok?: boolean; error?: string; note?: string };
 const siteUrl = () => SITE_URL;
 
 const DECISION_ERROR: Record<string, string> = {
-  not_moderator: "Only River Hub moderators can do that.",
+  not_moderator: "Only Clear Rivers moderators can do that.",
   not_pending: "That request has already been decided.",
   already_adopted: "Another group already looks after this river. Decline this request, or contact the group first.",
 };
@@ -64,7 +64,7 @@ async function inviteGroupLead(id: string): Promise<Res> {
   }
   const groupName = group.groups?.name ?? r.group_name;
   return sendInvitation(r.email.toLowerCase(), token as unknown as string, "lead", { groupName, riverName, inviter: null }, {
-    subject: `${groupName} now looks after the ${riverName} on River Hub`,
+    subject: `${groupName} now looks after the ${riverName} on Clear Rivers`,
     newHtml: (link) => adoptionApprovedInviteHtml({ groupName, riverName, link }),
     existingHtml: (link) => adoptionApprovedExistingHtml({ groupName, riverName, link }),
   });

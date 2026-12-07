@@ -25,10 +25,10 @@ const focusRing =
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { district } = await params;
   const d = MODE === "national" ? await districtDetail(district) : null;
-  if (!d) return { title: "River Hub" };
+  if (!d) return { title: "Clear Rivers" };
   return {
-    title: `${districtLabel(d.name)} — River Hub`,
-    description: `Open sewage and water-quality data for the ${d.rivers} rivers River Hub covers in the ${districtLabel(d.name)}: overflows, the gaps in the public record, and dry-weather spills.`,
+    title: `${districtLabel(d.name)} — Clear Rivers`,
+    description: `Open sewage and water-quality data for the ${d.rivers} rivers Clear Rivers covers in the ${districtLabel(d.name)}: overflows, the gaps in the public record, and dry-weather spills.`,
   };
 }
 
@@ -48,7 +48,7 @@ function companySlug(name: string): string {
 }
 
 /**
- * River basin district page (/d/<slug>): totals, map and league for the rivers River Hub covers in
+ * River basin district page (/d/<slug>): totals, map and league for the rivers Clear Rivers covers in
  * one EA district, optionally narrowed to one water company (?company=<slug>).
  */
 export default async function DistrictPage({ params, searchParams }: { params: Params; searchParams: Search }) {
@@ -118,8 +118,8 @@ export default async function DistrictPage({ params, searchParams }: { params: P
           <p className="text-[16.5px] leading-[1.6] text-brand-body">
             One of the river basin districts the Environment Agency plans and reports river health by.{" "}
             {d.rivers > 0
-              ? <>River Hub covers {d.rivers} {d.rivers === 1 ? "river" : "rivers"} here.</>
-              : <>River Hub doesn&rsquo;t cover any of its rivers yet.</>}
+              ? <>Clear Rivers covers {d.rivers} {d.rivers === 1 ? "river" : "rivers"} here.</>
+              : <>Clear Rivers doesn&rsquo;t cover any of its rivers yet.</>}
           </p>
         </div>
         {companies.length > 1 && (
@@ -222,7 +222,7 @@ export default async function DistrictPage({ params, searchParams }: { params: P
                 </span>
               </div>
               <p className="mt-2 max-w-[70ch] text-[12.5px] text-brand-placeholder">
-                Counted on the Environment Agency 12/24-hour basis. Covers only the rivers River Hub tracks here.
+                Counted on the Environment Agency 12/24-hour basis. Covers only the rivers Clear Rivers tracks here.
               </p>
             </section>
           )}
@@ -249,7 +249,7 @@ export default async function DistrictPage({ params, searchParams }: { params: P
           </ul>
           <p className="text-[13.5px] text-brand-body">
             Run a river group in one of these?{" "}
-            <a href="mailto:hello@riverhub.org?subject=River%20Hub%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Register interest →</a>
+            <a href="mailto:hello@clearrivers.now?subject=Clear%20Rivers%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Register interest →</a>
           </p>
         </section>
       )}

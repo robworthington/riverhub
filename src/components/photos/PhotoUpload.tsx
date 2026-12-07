@@ -126,7 +126,7 @@ export function PhotoUpload({ orgId, defaultCredit, assets, isAdmin }: { orgId: 
         </label>
         <label className="flex items-start gap-2">
           <input type="radio" name="licence" checked={licence === "river_hub_only"} onChange={() => setLicence("river_hub_only")} className="mt-1" />
-          <span><strong>River Hub use only</strong>: shown on River Hub, not licensed for reuse.</span>
+          <span><strong>Clear Rivers use only</strong>: shown on Clear Rivers, not licensed for reuse.</span>
         </label>
       </fieldset>
 

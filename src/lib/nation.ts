@@ -9,7 +9,7 @@
 
 /** "border": a river in both countries (WALES-W5-PLAN.md W5b, e.g. the lower Wye and the lower Dee). Its
  *  overflows are Dŵr Cymru's on both sides, so its record follows the Welsh rules (annual returns from 2022,
- *  events from River Hub's own readings); its pages name both regulators. */
+ *  events from Clear Rivers' own readings); its pages name both regulators. */
 export type Nation = "england" | "wales" | "border";
 
 export function asNation(v: string | null | undefined): Nation {
@@ -52,7 +52,7 @@ export type Regulator = {
   /** The public register of discharge permits */
   permitRegisterUrl: string;
   /** The first day of discharge-by-discharge spill history, where it starts late: Wales has no
-   *  published start/stop files, so its history begins with River Hub's own hourly snapshots of the
+   *  published start/stop files, so its history begins with Clear Rivers' own hourly snapshots of the
    *  water company's live feed. Null for England (the EA's files go back to 2024 and earlier). */
   spillHistoryFrom: string | null;
 };
@@ -122,7 +122,7 @@ const REGULATORS: Record<Nation, Regulator> = {
   },
 };
 
-/** Does the river's record follow the Welsh rules (annual returns from 2022, events from River Hub's own
+/** Does the river's record follow the Welsh rules (annual returns from 2022, events from Clear Rivers' own
  *  readings of the company's feed)? True in Wales and on a border river. */
 export function welshRecord(nation: string | null | undefined): boolean {
   return asNation(nation) !== "england";

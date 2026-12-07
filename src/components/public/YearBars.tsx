@@ -7,7 +7,7 @@ import { BASIS_META, type CountBasis, countLabel } from "@/lib/spillCounts";
 type YearRow = { year: number; dry: number; wet: number; total: number; hours: number; counted: number };
 
 // The record since 2020, with a toggle between the EA's counted spills (12/24-hour
-// block method — the basis of the 10-a-year cap) and River Hub's discharge events
+// block method — the basis of the 10-a-year cap) and Clear Rivers' discharge events
 // (every discrete discharge over 15 min). Counted spills have no dry/wet split, so
 // those bars are solid; discharge-event bars keep the dry/wet stack.
 export function YearBars({

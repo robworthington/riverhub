@@ -32,7 +32,7 @@ export default async function WritePage() {
   return (
     <>
       <PageHeaderBand
-        label="Why River Hub · Take action"
+        label="Why Clear Rivers · Take action"
         title="Write to your MP"
         intro="Give your MP the evidence for your own doorstep and the specific asks — then write a short letter, in your own words. It takes a few minutes and reaches the one person who can put these questions to the regulator."
       />

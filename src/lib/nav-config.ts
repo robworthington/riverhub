@@ -26,7 +26,7 @@ export interface NavSection {
   /** Public portal: compact label for the one-row header bar (the page band still shows `label`). */
   shortLabel?: string;
   /** Public portal: false keeps the section for active-state matching but leaves it out of the
-   *  primary nav (e.g. "Why River Hub", now linked from the footer and the national home). */
+   *  primary nav (e.g. "Why Clear Rivers", now linked from the footer and the national home). */
   primary?: boolean;
 }
 
@@ -128,8 +128,8 @@ export function activeTabHref(pathname: string, tabs: NavTab[]): string | undefi
 // so active-state resolves correctly during the transition). Longest-prefix match wins.
 export const PUBLIC_SECTIONS: NavSection[] = [
   {
-    key: "intro", label: "Why River Hub", icon: "", href: "/explore/spills/why-river-hub", primary: false,
-    paths: ["/explore/spills/why-river-hub"],
+    key: "intro", label: "Why Clear Rivers", icon: "", href: "/explore/spills/why-clear-rivers", primary: false,
+    paths: ["/explore/spills/why-clear-rivers"],
   },
   {
     key: "now", label: "What's happening now", shortLabel: "Now", icon: "", href: "/explore/spills",
@@ -215,7 +215,7 @@ const RIVER_AGNOSTIC_PATHS: string[] = Array.from(
     ...PUBLIC_SECTIONS.flatMap((s) => [s.href, ...(s.tabs ?? []).map((t) => t.href)]),
     "/explore/councils",
     "/explore/ea-monitoring",
-    "/explore/spills/why-river-hub/write",
+    "/explore/spills/why-clear-rivers/write",
   ]),
 );
 

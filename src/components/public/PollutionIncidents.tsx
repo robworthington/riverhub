@@ -148,7 +148,7 @@ export async function PollutionIncidents({ orgId, riverName, riverSlug = "", ass
       {s.total === 0 ? (
         <p className="rounded-[3px] border border-rh-line bg-rh-cardAlt px-4 py-3 text-[14px] text-rh-ink2">
           {reg.nameInSentence.charAt(0).toUpperCase() + reg.nameInSentence.slice(1)} has no closed category 1 or 2 sewage incidents recorded within 1 km of the overflows
-          River Hub tracks on the {riverName}. That isn&rsquo;t the same as none happening: minor incidents aren&rsquo;t
+          Clear Rivers tracks on the {riverName}. That isn&rsquo;t the same as none happening: minor incidents aren&rsquo;t
           published, and open investigations don&rsquo;t appear yet.
         </p>
       ) : (

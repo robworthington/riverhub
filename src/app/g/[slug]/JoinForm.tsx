@@ -33,7 +33,7 @@ export function JoinForm({ slug, groupName }: { slug: string; groupName: string 
       </div>
       <label className="flex items-start gap-2 text-[14px]">
         <input type="checkbox" name="privacy" className="mt-1" required />
-        <span>{groupName} may use my name and email to reply to me. River Hub keeps this request for up to a year.</span>
+        <span>{groupName} may use my name and email to reply to me. Clear Rivers keeps this request for up to a year.</span>
       </label>
       {state.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
       <button type="submit" className="btn" disabled={pending}>{pending ? "Sending…" : "Ask to join"}</button>

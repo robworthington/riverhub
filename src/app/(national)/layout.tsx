@@ -27,7 +27,7 @@ export default async function NationalLayout({ children }: { children: React.Rea
           <Link href="/" className="flex items-center gap-3.5 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy">
             <span className="flex flex-col gap-[3px]">
               <span className="text-[12px] font-bold uppercase tracking-[.14em] text-brand-muted">{coverage}</span>
-              <span className="font-serif text-[27px] font-bold leading-none tracking-[-0.01em] text-brand-navyDeep">River Hub</span>
+              <span className="font-serif text-[27px] font-bold leading-none tracking-[-0.01em] text-brand-navyDeep">Clear Rivers</span>
             </span>
           </Link>
         </div>
@@ -38,7 +38,7 @@ export default async function NationalLayout({ children }: { children: React.Rea
       <footer className="noprint mt-12 border-t border-brand-line bg-white">
         <div className={`${container} py-7 text-[13px] leading-relaxed text-brand-label`}>
           <p>
-            River Hub brings together open sewage and water-quality data for rivers across {coverage},
+            Clear Rivers brings together open sewage and water-quality data for rivers across {coverage},
             maintained by local volunteer groups. Capacity and Environmental Information Regulations
             (EIR) figures are indicative estimates.
           </p>

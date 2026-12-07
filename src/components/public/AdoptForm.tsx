@@ -30,7 +30,7 @@ export function AdoptForm({ riverSlug, riverName }: { riverSlug: string; riverNa
       <div role="status" className="max-w-[640px] space-y-2 rounded-[3px] border border-[#b9dcd3] bg-[#eef7f4] px-6 py-5 text-[14.5px] leading-[1.6] text-rh-ink">
         <h2 className="text-[17px] font-bold">Thank you: your request has been sent</h2>
         <p>
-          A River Hub moderator will review it, usually within a week, and email you either way. If it&rsquo;s approved,
+          A Clear Rivers moderator will review it, usually within a week, and email you either way. If it&rsquo;s approved,
           the {riverName}&rsquo;s pages will name your group and you&rsquo;ll get an invitation to set up your account as
           its first admin.
         </p>
@@ -61,7 +61,7 @@ export function AdoptForm({ riverSlug, riverName }: { riverSlug: string; riverNa
         <label className="block space-y-1.5">
           <span className={label}>
             About your group and its work on the {riverName}
-            <span className={hint}>What you do on or for the river now, and how you&rsquo;d use River Hub. A few sentences is plenty.</span>
+            <span className={hint}>What you do on or for the river now, and how you&rsquo;d use Clear Rivers. A few sentences is plenty.</span>
           </span>
           <textarea name="about" required minLength={30} maxLength={3000} rows={6} className={field} />
         </label>
@@ -74,15 +74,15 @@ export function AdoptForm({ riverSlug, riverName }: { riverSlug: string; riverNa
         <Field name="contact_role" title="Your role in the group" help="For example chair, secretary or volunteer coordinator" required maxLength={120} />
         <Field name="email" title="Email" help="We'll send your invitation here" type="email" required maxLength={254} autoComplete="email" />
         <Field name="phone" title="Phone" type="tel" maxLength={40} autoComplete="tel" />
-        <Field name="how_heard" title="How did you hear about River Hub?" maxLength={300} />
+        <Field name="how_heard" title="How did you hear about Clear Rivers?" maxLength={300} />
       </fieldset>
 
       <fieldset className="space-y-3 rounded-[3px] border border-rh-line bg-rh-cardAlt px-4 py-4">
         <legend className="sr-only">Confirmations</legend>
         {[
-          ["authorised", `I'm asking on behalf of the group, and it agrees to look after the ${riverName} on River Hub.`],
-          ["accuracy", "We'll keep what we add accurate and fair, and follow River Hub's guidance on describing overflows and incidents."],
-          ["privacy", "River Hub may store these details to review the request and contact me. They won't be published."],
+          ["authorised", `I'm asking on behalf of the group, and it agrees to look after the ${riverName} on Clear Rivers.`],
+          ["accuracy", "We'll keep what we add accurate and fair, and follow the Clear Rivers guidance on describing overflows and incidents."],
+          ["privacy", "Clear Rivers may store these details to review the request and contact me. They won't be published."],
         ].map(([name, text]) => (
           <label key={name} className="flex items-start gap-2.5 text-[13.5px] leading-[1.5] text-rh-ink">
             <input type="checkbox" name={name} required className="mt-1 h-4 w-4 shrink-0 accent-brand-navy" />

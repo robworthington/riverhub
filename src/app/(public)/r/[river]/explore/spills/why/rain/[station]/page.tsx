@@ -102,7 +102,7 @@ export default async function RainStationPage({ params }: { params: Promise<{ st
 
         <p className="text-[12px] leading-[1.5] text-rh-ink3">
           Source: {reg.rainSource}{s.ea_station_id ? ` (station ${s.ea_station_id})` : ""}, Open Government Licence.
-          Daily totals, checked by River Hub each day.
+          Daily totals, checked by Clear Rivers each day.
         </p>
       </PageBody>
     </>

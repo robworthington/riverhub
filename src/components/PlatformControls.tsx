@@ -35,7 +35,7 @@ export function LiveToggle({ orgId, live, name }: { orgId: string; live: boolean
         className={live ? "btn-secondary py-1 text-xs" : "btn py-1 text-xs"}
         disabled={busy}
         onClick={() => {
-          if (confirm(live ? `Take the ${name} offline? Its public pages will stop showing.` : `Take the ${name} live? Its public pages will appear on River Hub.`))
+          if (confirm(live ? `Take the ${name} offline? Its public pages will stop showing.` : `Take the ${name} live? Its public pages will appear on Clear Rivers.`))
             run(() => setLive(orgId, !live));
         }}
       >

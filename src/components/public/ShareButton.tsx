@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { BRAND_URL } from "@/lib/brand";
 
 // One Share button per page that has a card (canvas "Sharing controls"). Phones get the system share
 // sheet with the card image attached, so people reach the apps they actually use; desktops (and phones
@@ -23,7 +24,7 @@ const CHANNELS: Channel[] = [
 
 /** The page URL tagged for one channel and card type (UTM, read by any analytics without cookies). */
 export function taggedUrl(path: string, channel: string, card: ShareCardKind): string {
-  const u = new URL(path, typeof window !== "undefined" ? window.location.origin : "https://riverhub.org");
+  const u = new URL(path, typeof window !== "undefined" ? window.location.origin : BRAND_URL);
   u.searchParams.set("utm_source", channel);
   u.searchParams.set("utm_medium", "share");
   u.searchParams.set("utm_campaign", card);
@@ -39,7 +40,7 @@ export function ShareButton({
   title: string;
   /** Default message; the person can edit it. */
   text: string;
-  /** Email subject (defaults to "River Hub"). */
+  /** Email subject (defaults to "Clear Rivers"). */
   subject?: string;
   card: ShareCardKind;
   className?: string;
@@ -165,7 +166,7 @@ export function ShareButton({
             {CHANNELS.map((c) => (
               <li key={c.id}>
                 <a
-                  href={c.href(taggedUrl(path, c.id, card), message, subject ?? "River Hub")}
+                  href={c.href(taggedUrl(path, c.id, card), message, subject ?? "Clear Rivers")}
                   target={c.id === "email" ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   data-umami-event="share"

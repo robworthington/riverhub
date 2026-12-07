@@ -520,7 +520,7 @@ function WorksCopeCard({ works, source }: { works: WorksRow; source?: CapacitySo
   const diag = works.diagnosis === "capacity" ? "The works itself needs investment or a lower permit."
     : works.diagnosis === "upstream" ? "The works has headroom — so spills here point to another problem, often on that branch of the network (a blockage, a failed pump or infiltration)."
     : works.diagnosis === "both" ? "Both a works-capacity problem and faults on the network."
-    : works.diagnosis === "not_assessed" ? (source?.source === "mismatch" ? winepMismatchSentence(source) : "We cannot check the works yet: River Hub doesn't hold its permitted flow, or the population it serves is unknown.")
+    : works.diagnosis === "not_assessed" ? (source?.source === "mismatch" ? winepMismatchSentence(source) : "We cannot check the works yet: Clear Rivers doesn't hold its permitted flow, or the population it serves is unknown.")
     : "No capacity signal in the record.";
   const fillPct = works.load_pct == null ? 0 : Math.min(works.load_pct, 130) / 130 * 100;
 
