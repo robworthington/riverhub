@@ -28,7 +28,7 @@ export type River = {
   mapCentre: [number, number] | null;
   mapZoom: number | null;
   capacityResponse: boolean;
-  /** Who looks after the river on River Hub (migration 0101): a local group, or River Hub itself. */
+  /** Who looks after the river on Clear Rivers (migration 0101): a local group, or Clear Rivers itself. */
   steward: "group" | "river_hub";
   /** The local group's name when steward is "group", else null. Never a placeholder org name. */
   groupName: string | null;

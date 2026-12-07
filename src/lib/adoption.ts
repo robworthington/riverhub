@@ -1,4 +1,5 @@
 // Adopt a river (migration 0107): shared vocabulary for the public form and the moderation queue.
+import { CONTACT_EMAIL } from "@/lib/brand";
 
 export type AdoptionStatus = "pending" | "approved" | "rejected" | "spam";
 export type GroupKind = "charity" | "community" | "club" | "council" | "education" | "other";
@@ -30,9 +31,9 @@ export type AdoptionRequest = {
 /** Plain-English messages for the errors submit_adoption_request() raises. */
 export const SUBMIT_ERROR: Record<string, string> = {
   river_not_found: "We couldn't find that river.",
-  already_adopted: "A local group already looks after this river on River Hub.",
+  already_adopted: "A local group already looks after this river on Clear Rivers.",
   already_pending: "You've already asked to adopt this river. We'll be in touch once it's been reviewed.",
-  rate_limited: "Too many requests from here today. Please try again tomorrow, or email hello@riverhub.org.",
+  rate_limited: `Too many requests from here today. Please try again tomorrow, or email ${CONTACT_EMAIL}.`,
 };
 
-export const ADOPTION_CONTACT = "hello@riverhub.org";
+export const ADOPTION_CONTACT = CONTACT_EMAIL;

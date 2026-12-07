@@ -3,7 +3,7 @@ import { requireEditor } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { RequestForm } from "@/components/requests/RequestForm";
 
-export const metadata = { title: "New request — River Hub" };
+export const metadata = { title: "New request — Clear Rivers" };
 
 export default async function NewRequestPage({ searchParams }: { searchParams: Promise<{ template?: string; asset?: string }> }) {
   const profile = await requireEditor();

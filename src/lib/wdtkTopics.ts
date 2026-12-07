@@ -1,4 +1,4 @@
-// Requests already sent to WhatDoTheyKnow from River Hub's public pages (migration 0119), so a page
+// Requests already sent to WhatDoTheyKnow from Clear Rivers' public pages (migration 0119), so a page
 // shows "already asked" with a link instead of inviting a duplicate request. Found by the daily sync,
 // so a request appears here the morning after it is sent.
 

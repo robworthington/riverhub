@@ -7,7 +7,7 @@ import { ShareCard } from "@/components/og/ShareCard";
 import { nationalCoverage, type NationalHome } from "@/lib/national-data";
 import { riversOf } from "@/lib/nation";
 
-export const alt = "River Hub: sewage overflows spilling into rivers right now";
+export const alt = "Clear Rivers: sewage overflows spilling into rivers right now";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 // The rollup behind this refreshes hourly; regenerate the card on the home page's 10-minute cadence.

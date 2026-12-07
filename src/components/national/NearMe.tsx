@@ -122,7 +122,7 @@ export function NearMe({
       </div>
 
       <p className="text-[12.5px] leading-[1.5] text-brand-placeholder">
-        Postcodes are looked up with postcodes.io (Office for National Statistics data). River Hub rounds the
+        Postcodes are looked up with postcodes.io (Office for National Statistics data). Clear Rivers rounds the
         location to about 1 km and doesn&rsquo;t store it.
       </p>
 
@@ -131,10 +131,10 @@ export function NearMe({
         {error && !busy && <p className="text-[14px] font-semibold text-rh-alarm">{error}</p>}
         {result && !busy && local.length === 0 && nearest && (
           <p className="text-[14px] leading-[1.55] text-brand-body">
-            River Hub doesn&rsquo;t cover rivers near {result.label ?? "there"} yet. The nearest covered river,{" "}
+            Clear Rivers doesn&rsquo;t cover rivers near {result.label ?? "there"} yet. The nearest covered river,{" "}
             <Link href={`/r/${nearest.slug}/explore/spills`} className="font-semibold text-brand-navy hover:underline">{nearest.river_name}</Link>,
             is {Math.round(nearest.distance_km)} km away.{" "}
-            <a href="mailto:hello@riverhub.org?subject=River%20Hub%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Ask us to cover your river →</a>
+            <a href="mailto:hello@clearrivers.now?subject=Clear%20Rivers%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Ask us to cover your river →</a>
           </p>
         )}
         {result && !busy && local.length > 0 && (

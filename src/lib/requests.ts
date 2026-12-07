@@ -178,7 +178,7 @@ export function templateByKey(key: string | null | undefined): RequestTemplate |
 // ---------- WhatDoTheyKnow ----------
 
 /** A pre-filled WhatDoTheyKnow request (help/api: /new/<body>?title=&default_letter=&tags=). The
- *  tags let River Hub find the request again: riverhub, river:<slug>, and request:<id> for a request
+ *  tags let Clear Rivers find the request again: riverhub, river:<slug>, and request:<id> for a request
  *  in a group's log or topic:<what is asked> for one started from a public page (so the page can say
  *  it has already been asked; migration 0119). WhatDoTheyKnow keeps tags once a request is sent. */
 export function wdtkNewRequestUrl(opts: { authoritySlug: string; title: string; letter: string; riverSlug: string; requestId?: string; topic?: string }): string {

@@ -93,7 +93,7 @@ export function RequestActions({ request: r, wdtkSendUrl, editor, admin }: { req
               <li>
                 <a href={wdtkSendUrl} target="_blank" rel="noopener noreferrer" className="btn">Open the pre-filled request on WhatDoTheyKnow ↗</a>
               </li>
-              <li>Sign in there (or create an account), check the letter and send it. It&rsquo;s tagged so River Hub can find it again.</li>
+              <li>Sign in there (or create an account), check the letter and send it. It&rsquo;s tagged so Clear Rivers can find it again.</li>
               <li>Copy the address of the request page it takes you to, and paste it below.</li>
             </ol>
           ) : (
@@ -123,7 +123,7 @@ export function RequestActions({ request: r, wdtkSendUrl, editor, admin }: { req
             )}
             <div className="sm:col-span-3">
               <button type="submit" className="btn" disabled={pending}>{pending ? "Saving…" : "Mark as sent"}</button>
-              <span className="ml-3 text-xs text-gray-500">The reply is due 20 working days later; River Hub works out the date.</span>
+              <span className="ml-3 text-xs text-gray-500">The reply is due 20 working days later; Clear Rivers works out the date.</span>
             </div>
           </form>
         </section>
@@ -180,7 +180,7 @@ export function RequestActions({ request: r, wdtkSendUrl, editor, admin }: { req
         {editor && closed && (
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={r.data_loaded} disabled={pending} onChange={(e) => run(() => setDataLoaded(r.id, e.target.checked))} />
-            The reply&rsquo;s data has been loaded into River Hub
+            The reply&rsquo;s data has been loaded into Clear Rivers
           </label>
         )}
         {admin && !isDraft && (

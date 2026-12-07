@@ -57,11 +57,11 @@ export default async function DashboardPage() {
     { key: "due", n: n("requests_due_soon"), title: `${plural(n("requests_due_soon"), "reply", "replies")} due this week`,
       detail: "Check WhatDoTheyKnow for an answer; the request log updates each morning.", href: "/requests", action: "See requests" },
     { key: "unloaded", n: n("requests_unloaded"), title: `${plural(n("requests_unloaded"), "answer")} not yet used`,
-      detail: "A reply has come back, but its figures aren't in River Hub yet. Add them, then tick “data loaded”.", href: "/requests", action: "See requests" },
+      detail: "A reply has come back, but its figures aren't in Clear Rivers yet. Add them, then tick “data loaded”.", href: "/requests", action: "See requests" },
     { key: "drafts", n: n("requests_drafts"), title: `${plural(n("requests_drafts"), "draft request")} not sent`,
       detail: "Open the draft and send it on WhatDoTheyKnow, or delete it.", href: "/requests", action: "See drafts" },
     { key: "permits", n: noPermit, title: `${plural(noPermit, "treatment works", "treatment works")} with no permit loaded`,
-      detail: "Without the permit, River Hub can't say whether the works is big enough. Ask the Environment Agency for them.",
+      detail: "Without the permit, Clear Rivers can't say whether the works is big enough. Ask the Environment Agency for them.",
       href: "/requests/new?template=permits", action: "Ask for the permits" },
     ...(tasks.includes("sampling") ? [{ key: "review", n: n("results_to_review"), title: `${plural(n("results_to_review"), "result")} waiting for review`,
       detail: "Volunteers' results stay off the public pages until someone approves them.", href: "/results/review", action: "Review results" }] : []),
@@ -73,9 +73,9 @@ export default async function DashboardPage() {
       detail: "Without a system, an overflow is left out of capacity and before-the-works checks.", href: "/sewage-systems", action: "See overflows" },
     ...(moderator ? [
       { key: "adoptions", n: mod.adoptions, title: `${plural(mod.adoptions, "adoption request")} to review`,
-        detail: "River Hub moderator: someone wants to look after a river.", href: "/admin/adoptions", action: "Review" },
+        detail: "Clear Rivers moderator: someone wants to look after a river.", href: "/admin/adoptions", action: "Review" },
       { key: "reports", n: mod.reports, title: `${plural(mod.reports, "reported photo")} to review`,
-        detail: "River Hub moderator: a visitor reported a photo.", href: "/admin/photo-reports", action: "Review" },
+        detail: "Clear Rivers moderator: a visitor reported a photo.", href: "/admin/photo-reports", action: "Review" },
     ] : []),
   ].filter((j) => j.n > 0);
 

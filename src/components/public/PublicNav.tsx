@@ -18,7 +18,7 @@ function portalPathOf(pathname: string): string {
 
 // Primary section nav. Renders inline in the one-row header bar on wide screens ("bar") and as its
 // own scrolling row beneath the bar on narrow ones ("row"). Short labels keep it on one line; the page
-// band below still shows each section's full label. Sections marked primary: false ("Why River Hub")
+// band below still shows each section's full label. Sections marked primary: false ("Why Clear Rivers")
 // are left out here and linked from the footer instead. 3px bottom rule marks the active section.
 export function PublicPrimaryNav({ variant = "row" }: { variant?: "bar" | "row" }) {
   const slug = useRiverSlug();

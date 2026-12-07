@@ -102,7 +102,7 @@ export default async function PublicSpillsPage({
         intro={`Which storm overflows are spilling into the ${b.riverName} right now, and which ones are spilling when they shouldn’t.`}
         action={
           // Share, then the support box at the level of the banner (Nov 2026). On a group's river the
-          // group strip asks for the group, so River Hub's own ask is a quieter line.
+          // group strip asks for the group, so Clear Rivers' own ask is a quieter line.
           <div className="flex flex-col items-start gap-3 sm:items-end">
             <ShareButton
               path={`/r/${b.slug}/explore/spills`}

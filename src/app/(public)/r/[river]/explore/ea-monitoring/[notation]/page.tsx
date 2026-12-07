@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ notation:
   };
 }
 
-/** A reading's value as River Hub averages it: below-detection readings count at half the limit. */
+/** A reading's value as Clear Rivers averages it: below-detection readings count at half the limit. */
 function value(s: WqSample): number | null {
   if (s.result == null) return null;
   return s.result_qualifier === "<" ? Number(s.result) / 2 : Number(s.result);

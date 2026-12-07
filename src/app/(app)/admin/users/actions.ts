@@ -203,7 +203,7 @@ export async function resendInvite(userId: string): Promise<Res> {
     const { data, error } = await admin.auth.admin.generateLink({ type: "invite", email, options: { redirectTo } });
     if (error || !data?.properties?.action_link) return { error: error?.message ?? "Could not generate link." };
     const river = await memberRiver(await createClient(), me.organisation_id);
-    const sent = await sendEmail({ to: email, subject: "Your River Hub invitation", html: inviteEmailHtml(data.properties.action_link, river) });
+    const sent = await sendEmail({ to: email, subject: "Your Clear Rivers invitation", html: inviteEmailHtml(data.properties.action_link, river) });
     if (!sent.ok) return { error: sent.error };
   } else {
     const { error } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo });
@@ -238,7 +238,7 @@ export async function sendPasswordReset(userId: string): Promise<Res> {
   if (emailConfigured()) {
     const { data, error } = await admin.auth.admin.generateLink({ type: "recovery", email, options: { redirectTo: `${SITE_URL}/login` } });
     if (error || !data?.properties?.action_link) return { error: error?.message ?? "Could not generate link." };
-    const sent = await sendEmail({ to: email, subject: "Reset your River Hub password", html: resetEmailHtml(data.properties.action_link) });
+    const sent = await sendEmail({ to: email, subject: "Reset your Clear Rivers password", html: resetEmailHtml(data.properties.action_link) });
     if (!sent.ok) return { error: sent.error };
   } else {
     const supabase = await createClient();

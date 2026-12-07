@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const b = await getBranding();
   return {
   title: `How we know — ${b.portalName}`,
-  description: "The rules that apply to a storm overflow, how River Hub classifies each spill and flags a problem, and the method documents behind every figure.",
+  description: "The rules that apply to a storm overflow, how Clear Rivers classifies each spill and flags a problem, and the method documents behind every figure.",
   };
 }
 
@@ -74,7 +74,7 @@ export default async function MethodPage() {
         <h2 className="text-[18px] font-bold text-rh-ink">Two ways to count the same discharges</h2>
         <p className="max-w-[820px] text-[13.5px] leading-[1.55] text-rh-ink2">
           The same overflow can honestly be reported with two very different numbers, because there are two ways to
-          count it. River Hub shows both, and labels which is which everywhere a count appears.
+          count it. Clear Rivers shows both, and labels which is which everywhere a count appears.
         </p>
         <div className="grid gap-3 md:grid-cols-2">
           <div className="rounded-[3px] border border-rh-line border-l-[3px] border-l-rh-ink bg-rh-card px-[20px] py-4">
@@ -120,7 +120,7 @@ export default async function MethodPage() {
             These are England&rsquo;s rules, which apply to the overflows on the English side of the {b.riverName}. The
             river crosses into Wales, where the regulator is Natural Resources Wales, the improvement programme is the
             National Environment Programme (NEP), and Wales sets its own storm overflow targets and investigation
-            rules. The counting method and River Hub&rsquo;s classifications in Part 2 are the same in both countries.
+            rules. The counting method and the classifications in Part 2 are the same in both countries.
           </p>
         )}
         {b.nation === "wales" && (
@@ -128,7 +128,7 @@ export default async function MethodPage() {
             These are England&rsquo;s rules. The {b.riverName} is in Wales, where the regulator is Natural Resources
             Wales and the improvement programme is the National Environment Programme (NEP). Wales sets its own storm
             overflow targets and investigation rules, which this page doesn&rsquo;t describe yet. The counting method
-            and River Hub&rsquo;s classifications in Part 2 are the same in both countries.
+            and the classifications in Part 2 are the same in both countries.
           </p>
         )}
         <Block eyebrow="Lawfulness" title="When a storm overflow may lawfully discharge">
@@ -255,7 +255,7 @@ export default async function MethodPage() {
           ))}
         </div>
         <p className="max-w-[820px] text-[12px] text-rh-ink3">
-          The dry-spill method is pinned to commit <span className="font-plexmono">7b59571</span> to match the method version; the rest track the main branch. Capacity and permit-derived figures are indicative estimates — no figure here should be quoted in a consultation response or funding bid without opening the source. Spill data: {b.nation === "wales" ? "the water company's annual returns to Natural Resources Wales, and River Hub's hourly readings of its live feed" : "Environment Agency EDM returns"}; live status: water-company near-real-time feeds. Not a substitute for official advice.
+          The dry-spill method is pinned to commit <span className="font-plexmono">7b59571</span> to match the method version; the rest track the main branch. Capacity and permit-derived figures are indicative estimates — no figure here should be quoted in a consultation response or funding bid without opening the source. Spill data: {b.nation === "wales" ? "the water company's annual returns to Natural Resources Wales, and Clear Rivers' hourly readings of its live feed" : "Environment Agency EDM returns"}; live status: water-company near-real-time feeds. Not a substitute for official advice.
         </p>
       </section>
 

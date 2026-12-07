@@ -9,7 +9,7 @@ import type { InfoRequest, InfoRequestDocument, InfoRequestEvent } from "@/lib/t
 import { StatusChip } from "@/components/requests/StatusChip";
 import { RequestActions } from "@/components/requests/RequestActions";
 
-export const metadata = { title: "Request — River Hub" };
+export const metadata = { title: "Request — Clear Rivers" };
 
 export default async function RequestPage({ params }: { params: Promise<{ id: string }> }) {
   const profile = await requireProfile();
@@ -87,7 +87,7 @@ export default async function RequestPage({ params }: { params: Promise<{ id: st
           </div>
         )}
         <div><dt className="text-xs uppercase text-gray-500">On the public site</dt><dd>{r.is_public ? "Published" : "Not published"}</dd></div>
-        <div><dt className="text-xs uppercase text-gray-500">Data</dt><dd>{r.data_loaded ? "Loaded into River Hub" : "Not loaded yet"}</dd></div>
+        <div><dt className="text-xs uppercase text-gray-500">Data</dt><dd>{r.data_loaded ? "Loaded into Clear Rivers" : "Not loaded yet"}</dd></div>
         {r.notes && (
           <div className="sm:col-span-3">
             <dt className="text-xs uppercase text-gray-500">Private notes</dt>

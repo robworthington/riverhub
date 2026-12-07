@@ -15,7 +15,7 @@ export function PhotoReportForm({ photoId, riverName }: { photoId: string; river
         <h2 className="text-[16px] font-bold">Thank you: your report has been sent</h2>
         <p>
           {state.hidden
-            ? "The photo has been taken off River Hub while it's reviewed."
+            ? "The photo has been taken off Clear Rivers while it's reviewed."
             : `The ${riverName}'s admins will review it.`}{" "}
           If you left an email address, they may contact you about it.
         </p>

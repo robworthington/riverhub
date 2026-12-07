@@ -1,6 +1,6 @@
-// The UK Parliament petition River Hub backs as its primary call to action.
+// The UK Parliament petition Clear Rivers backs as its primary call to action.
 //
-// One national petition drives signatures from every River Hub instance — the ask ("publish a
+// One national petition drives signatures from every Clear Rivers instance — the ask ("publish a
 // fix-by date and yearly progress for every storm overflow") is the same everywhere, and pooling
 // signatures toward the 10,000 / 100,000 thresholds beats splitting them across per-instance
 // petitions. So this is a shared constant, not per-instance env.

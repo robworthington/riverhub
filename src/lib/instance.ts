@@ -1,7 +1,7 @@
 /**
  * Instance configuration (federation workstream F2).
  *
- * Everything that distinguishes one group's River Hub from another's lives here, driven by
+ * Everything that distinguishes one group's Clear Rivers from another's lives here, driven by
  * NEXT_PUBLIC_* env vars set per deployment. Defaults are the Friends of the Dart values so the
  * original instance needs no env changes; new instances override via Vercel project env.
  *

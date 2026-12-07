@@ -206,7 +206,7 @@ export function RequestForm({
       {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
       <div className="flex items-center gap-3">
         <button type="submit" className="btn" disabled={pending || !authorityName}>{pending ? "Saving…" : "Save as draft"}</button>
-        <span className="text-xs text-gray-500">Next: send it, then record the date so River Hub can track the deadline.</span>
+        <span className="text-xs text-gray-500">Next: send it, then record the date so Clear Rivers can track the deadline.</span>
       </div>
     </form>
   );

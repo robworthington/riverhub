@@ -5,7 +5,7 @@ import { CLOSED_STATUSES, OPEN_STATUSES, STATUS_LABEL, daysUntil, effectiveDue, 
 import type { InfoRequestLaw, InfoRequestLayer, InfoRequestStatus } from "@/lib/types";
 import { RiverLink } from "@/components/public/RiverLink";
 
-// Information requests a river's group (or River Hub) has chosen to publish, from the members'
+// Information requests a river's group (or Clear Rivers) has chosen to publish, from the members'
 // request log (migrations 0098, 0104). Renders nothing until at least one is published: the
 // "What we know" panel already says which gaps nobody has asked about yet.
 //   variant "river": every published request, with the overflows each is about, on the live board.
@@ -105,7 +105,7 @@ function Row({ r, showAssets }: { r: PublicRequest; showAssets: boolean }) {
       {(r.data_loaded || (showAssets && r.assets.length > 0) || r.wdtk_url) && (
         <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-[12.5px]">
           {showAssets && <AssetLinks assets={r.assets} />}
-          {r.data_loaded && <span className="font-semibold text-rh-teal">Reply loaded into River Hub</span>}
+          {r.data_loaded && <span className="font-semibold text-rh-teal">Reply loaded into Clear Rivers</span>}
           {r.wdtk_url && (
             <a href={r.wdtk_url} target="_blank" rel="noopener noreferrer" className="text-brand-navy underline-offset-2 hover:underline">
               Letters and reply on WhatDoTheyKnow ↗
@@ -156,7 +156,7 @@ export async function PublishedRequests({
     const due = effectiveDue(r);
     return due && ["sent", "acknowledged", "extended"].includes(r.status) && daysUntil(due) < 0;
   }).length;
-  const by = groupName ?? "River Hub";
+  const by = groupName ?? "Clear Rivers";
 
   return (
     <section id="requests" aria-labelledby="requests-h" className="space-y-3">

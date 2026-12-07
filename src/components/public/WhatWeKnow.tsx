@@ -217,7 +217,7 @@ export async function WhatWeKnow({ orgId, riverName, variant = "full" }: { orgId
       {e.steward === "river_hub" && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-dashed border-brand-dashed bg-white px-4 py-3">
           <p className="max-w-[62ch] text-[13.5px] leading-[1.5] text-rh-ink">
-            <strong>No local group looks after the {short} on River Hub yet.</strong> A group can adopt it: their name on
+            <strong>No local group looks after the {short} on Clear Rivers yet.</strong> A group can adopt it: their name on
             every page, and the tools to fill the gaps above.
           </p>
           <RiverLink

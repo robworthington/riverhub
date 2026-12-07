@@ -243,7 +243,7 @@ export function WriteTool({ evidence }: { evidence: Evidence }) {
           <div className="text-[14px] font-semibold text-brand-navyDeep">Tell us you wrote</div>
           <p className="mt-1 text-[13px] leading-[1.55] text-brand-body">
             We can&apos;t see what you send. If you write, let us know so we can count it —{" "}
-            <a href="mailto:hello@riverhub.org?subject=River%20Hub%20—%20I%20wrote%20to%20my%20MP" className="font-semibold text-brand-navy hover:underline">get in touch</a>.
+            <a href="mailto:hello@clearrivers.now?subject=Clear%20Rivers%20—%20I%20wrote%20to%20my%20MP" className="font-semibold text-brand-navy hover:underline">get in touch</a>.
           </p>
         </div>
       </aside>

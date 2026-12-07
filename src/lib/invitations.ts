@@ -22,7 +22,7 @@ export type InviteTemplates = {
 
 export async function sendInvitation(email: string, token: string, role: BaseRole,
   ctx: { groupName: string; riverName: string; inviter: string | null }, t: InviteTemplates = {}): Promise<Res> {
-  const subject = t.subject ?? `Join ${ctx.groupName} on River Hub`;
+  const subject = t.subject ?? `Join ${ctx.groupName} on Clear Rivers`;
   const admin = createAdminClient();
   const acceptLink = `${SITE_URL}/auth/accept?token=${encodeURIComponent(token)}`;
   const { data: list } = await admin.auth.admin.listUsers({ perPage: 1000 });

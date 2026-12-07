@@ -1,4 +1,4 @@
-// River Hub — data-consistency checks (canonical).
+// Clear Rivers — data-consistency checks (canonical).
 //
 // Exercises the public RPCs the live site consumes and asserts the invariants behind the pages, so a
 // data or logic regression is caught without eyeballing every page. Pure and client-injected: the

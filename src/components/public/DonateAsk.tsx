@@ -2,7 +2,7 @@ import { SUPPORT_URL, SUPPORT_LABEL, SUPPORT_HANDLER_NOTE } from "@/lib/support"
 
 // End-of-page donate ask (design_handoff_riverhub_header §6). Navy panel; heading/body are per-page
 // so the numbers can be specific. Reused across the spills pages and the intro page. The ask is always
-// for River Hub as a whole (lib/support), whichever river the page is on.
+// for Clear Rivers as a whole (lib/support), whichever river the page is on.
 export function DonateAsk({ title, body }: { title: React.ReactNode; body: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-9 rounded-[6px] bg-brand-navyDeep px-[34px] py-[30px]">

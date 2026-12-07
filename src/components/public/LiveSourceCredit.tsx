@@ -13,7 +13,7 @@ import { historyDate, regulatorFor } from "@/lib/nation";
  *
  * Wales (lib/nation): Dŵr Cymru's live feed is its own public map service, not the Hub, and its licence
  * is still being asked for, so no licence is claimed. Its annual returns go to NRW, and the
- * discharge-by-discharge history starts with River Hub's own hourly readings of the feed.
+ * discharge-by-discharge history starts with Clear Rivers' own hourly readings of the feed.
  */
 export async function LiveSourceCredit({ companyName }: { companyName: string }) {
   // A catchment served by two companies (migration 0112) credits both, largest first; otherwise the
@@ -31,7 +31,7 @@ export async function LiveSourceCredit({ companyName }: { companyName: string })
     return (
       <p className="text-[11.5px] leading-[1.6] text-rh-ink3">
         Live storm-overflow status: {who}&rsquo;s public storm overflow map. Spill history: {who}&rsquo;s {reg.edmSource} for
-        whole years; individual discharges from River Hub&rsquo;s hourly readings of the live feed, which began on{" "}
+        whole years; individual discharges from the hourly readings Clear Rivers takes of the live feed, which began on{" "}
         {historyDate(reg.spillHistoryFrom)}.
       </p>
     );

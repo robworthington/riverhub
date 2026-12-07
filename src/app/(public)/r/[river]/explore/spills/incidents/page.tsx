@@ -78,7 +78,7 @@ export default async function IncidentsPage() {
       <PageBody className="space-y-6">
         {!loaded || !river ? (
           <p className="max-w-[760px] rounded-[3px] border border-rh-line bg-rh-cardAlt px-[22px] py-5 text-[14px] leading-[1.6] text-rh-ink2">
-            {Regulator}&rsquo;s incident records haven&rsquo;t been loaded yet.{reg.short === "EA" ? " River Hub refreshes them every week." : ""}
+            {Regulator}&rsquo;s incident records haven&rsquo;t been loaded yet.{reg.short === "EA" ? " Clear Rivers refreshes them every week." : ""}
           </p>
         ) : (
           <>
@@ -105,7 +105,7 @@ export default async function IncidentsPage() {
                 <p>
                   Incidents {the} confirmed and closed, rated <strong>major</strong> (category 1) or{" "}
                   <strong>significant</strong> (category 2) for their impact on water, where sewage was among the
-                  pollutants and the location is within 1 km of an overflow or works River Hub tracks. Minor incidents
+                  pollutants and the location is within 1 km of an overflow or works Clear Rivers tracks. Minor incidents
                   aren&rsquo;t published, and investigations still open don&rsquo;t appear yet.
                 </p>
               </div>

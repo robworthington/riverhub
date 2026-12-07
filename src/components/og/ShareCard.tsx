@@ -47,7 +47,7 @@ export function ShareCard(p: ShareCardProps) {
             {p.liveDot && <div style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: p.accent, marginRight: 16 }} />}
             {p.kicker}
           </div>
-          {!ph && <div style={{ display: "flex", fontFamily: serif, fontSize: 40, fontWeight: 700, color: fg, marginLeft: 20 }}>River Hub</div>}
+          {!ph && <div style={{ display: "flex", fontFamily: serif, fontSize: 40, fontWeight: 700, color: fg, marginLeft: 20 }}>Clear Rivers</div>}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -74,7 +74,7 @@ export function ShareCard(p: ShareCardProps) {
           <img src={ph.src} width={PHOTO_W} height={630} style={{ width: PHOTO_W, height: 630, objectFit: "cover" }} alt="" />
           {/* with a photo, the wordmark sits on it so the text column keeps its width */}
           <div style={{ position: "absolute", top: 40, right: 0, display: "flex", padding: "8px 22px", backgroundColor: "rgba(255, 255, 255, 0.92)", fontFamily: serif, fontSize: 34, fontWeight: 700, color: "#12314B" }}>
-            River Hub
+            Clear Rivers
           </div>
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, display: "flex", padding: "10px 16px", backgroundColor: "rgba(12, 28, 42, 0.72)", color: "#FFFFFF", fontSize: 18 }}>
             {ph.credit}

@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
       [point, r.sampled_at, r.determinand, r.result_qualifier, r.result, r.unit, r.sample_material, r.purpose].map(csvCell).join(","),
     ),
     "",
-    csvCell("Source: Environment Agency Water Quality Archive, Open Government Licence. Via River Hub."),
+    csvCell("Source: Environment Agency Water Quality Archive, Open Government Licence. Via Clear Rivers."),
   ];
   const file = `ea-${point.replace(/[^A-Za-z0-9-]/g, "_")}-readings.csv`;
   return new Response(lines.join("\n") + "\n", {

@@ -38,7 +38,7 @@ export function HeaderBar({
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
           </button>
           <Link href="/dashboard" className={`shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy`}>
-            <span className="whitespace-nowrap font-serif text-[18px] font-bold leading-none tracking-[-0.01em] text-brand-navyDeep sm:text-[22px]">River Hub</span>
+            <span className="whitespace-nowrap font-serif text-[18px] font-bold leading-none tracking-[-0.01em] text-brand-navyDeep sm:text-[22px]">Clear Rivers</span>
           </Link>
           <span aria-hidden="true" className="hidden h-[28px] w-px shrink-0 bg-brand-line2 sm:block" />
           <RiverSwitcher orgs={orgs} />
@@ -99,14 +99,14 @@ function AdminMenu({ links, moderator, owner }: { links: NavTab[]; moderator: { 
           )}
           {owner && (
             <>
-              <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[.12em] text-brand-label">River Hub owner</div>
+              <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[.12em] text-brand-label">Clear Rivers owner</div>
               <Link href="/platform/rivers" onClick={() => setOpen(false)} className="block px-3 py-2 text-sm text-brand-text hover:bg-brand-surface">Rivers</Link>
               <Link href="/platform/groups" onClick={() => setOpen(false)} className="block px-3 py-2 text-sm text-brand-text hover:bg-brand-surface">Groups</Link>
             </>
           )}
           {moderator && (
             <>
-              <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[.12em] text-brand-label">River Hub moderator</div>
+              <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[.12em] text-brand-label">Clear Rivers moderator</div>
               <Link href="/admin/adoptions" onClick={() => setOpen(false)} className="flex items-center justify-between px-3 py-2 text-sm text-brand-text hover:bg-brand-surface">
                 Adoption requests
                 {(moderator.pending ?? 0) > 0 && <span className="rounded-full bg-rh-alarm px-1.5 text-[11px] font-bold text-white">{moderator.pending}</span>}

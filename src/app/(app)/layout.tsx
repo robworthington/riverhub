@@ -26,7 +26,7 @@ export default async function AppLayout({
     return { organisation_id: o.organisation_id, group_id: o.group_id, label: manyGroups ? `${river} · ${o.group_name}` : river, is_active: o.is_active };
   });
 
-  // River Hub moderators (migration 0107) see the adoption queue and its waiting count in the menu.
+  // Clear Rivers moderators (migration 0107) see the adoption queue and its waiting count in the menu.
   const [moderator, owner] = await Promise.all([isModerator(), isSiteOwner()]);
   let pendingAdoptions = 0;
   let photoReports = 0;

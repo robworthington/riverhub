@@ -148,7 +148,7 @@ export default async function WorksAboveBelowPage({ params }: { params: Promise<
           <div className="rounded-[10px] border border-rh-line bg-rh-card px-5 py-4 text-[13.5px] leading-[1.55] text-rh-ink2">
             <h2 className="mb-1 text-[15px] font-semibold text-rh-ink">How these are matched</h2>
             <p>
-              River Hub pairs sampling points {reg.the} names as upstream (&ldquo;U/S&rdquo;) and downstream (&ldquo;D/S&rdquo;) of
+              Clear Rivers pairs sampling points {reg.the} names as upstream (&ldquo;U/S&rdquo;) and downstream (&ldquo;D/S&rdquo;) of
               the same works. Bands are indicative Water Framework Directive standards; readings below the lab&rsquo;s detection
               limit count at half the limit. Source: {reg.wqSource}, Open Government Licence.
             </p>

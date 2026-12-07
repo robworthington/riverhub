@@ -38,7 +38,7 @@ async function load(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const d = await load(slug);
-  return d ? { title: `${d.group.name} — River Hub`, description: `${d.group.name} on River Hub: the rivers they work on, and how to join them.` } : {};
+  return d ? { title: `${d.group.name} — Clear Rivers`, description: `${d.group.name} on Clear Rivers: the rivers they work on, and how to join them.` } : {};
 }
 
 export default async function GroupPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -52,7 +52,7 @@ export default async function GroupPage({ params }: { params: Promise<{ slug: st
     <div className={`${sourceSerif.variable} ${plexSans.variable} ${plexMono.variable} min-h-screen bg-white font-sans text-brand-text`}>
       <header className="bg-brand-navy text-brand-onNavy">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-5 py-3 text-[14px]">
-          <Link href="/" className="font-serif text-[20px] font-bold text-white">River Hub</Link>
+          <Link href="/" className="font-serif text-[20px] font-bold text-white">Clear Rivers</Link>
           <Link href="/login" className="underline underline-offset-[3px]">Members sign in</Link>
         </div>
       </header>
@@ -61,7 +61,7 @@ export default async function GroupPage({ params }: { params: Promise<{ slug: st
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {logo && <img src={logo} alt="" className="h-16 w-16 rounded object-contain" />}
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[.12em] text-brand-label">Group on River Hub</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[.12em] text-brand-label">Group on Clear Rivers</p>
             <h1 className="font-serif text-[32px] font-bold leading-tight text-brand-navyDeep">{group.name}</h1>
           </div>
         </div>

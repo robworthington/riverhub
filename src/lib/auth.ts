@@ -69,7 +69,7 @@ export function canEdit(role: AppRoleLike): boolean {
 }
 type AppRoleLike = "admin" | "volunteer" | "viewer";
 
-/** River Hub moderator (migration 0107): reviews adoption requests across every river. Moderator is a
+/** Clear Rivers moderator (migration 0107): reviews adoption requests across every river. Moderator is a
  *  flag on the account, independent of the member's role in their own river. */
 export async function isModerator(): Promise<boolean> {
   const supabase = await createClient();
@@ -83,7 +83,7 @@ export async function requireModerator(): Promise<Profile> {
   return profile;
 }
 
-/** The River Hub site owner (migration 0126 site_roles): onboards rivers and groups. */
+/** The Clear Rivers site owner (migration 0126 site_roles): onboards rivers and groups. */
 export async function isSiteOwner(): Promise<boolean> {
   const supabase = await createClient();
   const { data } = await supabase.rpc("is_site_owner" as never);

@@ -56,19 +56,19 @@ export default async function PublicLayout({ children }: { children: React.React
 
   // On the national site, branding comes from the river's own row only: falling back to the build-time
   // INSTANCE values would credit and badge the Friends of the Dart on every river that hasn't set its
-  // own. Donations are different: they support River Hub as a whole, so Donate is the same River Hub ask
+  // own. Donations are different: they support Clear Rivers as a whole, so Donate is the same Clear Rivers ask
   // on every river (lib/support). Instance deployments keep the INSTANCE fallbacks.
   const logoUrl = national ? river?.logoUrl ?? null : b.logoUrl;
   const marketingUrl = national ? river?.marketingUrl ?? null : b.marketingUrl;
   const donateUrl = national ? SUPPORT_URL : b.donateUrl;
-  const donateLabel = national ? "Donate to River Hub" : `Donate to ${b.orgName}`;
+  const donateLabel = national ? "Donate to Clear Rivers" : `Donate to ${b.orgName}`;
   // The river's own group, only when one has claimed it (steward, migration 0101).
   const hostGroup = river?.groupName ?? null;
   const marketingLabel = marketingUrl ? (hostGroup ? `Run by ${hostGroup}` : hostOf(marketingUrl)) : null;
   const showSwitcher = national && rivers.length > 1;
 
   // Footer publisher. Instance deployments keep their own org. On the national site it is the river's
-  // own group where there is one (linked if it has a site), otherwise River Hub itself; never the
+  // own group where there is one (linked if it has a site), otherwise Clear Rivers itself; never the
   // build-time Friends of the Dart fallback, which would credit FoD for every river.
   const linkCls = "text-brand-navy hover:underline";
   const publisher = !national ? (
@@ -76,9 +76,9 @@ export default async function PublicLayout({ children }: { children: React.React
   ) : hostGroup ? (
     marketingUrl ? <a href={marketingUrl} className={linkCls}>{hostGroup}</a> : <>{hostGroup}</>
   ) : nationalHref ? (
-    <a href={nationalHref} className={linkCls}>River Hub</a>
+    <a href={nationalHref} className={linkCls}>Clear Rivers</a>
   ) : (
-    <>River Hub</>
+    <>Clear Rivers</>
   );
 
   return (
@@ -132,7 +132,7 @@ export default async function PublicLayout({ children }: { children: React.React
               // eslint-disable-next-line @next/next/no-img-element
               <img src={logoUrl} alt="" width={34} height={34} className="hidden h-[34px] w-[34px] shrink-0 object-contain sm:block" />
             )}
-            <span className="font-serif text-[20px] font-bold leading-none tracking-[-0.01em] text-brand-navyDeep sm:text-[23px]">River Hub</span>
+            <span className="font-serif text-[20px] font-bold leading-none tracking-[-0.01em] text-brand-navyDeep sm:text-[23px]">Clear Rivers</span>
           </a>
           <span aria-hidden="true" className="hidden h-[30px] w-px shrink-0 bg-brand-line2 sm:block" />
           {showSwitcher ? (
@@ -188,8 +188,8 @@ export default async function PublicLayout({ children }: { children: React.React
               ? `Water company monitoring · ${regulatorFor(b.nation).name} and water company open data. Not a substitute for official advice.`
               : "Citizen-science and water-company sampling data · Environment Agency EDM returns. Not a substitute for official advice."}
           </p>
-          <nav aria-label="About River Hub" className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-            <Link href={`/r/${b.slug}/explore/spills/why-river-hub`} className="font-semibold text-brand-navy hover:underline">Why River Hub</Link>
+          <nav aria-label="About Clear Rivers" className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+            <Link href={`/r/${b.slug}/explore/spills/why-clear-rivers`} className="font-semibold text-brand-navy hover:underline">Why Clear Rivers</Link>
             <Link href={`/r/${b.slug}/explore/spills/method`} className="font-semibold text-brand-navy hover:underline">How we know</Link>
             {nationalHref && <a href={nationalHref} className="font-semibold text-brand-navy hover:underline">All rivers in {coverage}</a>}
           </nav>
@@ -198,7 +198,7 @@ export default async function PublicLayout({ children }: { children: React.React
             <a href="https://www.linkedin.com/in/rworthington2/" target="_blank" rel="noopener" className="text-brand-navy hover:underline">Rob Worthington</a>{" "}
             and{" "}
             <a href="https://www.linkedin.com/in/harry-harbour-905616431/" target="_blank" rel="noopener" className="text-brand-navy hover:underline">Harry Harbour</a>, volunteers at{" "}
-            {/* Who built River Hub: the same on every river, so not the current river's org. */}
+            {/* Who built Clear Rivers: the same on every river, so not the current river's org. */}
             <a href="https://www.friendsofthedart.org" target="_blank" rel="noopener" className="text-brand-navy hover:underline">Friends of the Dart</a>, building on the pioneering sewage-spill analysis of Peter Hammond.
           </p>
         </div>

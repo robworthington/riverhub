@@ -140,8 +140,8 @@ export default async function WorksCapacityPage() {
             </p>
             <p className="mt-2 max-w-[760px] text-[15px] leading-[1.55] text-[#c9d6d4]">
               {unassessedPop > 0 && <>{total === 1 ? "It serves" : "They serve"} about <strong className="font-plexmono text-white">{unassessedPop.toLocaleString()}</strong> people. </>}
-              Judging capacity needs each works&rsquo; permitted flow, and River Hub hasn&rsquo;t loaded those permits for the {short}.
-              That is a gap in what River Hub holds, not a finding about the works.{reqLine && <> {reqLine}</>}
+              Judging capacity needs each works&rsquo; permitted flow, and Clear Rivers hasn&rsquo;t loaded those permits for the {short}.
+              That is a gap in what Clear Rivers holds, not a finding about the works.{reqLine && <> {reqLine}</>}
             </p>
           </>
         ) : (
@@ -156,7 +156,7 @@ export default async function WorksCapacityPage() {
             )}
             {atLimit.length > 0 && <>, and {atLimit.length} more {atLimit.length === 1 ? "has" : "have"} no headroom left</>}
             {affectedPop > 0 && (over.length + atLimit.length === 1 ? <> — it serves about {affectedPop.toLocaleString()} people</> : <> — between them they serve about {affectedPop.toLocaleString()} people</>)}.
-            {unassessed.length > 0 && <> <span className="text-[#e8c98a]">{unassessed.length} more</span> can&rsquo;t be assessed yet: River Hub has no permit for {unassessed.length === 1 ? "it" : "them"}.</>}
+            {unassessed.length > 0 && <> <span className="text-[#e8c98a]">{unassessed.length} more</span> can&rsquo;t be assessed yet: Clear Rivers has no permit for {unassessed.length === 1 ? "it" : "them"}.</>}
           </p>
         )}
       </div>
@@ -246,8 +246,8 @@ export default async function WorksCapacityPage() {
         <div className="rounded-[3px] border border-rh-line border-l-[4px] border-l-[#7d8a8c] bg-rh-card px-[22px] py-4">
           <h2 className="text-[15px] font-bold text-rh-ink">{unassessed.length} works with no permit loaded</h2>
           <p className="mt-1 max-w-[720px] text-[13px] text-rh-ink2">
-            River Hub doesn&rsquo;t yet hold the permits for {unassessed.map((r) => prettyWorksName(r.system_name)).slice(0, 6).join(", ")}{unassessed.length > 6 ? ` and ${unassessed.length - 6} more` : ""}, so it can&rsquo;t check whether {unassessed.length === 1 ? "it is" : "they are"} big enough for the people {unassessed.length === 1 ? "it serves" : "they serve"}. That&rsquo;s a gap, not a clean bill of health, and it&rsquo;s the quickest thing on this page to fix: discharge permits are public, and {reg.nameInSentence} must supply them on request.
-            {" "}{reqLine ?? (publicAsk ? `Someone has already asked ${reg.nameInSentence} for them.` : "No request for them has been published on River Hub yet.")}
+            Clear Rivers doesn&rsquo;t yet hold the permits for {unassessed.map((r) => prettyWorksName(r.system_name)).slice(0, 6).join(", ")}{unassessed.length > 6 ? ` and ${unassessed.length - 6} more` : ""}, so it can&rsquo;t check whether {unassessed.length === 1 ? "it is" : "they are"} big enough for the people {unassessed.length === 1 ? "it serves" : "they serve"}. That&rsquo;s a gap, not a clean bill of health, and it&rsquo;s the quickest thing on this page to fix: discharge permits are public, and {reg.nameInSentence} must supply them on request.
+            {" "}{reqLine ?? (publicAsk ? `Someone has already asked ${reg.nameInSentence} for them.` : "No request for them has been published on Clear Rivers yet.")}
           </p>
           <ol className="mt-3 max-w-[720px] list-decimal space-y-1.5 pl-5 text-[13px] text-rh-ink2">
             <li>
@@ -268,7 +268,7 @@ export default async function WorksCapacityPage() {
             )}
             <li>
               Got a permit already?{" "}
-              <a href={`mailto:hello@riverhub.org?subject=${encodeURIComponent(`Permits for the ${b.riverName}`)}`} className="font-semibold text-brand-navy hover:underline">Send it to us</a>{" "}
+              <a href={`mailto:hello@clearrivers.now?subject=${encodeURIComponent(`Permits for the ${b.riverName}`)}`} className="font-semibold text-brand-navy hover:underline">Send it to us</a>{" "}
               and the works will be assessed.
             </li>
           </ol>
@@ -297,7 +297,7 @@ export default async function WorksCapacityPage() {
       <div className="rounded-[3px] border border-rh-line border-l-[4px] border-l-rh-teal bg-rh-card px-[22px] py-5">
         <h2 className="text-[16px] font-bold text-rh-ink">What the permit actually sets</h2>
         <p className="mt-2 max-w-[820px] text-[13.5px] leading-[1.55] text-rh-ink2">
-          The permitted dry-weather flow is set by Formula A — roughly <span className="font-plexmono text-[12.5px]">DWF + 1,360 × population + 2 × trade effluent</span> (litres/day). The permit also sets a flow to full treatment, typically about three times DWF, below which everything must be treated rather than spilled. Our load figure compares estimated demand against that permitted DWF. {noPermit > 0 ? <>{noPermit === 1 ? "One works here has" : `${noPermit} works here have`} no permitted flow loaded in River Hub yet, so {noPermit === 1 ? "its" : "their"} load can&rsquo;t be calculated: {noPermit === 1 ? "it shows" : "they show"} as <em>not assessed</em>, never 0%.</> : <>Every works here has a permitted flow to measure against.</>}
+          The permitted dry-weather flow is set by Formula A — roughly <span className="font-plexmono text-[12.5px]">DWF + 1,360 × population + 2 × trade effluent</span> (litres/day). The permit also sets a flow to full treatment, typically about three times DWF, below which everything must be treated rather than spilled. Our load figure compares estimated demand against that permitted DWF. {noPermit > 0 ? <>{noPermit === 1 ? "One works here has" : `${noPermit} works here have`} no permitted flow loaded in Clear Rivers yet, so {noPermit === 1 ? "its" : "their"} load can&rsquo;t be calculated: {noPermit === 1 ? "it shows" : "they show"} as <em>not assessed</em>, never 0%.</> : <>Every works here has a permitted flow to measure against.</>}
         </p>
       </div>
       </PageBody>

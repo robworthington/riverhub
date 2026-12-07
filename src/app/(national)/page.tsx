@@ -18,7 +18,7 @@ export const revalidate = 600;
 export async function generateMetadata(): Promise<Metadata> {
   const coverage = await nationalCoverage();
   return {
-    title: `River Hub — ${riversOf(coverage, true)}, in the open`,
+    title: `Clear Rivers — ${riversOf(coverage, true)}, in the open`,
     description:
       `Live sewage spills, the record and who is fixing it, for rivers across ${coverage}, maintained by local volunteer groups.`,
   };
@@ -119,7 +119,7 @@ export default async function NationalHomePage() {
   // Share message: the same figures as the banner and the England card (both read national_home).
   const shareText =
     h && (liveState === "fresh" || liveState === "stale")
-      ? `${h.spilling_now.toLocaleString("en-GB")} sewage overflows were spilling into ${h.rivers_spilling} of the ${h.rivers} ${riverAdjective}rivers River Hub covers${updated ? ` at ${updated}` : ""}, according to water company monitors. Live picture:`
+      ? `${h.spilling_now.toLocaleString("en-GB")} sewage overflows were spilling into ${h.rivers_spilling} of the ${h.rivers} ${riverAdjective}rivers Clear Rivers covers${updated ? ` at ${updated}` : ""}, according to water company monitors. Live picture:`
       : `Live sewage spills, the record, and who is fixing it, for rivers across ${coverage}:`;
 
   return (
@@ -228,7 +228,7 @@ export default async function NationalHomePage() {
         <section aria-labelledby="rec-h" className="space-y-3.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="rec-h" className="font-serif text-[24px] font-bold text-brand-navyDeep">The record</h2>
-            <span className="text-[13px] text-brand-label">Across the {h.rivers} rivers River Hub covers</span>
+            <span className="text-[13px] text-brand-label">Across the {h.rivers} rivers Clear Rivers covers</span>
           </div>
           <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">
             <Figure
@@ -289,7 +289,7 @@ export default async function NationalHomePage() {
                 ? "The Environment Agency plans and reports river health by river basin district."
                 : "The Environment Agency and Natural Resources Wales plan and report river health by river basin district."}{" "}
               Open a district
-              to compare the rivers River Hub covers there.
+              to compare the rivers Clear Rivers covers there.
             </p>
           </div>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -328,7 +328,7 @@ export default async function NationalHomePage() {
           <p className="text-[14px] leading-[1.55] text-brand-body">
             Pick a catchment to see live spill status, the gaps, treatment-works capacity and what the
             regulator requires. Your river not here?{" "}
-            <a href="mailto:hello@riverhub.org?subject=River%20Hub%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Register interest →</a>
+            <a href="mailto:hello@clearrivers.now?subject=Clear%20Rivers%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Register interest →</a>
           </p>
         </div>
         <RiverChooser rivers={rivers} />

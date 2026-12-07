@@ -36,7 +36,7 @@ export default async function AcceptPage({ searchParams }: { searchParams: Promi
           <p>{who}</p>
           <p>Sign in as <strong>{inv.email}</strong> to accept.</p>
           <Link className="btn block w-full text-center" href={`/login?next=${encodeURIComponent(next)}`}>Sign in</Link>
-          <p className="text-xs text-gray-500">New to River Hub? Use the &ldquo;set your password&rdquo; email we sent you instead.</p>
+          <p className="text-xs text-gray-500">New to Clear Rivers? Use the &ldquo;set your password&rdquo; email we sent you instead.</p>
         </div>
       );
     }

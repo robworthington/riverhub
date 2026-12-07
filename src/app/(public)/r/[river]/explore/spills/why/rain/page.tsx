@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const reg = regulatorFor(b.nation);
   return {
     title: `Rain and river flow — ${b.portalName}`,
-    description: `The ${reg.name} rain gauges and river-flow gauges River Hub uses to judge whether a spill on the ${b.riverName} happened in dry weather: recent rainfall at each gauge and the overflows it covers.`,
+    description: `The ${reg.name} rain gauges and river-flow gauges Clear Rivers uses to judge whether a spill on the ${b.riverName} happened in dry weather: recent rainfall at each gauge and the overflows it covers.`,
   };
 }
 
@@ -52,13 +52,13 @@ export default async function RainFlowPage() {
         intro={
           <>
             Whether a spill counts as &ldquo;dry&rdquo; depends on the rain gauge nearest each overflow. These are the
-            {reg.name} gauges River Hub uses for the {b.riverName}, and what they have recorded.
+            {reg.name} gauges Clear Rivers uses for the {b.riverName}, and what they have recorded.
           </>
         }
       />
       <PageBody className="space-y-8">
         <div className="max-w-[780px] rounded-[10px] border border-rh-line bg-rh-card px-6 py-5 text-[15px] leading-[1.6] text-rh-ink2">
-          <strong className="text-rh-ink">How River Hub uses them.</strong> Each overflow is matched to its nearest rain gauge.
+          <strong className="text-rh-ink">How Clear Rivers uses them.</strong> Each overflow is matched to its nearest rain gauge.
           A spill is counted as dry when that gauge recorded no more than {EA_THRESHOLD_MM} mm on the day the spill started
           and on the day before. If either day is missing from the gauge, the spill isn&rsquo;t called dry or wet.{" "}
           <RiverLink href="/explore/spills/why/dry" className="font-semibold text-rh-teal hover:underline">See dry spilling</RiverLink>
@@ -137,7 +137,7 @@ export default async function RainFlowPage() {
 
         <p className="text-[12px] leading-[1.5] text-rh-ink3">
           Source: {reg.rainSource}, Open Government Licence.
-          Readings are daily totals (rain) and daily means (flow), checked by River Hub each day.
+          Readings are daily totals (rain) and daily means (flow), checked by Clear Rivers each day.
         </p>
       </PageBody>
     </>

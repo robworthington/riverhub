@@ -4,7 +4,7 @@ import { publicPhotoUrl } from "@/lib/photos";
 import { ReportedPhotos, type ReportedPhoto } from "@/components/photos/ReportedPhotos";
 import { moderatePhotoReports } from "@/app/(app)/admin/photo-reports/actions";
 
-// River Hub moderators: open photo reports on every river (migration 0110). Each river's admins see
+// Clear Rivers moderators: open photo reports on every river (migration 0110). Each river's admins see
 // their own on the Photos page; this is the backstop, especially for rivers without a group.
 export const dynamic = "force-dynamic";
 

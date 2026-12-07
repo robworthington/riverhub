@@ -2,7 +2,7 @@ import { requireOwner } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { GroupRivers, InviteToGroup, NewGroupForm, type RiverOption } from "@/components/PlatformControls";
 
-// Every group on River Hub (migration 0131): its rivers, leads, members and open invitations.
+// Every group on Clear Rivers (migration 0131): its rivers, leads, members and open invitations.
 export const dynamic = "force-dynamic";
 
 type Group = {
