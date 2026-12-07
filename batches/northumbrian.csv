@@ -1,0 +1,30 @@
+approve,opcat_id,opcat_name,management_catchment,rbd,outlets,other_companies,river_name,slug,org_id,skip_estuaries,notes
+yes,3520,Wear Lower and Estuary,Wear,Northumbria,241,,River Wear,wear,78cd4f79-7c60-4ccc-904e-51880ebb9da7,,pilot: merged into River Wear page
+,3478,Tyne Lower and Estuary,Tyne,Northumbria,220,,Tyne Lower and Estuary,tyne-lower-estuary,,,check name: EA name covers more than one river
+,3445,Tees Lower and Estuary,Tees,Northumbria,154,,Tees Lower and Estuary,tees-lower-estuary,,,check name: EA name covers more than one river
+,3136,Derwent Tyne,Tyne,Northumbria,63,,River Derwent Tyne,derwent-tyne,,,
+,3406,Skerne,Tees,Northumbria,62,,River Skerne,skerne,,,
+yes,3052,Browney,Wear,Northumbria,61,,River Wear,wear,78cd4f79-7c60-4ccc-904e-51880ebb9da7,,merged into River Wear page
+,3036,Blyth,Northumberland Rivers,Northumbria,51,,River Blyth,blyth,,,
+,3394,Seaham Peterlee Coast,Wear,Northumbria,48,,Seaham Peterlee Coast,seaham-peterlee-coast,,,check name: EA name describes an area or part of a river
+,3480,Tyne Upper,Tyne,Northumbria,44,,Tyne Upper,tyne-upper,,,check name: EA name describes an area or part of a river
+,3447,Tees Middle,Tees,Northumbria,42,,Tees Middle,tees-middle,,,check name: EA name describes an area or part of a river
+yes,3197,Gaunless,Wear,Northumbria,42,,River Wear,wear,78cd4f79-7c60-4ccc-904e-51880ebb9da7,,merged into River Wear page
+,3388,Saltburn Coast,Tees,Northumbria,35,,Saltburn Coast,saltburn-coast,,,check name: EA name describes an area or part of a river
+yes,3522,Wear Middle,Wear,Northumbria,29,,River Wear,wear,78cd4f79-7c60-4ccc-904e-51880ebb9da7,,merged into River Wear page
+,3515,Wansbeck,Northumberland Rivers,Northumbria,27,,River Wansbeck,wansbeck,,,
+,3105,Coquet Lower,Northumberland Rivers,Northumbria,23,,Coquet Lower,coquet-lower,,,check name: EA name describes an area or part of a river
+,3252,Leven Northumbria,Tees,Northumbria,23,,River Leven Northumbria,leven-northumbria,,,
+,3417,South Tyne Lower,Tyne,Northumbria,21,,South Tyne Lower,south-tyne-lower,,,check name: EA name describes an area or part of a river
+,3030,Berwick to Alnmouth Coast,Northumberland Rivers,Northumbria,20,,Berwick to Alnmouth Coast,berwick-to-alnmouth-coast,,,check name: EA name describes an area or part of a river
+yes,3523,Wear Upper,Wear,Northumbria,17,,River Wear,wear,78cd4f79-7c60-4ccc-904e-51880ebb9da7,,merged into River Wear page
+,3448,Tees Upper,Tees,Northumbria,16,,Tees Upper,tees-upper,,,check name: EA name describes an area or part of a river
+,3006,Aln,Northumberland Rivers,Northumbria,16,,River Aln,aln,,,
+,3294,Lyne and Druridge Bay Coast,Northumberland Rivers,Northumbria,15,,Lyne and Druridge Bay Coast,lyne-druridge-bay-coast,,,check name: EA name covers more than one river
+,3366,Pont,Northumberland Rivers,Northumbria,14,,River Pont,pont,,,
+,3418,South Tyne Upper,Tyne,Northumbria,13,,South Tyne Upper,south-tyne-upper,,,check name: EA name describes an area or part of a river
+,3333,North Tyne Lower,Tyne,Northumbria,9,,North Tyne Lower,north-tyne-lower,,,check name: EA name describes an area or part of a river
+,3107,Coquet Upper,Northumberland Rivers,Northumbria,7,,Coquet Upper,coquet-upper,,,check name: EA name describes an area or part of a river
+,3334,North Tyne Upper,Tyne,Northumbria,6,,North Tyne Upper,north-tyne-upper,,,check name: EA name describes an area or part of a river
+,3005,Allen,Tyne,Northumbria,6,,River Allen,allen,,,
+,3372,Rede,Tyne,Northumbria,3,,River Rede,rede,,,

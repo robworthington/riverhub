@@ -1,0 +1,92 @@
+{
+  "name": "wear",
+  "river": "River Wear",
+  "org_id": "78cd4f79-7c60-4ccc-904e-51880ebb9da7",
+  "county": "County Durham",
+  "company": {
+    "name": "Northumbrian Water",
+    "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
+    "annual_sheet_match": "Northumbrian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB103024072680",
+      "GB103024072690",
+      "GB103024072700",
+      "GB103024072711",
+      "GB103024072720",
+      "GB103024072730",
+      "GB103024072740",
+      "GB103024072770",
+      "GB103024077270",
+      "GB103024077280",
+      "GB103024077290",
+      "GB103024077300",
+      "GB103024077310",
+      "GB103024077320",
+      "GB103024077330",
+      "GB103024077340",
+      "GB103024077350",
+      "GB103024077360",
+      "GB103024077370",
+      "GB103024077380",
+      "GB103024077390",
+      "GB103024077410",
+      "GB103024077420",
+      "GB103024077430",
+      "GB103024077440",
+      "GB103024077441",
+      "GB103024077450",
+      "GB103024077461",
+      "GB103024077462",
+      "GB103024077463",
+      "GB103024077464",
+      "GB103024077470",
+      "GB103024077480",
+      "GB103024077490",
+      "GB103024077500",
+      "GB103024077510",
+      "GB103024077520",
+      "GB103024077530",
+      "GB103024077540",
+      "GB103024077551",
+      "GB103024077552",
+      "GB103024077560",
+      "GB103024077570",
+      "GB103024077580",
+      "GB103024077590",
+      "GB103024077600",
+      "GB103024077621",
+      "GB103024077622",
+      "GB103024077623",
+      "GB103024077624",
+      "GB103024077630",
+      "GB103024077640"
+    ],
+    "estuary_opcat_ids": [
+      3521
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3521
+  },
+  "geo": {
+    "bbox": [
+      54.582,
+      -2.344,
+      54.971,
+      -1.34
+    ],
+    "centre": [
+      54.7764,
+      -1.8423
+    ],
+    "radius_km": 39
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Wear import: EDM + WFD C2 \u2014 52 river WBs contained in operational catchment opcat 3520,3052,3197,3522,3523 (Wear Lower and Estuary + Browney + Gaunless + Wear Middle + Wear Upper); estuaries Wear Lower and Estuary TraC (3521); auto-derived by gen_catchment_config.py"
+}

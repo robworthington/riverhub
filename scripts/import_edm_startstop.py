@@ -109,9 +109,14 @@ END_COLS = ("Discharge End (GMT)", "Discharge Stop (GMT)", "Stop", "End")
 
 
 def _first(col, names):
+    # Case-insensitive header match: EA per-company files vary the casing of the same column
+    # (e.g. Northumbrian 2024/2025: "Discharge start (GMT)" / "Discharge end (GMT)" lowercase).
+    lower = {h.lower(): i for h, i in col.items()}
     for n in names:
         if n in col:
             return col[n]
+        if n.lower() in lower:
+            return lower[n.lower()]
     return None
 
 
