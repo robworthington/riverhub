@@ -34,10 +34,19 @@ def main():
     if not wb_ids:
         sys.exit("catchment config has no wfd.wb_ids")
 
-    where = "wb_id IN ('" + "','".join(wb_ids) + "')"
-    params = urllib.parse.urlencode({"where": where, "outFields": "wb_id,wb_name", "returnGeometry": "false", "f": "json"})
-    with urllib.request.urlopen(f"{WB_SERVICE}?{params}", timeout=90, context=_SSL) as r:
-        rows = json.load(r).get("features", [])
+    # POST in chunks: a big river (e.g. the Tyne, 103 WBs) makes a GET URL long enough that the EA
+    # ArcGIS gateway rejects it with HTTP 404, so send the where-clause as a POST body, chunked to
+    # keep each request well-formed and each response inside maxRecordCount.
+    rows = []
+    CHUNK = 40
+    for i in range(0, len(wb_ids), CHUNK):
+        batch = wb_ids[i:i + CHUNK]
+        where = "wb_id IN ('" + "','".join(batch) + "')"
+        data = urllib.parse.urlencode({"where": where, "outFields": "wb_id,wb_name",
+                                       "returnGeometry": "false", "f": "json"}).encode()
+        req = urllib.request.Request(WB_SERVICE, data=data)
+        with urllib.request.urlopen(req, timeout=90, context=_SSL) as r:
+            rows += json.load(r).get("features", [])
     print(f"-- {len(rows)} of {len(wb_ids)} WFD water bodies resolved for {cfg['river']}", file=sys.stderr)
 
     out = [f"-- River Hub: WFD water bodies for {cfg['river']} (idempotent, org-scoped).", "begin;"]

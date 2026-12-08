@@ -1,0 +1,57 @@
+{
+  "name": "blyth",
+  "river": "River Blyth",
+  "org_id": "5b7b4fe1-412f-44b9-9755-5c41e9ad5f28",
+  "county": "Northumberland",
+  "company": {
+    "name": "Northumbrian Water",
+    "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
+    "annual_sheet_match": "Northumbrian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB103022076180",
+      "GB103022076190",
+      "GB103022076220",
+      "GB103022076230",
+      "GB103022076830",
+      "GB103022076840",
+      "GB103022076850",
+      "GB103022076860",
+      "GB103022076870",
+      "GB103022076880",
+      "GB103022076890",
+      "GB103022076900",
+      "GB103022076911",
+      "GB103022076930",
+      "GB103022076940",
+      "GB103022077051",
+      "GB103022077052"
+    ],
+    "estuary_opcat_ids": [
+      3037
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3037
+  },
+  "geo": {
+    "bbox": [
+      54.994,
+      -2.071,
+      55.18,
+      -1.436
+    ],
+    "centre": [
+      55.0872,
+      -1.7536
+    ],
+    "radius_km": 23
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Blyth import: EDM + WFD C2 \u2014 17 river WBs contained in operational catchment opcat 3036,3366 (Blyth + Pont); estuaries Blyth Estuary (3037); auto-derived by gen_catchment_config.py"
+}

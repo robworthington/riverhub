@@ -1,0 +1,53 @@
+{
+  "name": "berwick-to-alnmouth-coast",
+  "river": "Berwick to Alnmouth Coast",
+  "org_id": "d3df8f3a-814c-40be-81fe-2691f5e55539",
+  "county": "Northumberland",
+  "company": {
+    "name": "Northumbrian Water",
+    "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
+    "annual_sheet_match": "Northumbrian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB103021073221",
+      "GB103021073222",
+      "GB103021073230",
+      "GB103021073240",
+      "GB103021073260",
+      "GB103022076360",
+      "GB103022076370",
+      "GB103022076400",
+      "GB103022076411",
+      "GB103022076430",
+      "GB103022076460",
+      "GB103022076470",
+      "GB103022076480",
+      "GB103022076490",
+      "GB103022077070",
+      "GB103022077080"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      55.42,
+      -2.104,
+      55.754,
+      -1.574
+    ],
+    "centre": [
+      55.5873,
+      -1.8391
+    ],
+    "radius_km": 25
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Berwick to Alnmouth Coast import: EDM + WFD C2 \u2014 16 river WBs contained in operational catchment opcat 3030 (Berwick to Alnmouth Coast); estuaries none; auto-derived by gen_catchment_config.py"
+}
