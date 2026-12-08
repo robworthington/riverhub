@@ -1,0 +1,41 @@
+{
+  "name": "seaham-peterlee-coast",
+  "river": "Seaham Peterlee Coast",
+  "org_id": "b34eaf65-bfc5-4eac-b2b4-f2d51681bbd3",
+  "county": "County Durham",
+  "company": {
+    "name": "Northumbrian Water",
+    "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
+    "annual_sheet_match": "Northumbrian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB103025075910",
+      "GB103025075930",
+      "GB103025075950",
+      "GB103025075970"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.687,
+      -1.458,
+      54.908,
+      -1.229
+    ],
+    "centre": [
+      54.7974,
+      -1.3435
+    ],
+    "radius_km": 15
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Seaham Peterlee Coast import: EDM + WFD C2 \u2014 4 river WBs contained in operational catchment opcat 3394 (Seaham Peterlee Coast); estuaries none; auto-derived by gen_catchment_config.py"
+}

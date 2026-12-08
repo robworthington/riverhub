@@ -86,10 +86,19 @@ def fetch_boundary(cfg):
     # A coastal config has no river water bodies. Never send `wb_id IN ('')`: the EA service answers
     # it with hundreds of unrelated water bodies, and unioning those crashed the national DB.
     if cfg["wb_ids"]:
-        ids = "','".join(cfg["wb_ids"])
-        wb = get(cfg["wb_service"], {
-            "where": f"wb_id IN ('{ids}')", "outFields": "wb_id", "outSR": 4326, "f": "geojson"})
-        geoms = [f["geometry"] for f in wb["features"]]
+        # Chunk + POST: a big river (the Tyne, 103 WBs) makes a GET URL long enough that the EA
+        # ArcGIS gateway rejects it with HTTP 404. Send the where-clause as a POST body in batches
+        # and union the geometries.
+        wb_ids = cfg["wb_ids"]
+        for i in range(0, len(wb_ids), 40):
+            ids = "','".join(wb_ids[i:i + 40])
+            data = urllib.parse.urlencode({
+                "where": f"wb_id IN ('{ids}')", "outFields": "wb_id", "outSR": 4326,
+                "f": "geojson"}).encode()
+            req = urllib.request.Request(cfg["wb_service"], data=data)
+            with urllib.request.urlopen(req, timeout=90, context=_SSL) as r:
+                wb = json.load(r)
+            geoms += [f["geometry"] for f in wb["features"]]
     est_ids = cfg.get("estuary_opcat_ids") or []
     if est_ids:
         est_in = ",".join(str(int(i)) for i in est_ids)

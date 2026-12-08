@@ -1,0 +1,51 @@
+{
+  "name": "wansbeck",
+  "river": "River Wansbeck",
+  "org_id": "0d18a2a5-c227-41c3-805d-0fa78ef7bee7",
+  "county": "Northumberland",
+  "company": {
+    "name": "Northumbrian Water",
+    "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
+    "annual_sheet_match": "Northumbrian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB103022076510",
+      "GB103022076960",
+      "GB103022076970",
+      "GB103022076980",
+      "GB103022076990",
+      "GB103022077010",
+      "GB103022077020",
+      "GB103022077030",
+      "GB103022077040",
+      "GB103022077061",
+      "GB103022077062"
+    ],
+    "estuary_opcat_ids": [
+      3516
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3516
+  },
+  "geo": {
+    "bbox": [
+      55.09,
+      -2.155,
+      55.292,
+      -1.514
+    ],
+    "centre": [
+      55.1909,
+      -1.8346
+    ],
+    "radius_km": 24
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Wansbeck import: EDM + WFD C2 \u2014 11 river WBs contained in operational catchment opcat 3515 (Wansbeck); estuaries Wansbeck Estuary (3516); auto-derived by gen_catchment_config.py"
+}

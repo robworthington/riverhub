@@ -1,0 +1,50 @@
+{
+  "name": "aln",
+  "river": "River Aln",
+  "org_id": "1e060056-e014-429e-af0d-cb0a450a6137",
+  "county": "Northumberland",
+  "company": {
+    "name": "Northumbrian Water",
+    "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
+    "annual_sheet_match": "Northumbrian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB103022076250",
+      "GB103022076260",
+      "GB103022076270",
+      "GB103022076280",
+      "GB103022076290",
+      "GB103022076310",
+      "GB103022076340",
+      "GB103022076350",
+      "GB103022076380",
+      "GB103022076390"
+    ],
+    "estuary_opcat_ids": [
+      3007
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3007
+  },
+  "geo": {
+    "bbox": [
+      55.317,
+      -2.047,
+      55.537,
+      -1.56
+    ],
+    "centre": [
+      55.4269,
+      -1.8033
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Aln import: EDM + WFD C2 \u2014 10 river WBs contained in operational catchment opcat 3006 (Aln); estuaries Aln Estuary (3007); auto-derived by gen_catchment_config.py"
+}

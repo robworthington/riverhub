@@ -1,0 +1,62 @@
+{
+  "name": "coquet",
+  "river": "River Coquet",
+  "org_id": "4dc442d1-16f9-4e56-bfc4-f1d2a1af6822",
+  "county": "Northumberland",
+  "company": {
+    "name": "Northumbrian Water",
+    "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
+    "annual_sheet_match": "Northumbrian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB103022076500",
+      "GB103022076540",
+      "GB103022076550",
+      "GB103022076560",
+      "GB103022076590",
+      "GB103022076601",
+      "GB103022076640",
+      "GB103022076650",
+      "GB103022076660",
+      "GB103022076670",
+      "GB103022076680",
+      "GB103022076691",
+      "GB103022076692",
+      "GB103022076693",
+      "GB103022076700",
+      "GB103022076710",
+      "GB103022076720",
+      "GB103022076750",
+      "GB103022076760",
+      "GB103022076770",
+      "GB103022076780",
+      "GB103022076790"
+    ],
+    "estuary_opcat_ids": [
+      3106
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3106
+  },
+  "geo": {
+    "bbox": [
+      55.206,
+      -2.371,
+      55.481,
+      -1.559
+    ],
+    "centre": [
+      55.3436,
+      -1.9645
+    ],
+    "radius_km": 31
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Coquet import: EDM + WFD C2 \u2014 22 river WBs contained in operational catchment opcat 3105,3107 (Coquet Lower + Coquet Upper); estuaries Coquet Lower Estuary (3106); auto-derived by gen_catchment_config.py"
+}

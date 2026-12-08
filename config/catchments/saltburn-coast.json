@@ -1,0 +1,43 @@
+{
+  "name": "saltburn-coast",
+  "river": "Saltburn Coast",
+  "org_id": "9de8415e-3484-4111-945f-4eaafba64c10",
+  "county": "Redcar and Cleveland",
+  "company": {
+    "name": "Northumbrian Water",
+    "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
+    "annual_sheet_match": "Northumbrian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB103025071900",
+      "GB103025071920",
+      "GB103025071940",
+      "GB103025071950",
+      "GB103025071960",
+      "GB103025071970"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.473,
+      -1.145,
+      54.635,
+      -0.822
+    ],
+    "centre": [
+      54.5542,
+      -0.9832
+    ],
+    "radius_km": 14
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Saltburn Coast import: EDM + WFD C2 \u2014 6 river WBs contained in operational catchment opcat 3388 (Saltburn Coast); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "lyne-druridge-bay-coast",
+  "river": "Lyne and Druridge Bay Coast",
+  "org_id": "76b9b589-c5dc-48c4-ade1-4964546e9f9c",
+  "county": "Northumberland",
+  "company": {
+    "name": "Northumbrian Water",
+    "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
+    "annual_sheet_match": "Northumbrian Water"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB103022076521",
+      "GB103022076820"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      55.15,
+      -1.779,
+      55.351,
+      -1.487
+    ],
+    "centre": [
+      55.2506,
+      -1.6331
+    ],
+    "radius_km": 15
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Lyne and Druridge Bay Coast import: EDM + WFD C2 \u2014 2 river WBs contained in operational catchment opcat 3294 (Lyne and Druridge Bay Coast); estuaries none; auto-derived by gen_catchment_config.py"
+}
