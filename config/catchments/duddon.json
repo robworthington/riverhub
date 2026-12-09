@@ -1,0 +1,45 @@
+{
+  "name": "duddon",
+  "river": "River Duddon",
+  "org_id": "5804497d-b0e7-4380-877b-065650a4f833",
+  "county": "Westmorland and Furness",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112074069790",
+      "GB112074069830",
+      "GB112074069850",
+      "GB112074069880",
+      "GB112074069910",
+      "GB112074069920",
+      "GB112074069940",
+      "GB112074070130"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.033,
+      -3.416,
+      54.442,
+      -3.099
+    ],
+    "centre": [
+      54.2373,
+      -3.2577
+    ],
+    "radius_km": 25
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Duddon import: EDM + WFD C2 — 8 river WBs contained in operational catchment opcat 3145 (Duddon); estuaries none; auto-derived by gen_catchment_config.py"
+}

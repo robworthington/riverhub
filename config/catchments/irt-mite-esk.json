@@ -1,0 +1,49 @@
+{
+  "name": "irt-mite-esk",
+  "river": "Irt, Mite and Esk",
+  "org_id": "d7c52ea5-6078-4bdd-a505-12024df13072",
+  "county": "Cumberland",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112074069720",
+      "GB112074069900",
+      "GB112074069930",
+      "GB112074069950",
+      "GB112074069960",
+      "GB112074070070",
+      "GB112074070080",
+      "GB112074070090",
+      "GB112074070100"
+    ],
+    "estuary_opcat_ids": [
+      3232
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3232
+  },
+  "geo": {
+    "bbox": [
+      54.232,
+      -3.48,
+      54.509,
+      -3.144
+    ],
+    "centre": [
+      54.3706,
+      -3.3117
+    ],
+    "radius_km": 19
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Irt, Mite and Esk import: EDM + WFD C2 — 9 river WBs contained in operational catchment opcat 3231 (Irt-Mite-Esk-Annas); estuaries Irt Esk Mite Estuary (3232); auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "calder-lancashire",
+  "river": "River Calder (Lancashire)",
+  "org_id": "bf92f9fb-1736-409e-92a3-1b9017955b7b",
+  "county": "Burnley",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112071065040",
+      "GB112071065050",
+      "GB112071065060",
+      "GB112071065070",
+      "GB112071065080",
+      "GB112071065090",
+      "GB112071065100",
+      "GB112071065110",
+      "GB112071065120",
+      "GB112071065140",
+      "GB112071065490"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.696,
+      -2.478,
+      53.866,
+      -2.086
+    ],
+    "centre": [
+      53.781,
+      -2.2818
+    ],
+    "radius_km": 17
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Calder (Lancashire) import: EDM + WFD C2 — 11 river WBs contained in operational catchment opcat 3062 (Calder); estuaries none; auto-derived by gen_catchment_config.py"
+}

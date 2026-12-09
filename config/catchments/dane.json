@@ -1,0 +1,54 @@
+{
+  "name": "dane",
+  "river": "River Dane",
+  "org_id": "6c3ecb1b-925c-4eec-a5da-54cd98b92238",
+  "county": "Cheshire East",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112068055360",
+      "GB112068055370",
+      "GB112068055380",
+      "GB112068055390",
+      "GB112068055400",
+      "GB112068055410",
+      "GB112068055420",
+      "GB112068055430",
+      "GB112068055460",
+      "GB112068060180",
+      "GB112068060190",
+      "GB112068060200",
+      "GB112068060210",
+      "GB112068060220",
+      "GB112068060230",
+      "GB112068060240",
+      "GB112068060470"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.058,
+      -2.533,
+      53.277,
+      -1.94
+    ],
+    "centre": [
+      53.1674,
+      -2.2366
+    ],
+    "radius_km": 24
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Dane import: EDM + WFD C2 — 17 river WBs contained in operational catchment opcat 3120 (Dane); estuaries none; auto-derived by gen_catchment_config.py"
+}

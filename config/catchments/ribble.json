@@ -1,0 +1,62 @@
+{
+  "name": "ribble",
+  "river": "River Ribble",
+  "org_id": "3bc4ab51-64fd-4e20-b0c7-df1a5ccf3580",
+  "county": "Ribble Valley",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112071065500",
+      "GB112071065510",
+      "GB112071065520",
+      "GB112071065530",
+      "GB112071065540",
+      "GB112071065550",
+      "GB112071065570",
+      "GB112071065580",
+      "GB112071065590",
+      "GB112071065600",
+      "GB112071065612",
+      "GB112071065613",
+      "GB112071065614",
+      "GB112071065630",
+      "GB112071065640",
+      "GB112071065690",
+      "GB112071065700",
+      "GB112071065710",
+      "GB112071071570",
+      "GB112071071580",
+      "GB112071071590",
+      "GB112071071600"
+    ],
+    "estuary_opcat_ids": [
+      3378
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3378
+  },
+  "geo": {
+    "bbox": [
+      53.623,
+      -3.047,
+      54.271,
+      -2.141
+    ],
+    "centre": [
+      53.9467,
+      -2.5942
+    ],
+    "radius_km": 47
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Ribble import: EDM + WFD C2 — 22 river WBs contained in operational catchment opcat 3316,3033,3254 (Middle Ribble - Settle to Calder + Big Ribble + Limestone Ribble); estuaries Ribble Estuary (3378); auto-derived by gen_catchment_config.py"
+}

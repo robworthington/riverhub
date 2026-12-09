@@ -1,0 +1,52 @@
+{
+  "name": "eamont",
+  "river": "River Eamont",
+  "org_id": "fa99ca43-403e-415f-a1ca-47ebdbe32cb8",
+  "county": "Westmorland and Furness",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB102076070560",
+      "GB102076070580",
+      "GB102076070670",
+      "GB102076070680",
+      "GB102076070690",
+      "GB102076070700",
+      "GB102076070720",
+      "GB102076070740",
+      "GB102076070890",
+      "GB102076070940",
+      "GB102076070970",
+      "GB102076070990",
+      "GB102076071010",
+      "GB102076071020",
+      "GB102076071021"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.448,
+      -3.039,
+      54.701,
+      -2.612
+    ],
+    "centre": [
+      54.5745,
+      -2.8251
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Eamont import: EDM + WFD C2 — 15 river WBs contained in operational catchment opcat 3155 (Eamont); estuaries none; auto-derived by gen_catchment_config.py"
+}

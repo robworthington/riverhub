@@ -1,0 +1,40 @@
+{
+  "name": "keer",
+  "river": "River Keer",
+  "org_id": "759451d8-be8a-41ee-bc9b-48fa3cae4c1b",
+  "county": "Lancaster",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112073064430",
+      "GB112073071240",
+      "GB112073071250"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.06,
+      -2.891,
+      54.207,
+      -2.62
+    ],
+    "centre": [
+      54.1332,
+      -2.7552
+    ],
+    "radius_km": 13
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Keer import: EDM + WFD C2 — 3 river WBs contained in operational catchment opcat 3240 (Keer); estuaries none; auto-derived by gen_catchment_config.py"
+}

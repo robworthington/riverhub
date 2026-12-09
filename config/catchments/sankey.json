@@ -1,0 +1,45 @@
+{
+  "name": "sankey",
+  "river": "Sankey Brook",
+  "org_id": "c7104c81-7434-4cbd-828d-1e8ac44a3dba",
+  "county": "St. Helens",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112069060990",
+      "GB112069061170",
+      "GB112069061180",
+      "GB112069061200",
+      "GB112069061210",
+      "GB112069061220",
+      "GB112069061230",
+      "GB112069061240"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.336,
+      -2.85,
+      53.554,
+      -2.556
+    ],
+    "centre": [
+      53.4447,
+      -2.7035
+    ],
+    "radius_km": 16
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Sankey Brook import: EDM + WFD C2 — 8 river WBs contained in operational catchment opcat 3391 (Sankey); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "derwent-cumbria",
+  "river": "River Derwent (Cumbria)",
+  "org_id": "ec155087-373e-4d5f-b0d7-be4b5ca5cd82",
+  "county": "Cumberland",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112075070330",
+      "GB112075070340",
+      "GB112075070410",
+      "GB112075070420",
+      "GB112075070430",
+      "GB112075070440",
+      "GB112075070450",
+      "GB112075070460",
+      "GB112075070470",
+      "GB112075070490",
+      "GB112075070500",
+      "GB112075070520",
+      "GB112075070530",
+      "GB112075070540",
+      "GB112075070550",
+      "GB112075073561",
+      "GB112075073562",
+      "GB112075073570",
+      "GB112075073580"
+    ],
+    "estuary_opcat_ids": [
+      3133
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3133
+  },
+  "geo": {
+    "bbox": [
+      54.442,
+      -3.59,
+      54.739,
+      -2.914
+    ],
+    "centre": [
+      54.5902,
+      -3.2521
+    ],
+    "radius_km": 28
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Derwent (Cumbria) import: EDM + WFD C2 — 19 river WBs contained in operational catchment opcat 3132 (Derwent); estuaries Derwent Estuary (3133); auto-derived by gen_catchment_config.py"
+}

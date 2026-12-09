@@ -1,0 +1,47 @@
+{
+  "name": "ellen",
+  "river": "River Ellen and West Coast",
+  "org_id": "1f8a9edb-6b7b-4455-84e8-cc0d1572238d",
+  "county": "Cumberland",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112075073600",
+      "GB112075073620",
+      "GB112075073630",
+      "GB112075073640",
+      "GB112075073650",
+      "GB112075073660",
+      "GB112075073670"
+    ],
+    "estuary_opcat_ids": [
+      3169
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3169
+  },
+  "geo": {
+    "bbox": [
+      54.639,
+      -3.58,
+      54.852,
+      -3.089
+    ],
+    "centre": [
+      54.7456,
+      -3.3344
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Ellen and West Coast import: EDM + WFD C2 — 7 river WBs contained in operational catchment opcat 3168 (Ellen and West Coast); estuaries Ellen and West Coast Estuary (3169); auto-derived by gen_catchment_config.py"
+}

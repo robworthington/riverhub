@@ -1,0 +1,51 @@
+{
+  "name": "leven",
+  "river": "River Leven",
+  "org_id": "fee84749-604b-4bbf-8d88-8975f23e2553",
+  "county": "Westmorland and Furness",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112073071110",
+      "GB112073071120",
+      "GB112073071130",
+      "GB112073071140",
+      "GB112073071150",
+      "GB112073071160",
+      "GB112073071170",
+      "GB112073071270",
+      "GB112073071310",
+      "GB112073071320",
+      "GB112073071360",
+      "GB112073071400",
+      "GB112073071420",
+      "GB112073071450"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.052,
+      -3.205,
+      54.521,
+      -2.855
+    ],
+    "centre": [
+      54.2867,
+      -3.0297
+    ],
+    "radius_km": 29
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Leven import: EDM + WFD C2 — 14 river WBs contained in operational catchment opcat 3251 (Leven); estuaries none; auto-derived by gen_catchment_config.py"
+}

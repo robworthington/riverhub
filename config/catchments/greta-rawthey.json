@@ -1,0 +1,46 @@
+{
+  "name": "greta-rawthey",
+  "river": "River Greta and Rawthey",
+  "org_id": "42b49948-d258-4505-8569-34e8885bdd5b",
+  "county": "Westmorland and Furness",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112072071610",
+      "GB112072071630",
+      "GB112072071650",
+      "GB112072071660",
+      "GB112072071670",
+      "GB112072071680",
+      "GB112072071710",
+      "GB112072071820",
+      "GB112072071830"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.111,
+      -2.626,
+      54.415,
+      -2.301
+    ],
+    "centre": [
+      54.263,
+      -2.4635
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Greta and Rawthey import: EDM + WFD C2 — 9 river WBs contained in operational catchment opcat 3209 (Greta and Rawthey); estuaries none; auto-derived by gen_catchment_config.py"
+}

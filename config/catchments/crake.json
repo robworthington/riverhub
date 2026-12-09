@@ -1,0 +1,40 @@
+{
+  "name": "crake",
+  "river": "River Crake",
+  "org_id": "20b1750f-3be7-4567-abfc-d37d12d81a1c",
+  "county": "Westmorland and Furness",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112073071190",
+      "GB112073071200",
+      "GB112073071280"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.214,
+      -3.161,
+      54.421,
+      -3.008
+    ],
+    "centre": [
+      54.3174,
+      -3.0847
+    ],
+    "radius_km": 13
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Crake import: EDM + WFD C2 — 3 river WBs contained in operational catchment opcat 3111 (Crake); estuaries none; auto-derived by gen_catchment_config.py"
+}

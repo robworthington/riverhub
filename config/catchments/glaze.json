@@ -1,0 +1,46 @@
+{
+  "name": "glaze",
+  "river": "River Glaze",
+  "org_id": "44d00ed8-64e9-4b5f-96f9-67f053bcb23f",
+  "county": "Wigan",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112069060760",
+      "GB112069060810",
+      "GB112069060820",
+      "GB112069061012",
+      "GB112069061020",
+      "GB112069061090",
+      "GB112069061100",
+      "GB112069061420",
+      "GB112069064520"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.366,
+      -2.651,
+      53.607,
+      -2.369
+    ],
+    "centre": [
+      53.4862,
+      -2.5102
+    ],
+    "radius_km": 17
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Glaze import: EDM + WFD C2 — 9 river WBs contained in operational catchment opcat 3202 (Glaze); estuaries none; auto-derived by gen_catchment_config.py"
+}

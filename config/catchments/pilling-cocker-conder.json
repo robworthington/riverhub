@@ -1,0 +1,42 @@
+{
+  "name": "pilling-cocker-conder",
+  "river": "Pilling, Ridgy, Cocker and Conder",
+  "org_id": "a699e82f-abe2-4a91-b77e-b3b7a0da64a3",
+  "county": "Lancaster",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112072065850",
+      "GB112072065860",
+      "GB112072065880",
+      "GB112072065900",
+      "GB112072065950"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.853,
+      -2.992,
+      54.092,
+      -2.665
+    ],
+    "centre": [
+      53.9723,
+      -2.8283
+    ],
+    "radius_km": 18
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Pilling, Ridgy, Cocker and Conder import: EDM + WFD C2 — 5 river WBs contained in operational catchment opcat 3363 (Pilling, Ridgy, Cocker and Conder); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "ehen",
+  "river": "River Ehen and Calder",
+  "org_id": "5db65f22-8983-4f85-9ab7-c1ac28e4200b",
+  "county": "Cumberland",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112074069730",
+      "GB112074069731",
+      "GB112074069740",
+      "GB112074069750",
+      "GB112074069970",
+      "GB112074069980",
+      "GB112074069990",
+      "GB112074070000",
+      "GB112074070010",
+      "GB112074070020",
+      "GB112074070030",
+      "GB112074070040"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.33,
+      -3.652,
+      54.664,
+      -3.199
+    ],
+    "centre": [
+      54.4969,
+      -3.4257
+    ],
+    "radius_km": 24
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Ehen and Calder import: EDM + WFD C2 — 12 river WBs contained in operational catchment opcat 3167 (Ehen-Calder); estuaries none; auto-derived by gen_catchment_config.py"
+}

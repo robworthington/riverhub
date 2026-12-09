@@ -1,0 +1,46 @@
+{
+  "name": "wenning",
+  "river": "River Wenning",
+  "org_id": "f768c89c-16d6-4f60-9bc9-8e1622b81856",
+  "county": "North Yorkshire",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112072065990",
+      "GB112072066020",
+      "GB112072066030",
+      "GB112072066050",
+      "GB112072066060",
+      "GB112072066070",
+      "GB112072066090",
+      "GB112072066100",
+      "GB112072071840"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.002,
+      -2.67,
+      54.184,
+      -2.284
+    ],
+    "centre": [
+      54.0928,
+      -2.4768
+    ],
+    "radius_km": 17
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Wenning import: EDM + WFD C2 — 9 river WBs contained in operational catchment opcat 3526 (Wenning); estuaries none; auto-derived by gen_catchment_config.py"
+}

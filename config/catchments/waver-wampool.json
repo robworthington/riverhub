@@ -1,0 +1,47 @@
+{
+  "name": "waver-wampool",
+  "river": "River Waver and Wampool",
+  "org_id": "40642156-bae9-45e5-a58d-e583dffba068",
+  "county": "Cumberland",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB102075073380",
+      "GB102075073390",
+      "GB102075073410",
+      "GB102075073440",
+      "GB102075073450",
+      "GB102075073460",
+      "GB102075073470",
+      "GB102075073480",
+      "GB102075073490",
+      "GB102075073510"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.735,
+      -3.424,
+      54.967,
+      -2.967
+    ],
+    "centre": [
+      54.8508,
+      -3.1955
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Waver and Wampool import: EDM + WFD C2 — 10 river WBs contained in operational catchment opcat 3519 (Waver-Wampool); estuaries none; auto-derived by gen_catchment_config.py"
+}

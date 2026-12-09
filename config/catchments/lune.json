@@ -1,0 +1,53 @@
+{
+  "name": "lune",
+  "river": "River Lune",
+  "org_id": "c64c2e7c-f753-419e-8dbc-25b5d4165689",
+  "county": "Westmorland and Furness",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112072065960",
+      "GB112072065980",
+      "GB112072066000",
+      "GB112072071620",
+      "GB112072071640",
+      "GB112072071690",
+      "GB112072071700",
+      "GB112072071720",
+      "GB112072071730",
+      "GB112072071740",
+      "GB112072071760",
+      "GB112072071770",
+      "GB112072071780",
+      "GB112072071790",
+      "GB112072071800",
+      "GB112072071810"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.009,
+      -2.822,
+      54.514,
+      -2.432
+    ],
+    "centre": [
+      54.2616,
+      -2.6273
+    ],
+    "radius_km": 31
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Lune import: EDM + WFD C2 — 16 river WBs contained in operational catchment opcat 3290,3291 (Lune - Rawthey to Greta + Lune Upper); estuaries none; auto-derived by gen_catchment_config.py"
+}

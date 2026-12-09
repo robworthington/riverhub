@@ -1,0 +1,60 @@
+{
+  "name": "goyt-etherow-tame",
+  "river": "River Goyt, Etherow and Tame",
+  "org_id": "8ccfaae9-a9e3-452f-a42c-b393b7274dac",
+  "county": "High Peak",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112069060700",
+      "GB112069060720",
+      "GB112069060730",
+      "GB112069060731",
+      "GB112069060770",
+      "GB112069060780",
+      "GB112069060790",
+      "GB112069060800",
+      "GB112069060850",
+      "GB112069060860",
+      "GB112069060870",
+      "GB112069060880",
+      "GB112069060910",
+      "GB112069060950",
+      "GB112069060960",
+      "GB112069060970",
+      "GB112069061000",
+      "GB112069061050",
+      "GB112069061111",
+      "GB112069061112",
+      "GB112069061280",
+      "GB112069061300",
+      "GB112069064741"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.222,
+      -2.177,
+      53.632,
+      -1.764
+    ],
+    "centre": [
+      53.427,
+      -1.9705
+    ],
+    "radius_km": 27
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Goyt, Etherow and Tame import: EDM + WFD C2 — 23 river WBs contained in operational catchment opcat 3206 (Goyt Etherow Tame); estuaries none; auto-derived by gen_catchment_config.py"
+}

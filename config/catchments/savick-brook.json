@@ -1,0 +1,43 @@
+{
+  "name": "savick-brook",
+  "river": "Savick Brook and Fylde South Drains",
+  "org_id": "c9694e9b-18bd-4c06-a504-9bb05f676a0c",
+  "county": "Fylde",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112071065460",
+      "GB112071065470",
+      "GB112071065650",
+      "GB112071065651",
+      "GB112071065670",
+      "GB112071065680"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.72,
+      -3.071,
+      53.843,
+      -2.586
+    ],
+    "centre": [
+      53.7814,
+      -2.8288
+    ],
+    "radius_km": 18
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Savick Brook and Fylde South Drains import: EDM + WFD C2 — 6 river WBs contained in operational catchment opcat 3392 (Savick Brook and Fylde South Drains); estuaries none; auto-derived by gen_catchment_config.py"
+}

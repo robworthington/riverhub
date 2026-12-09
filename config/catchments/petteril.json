@@ -1,0 +1,41 @@
+{
+  "name": "petteril",
+  "river": "River Petteril",
+  "org_id": "7cd56624-2b40-4bed-bf05-02513b0df577",
+  "county": "Westmorland and Furness",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB102076073991",
+      "GB102076073992",
+      "GB102076074000",
+      "GB102076074030"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.626,
+      -2.947,
+      54.914,
+      -2.723
+    ],
+    "centre": [
+      54.77,
+      -2.8348
+    ],
+    "radius_km": 18
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Petteril import: EDM + WFD C2 — 4 river WBs contained in operational catchment opcat 3360 (Petteril); estuaries none; auto-derived by gen_catchment_config.py"
+}

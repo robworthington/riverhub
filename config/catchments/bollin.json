@@ -1,0 +1,58 @@
+{
+  "name": "bollin",
+  "river": "River Bollin and Dean",
+  "org_id": "e7e06e52-d7c4-430b-9222-8c14c5efefb2",
+  "county": "Cheshire East",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112069060650",
+      "GB112069060660",
+      "GB112069060900",
+      "GB112069060920",
+      "GB112069060940",
+      "GB112069060980",
+      "GB112069061011",
+      "GB112069061030",
+      "GB112069061040",
+      "GB112069061060",
+      "GB112069061260",
+      "GB112069061270",
+      "GB112069061320",
+      "GB112069061330",
+      "GB112069061340",
+      "GB112069061350",
+      "GB112069061360",
+      "GB112069061370",
+      "GB112069061381",
+      "GB112069061382",
+      "GB112069061410"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.188,
+      -2.498,
+      53.486,
+      -2.005
+    ],
+    "centre": [
+      53.3367,
+      -2.2511
+    ],
+    "radius_km": 24
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Bollin and Dean import: EDM + WFD C2 — 21 river WBs contained in operational catchment opcat 3039 (Bollin, Dean, Upper Mersey); estuaries none; auto-derived by gen_catchment_config.py"
+}

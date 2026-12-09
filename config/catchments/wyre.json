@@ -1,0 +1,43 @@
+{
+  "name": "wyre",
+  "river": "River Wyre and Calder",
+  "org_id": "0657c574-b4a0-4161-b722-11d0fdef32ad",
+  "county": "Lancaster",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112072065821",
+      "GB112072065822",
+      "GB112072066220",
+      "GB112072066230",
+      "GB112072066240",
+      "GB112072066250"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.822,
+      -2.892,
+      54.038,
+      -2.545
+    ],
+    "centre": [
+      53.9303,
+      -2.7189
+    ],
+    "radius_km": 17
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Wyre and Calder import: EDM + WFD C2 — 6 river WBs contained in operational catchment opcat 3552 (Wyre and Calder); estuaries none; auto-derived by gen_catchment_config.py"
+}

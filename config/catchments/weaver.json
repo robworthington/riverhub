@@ -1,0 +1,77 @@
+{
+  "name": "weaver",
+  "river": "River Weaver",
+  "org_id": "c6ebf92c-0420-437e-a2f7-7b78d20212a4",
+  "county": "Cheshire East",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112068055160",
+      "GB112068055180",
+      "GB112068055190",
+      "GB112068055200",
+      "GB112068055210",
+      "GB112068055220",
+      "GB112068055230",
+      "GB112068055240",
+      "GB112068055250",
+      "GB112068055260",
+      "GB112068055270",
+      "GB112068055280",
+      "GB112068055300",
+      "GB112068055310",
+      "GB112068055320",
+      "GB112068055330",
+      "GB112068055340",
+      "GB112068055440",
+      "GB112068055451",
+      "GB112068055470",
+      "GB112068060360",
+      "GB112068060370",
+      "GB112068060380",
+      "GB112068060390",
+      "GB112068060400",
+      "GB112068060410",
+      "GB112068060420",
+      "GB112068060430",
+      "GB112068060440",
+      "GB112068060450",
+      "GB112068060480",
+      "GB112068060500",
+      "GB112068060510",
+      "GB112068060520",
+      "GB112068060540",
+      "GB112068060550",
+      "GB112068074630"
+    ],
+    "estuary_opcat_ids": [
+      3306
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3306
+  },
+  "geo": {
+    "bbox": [
+      52.883,
+      -3.053,
+      53.475,
+      -2.123
+    ],
+    "centre": [
+      53.1793,
+      -2.5881
+    ],
+    "radius_km": 46
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Weaver import: EDM + WFD C2 — 37 river WBs contained in operational catchment opcat 3524,3525 (Weaver Lower + Weaver Upper); estuaries Mersey Estuary (3306); auto-derived by gen_catchment_config.py"
+}
