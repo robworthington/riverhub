@@ -1,0 +1,49 @@
+{
+  "name": "alt",
+  "river": "River Alt",
+  "org_id": "3d03b643-1619-4ba9-a317-b60333da640f",
+  "county": "Sefton",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112069060580",
+      "GB112069060600",
+      "GB112069060610",
+      "GB112069060630",
+      "GB112069060640",
+      "GB112069061441",
+      "GB112069061442",
+      "GB112069064500",
+      "GB112069064510"
+    ],
+    "estuary_opcat_ids": [
+      3009
+    ],
+    "buffer_m": 150,
+    "estuary_opcat_id": 3009
+  },
+  "geo": {
+    "bbox": [
+      53.377,
+      -3.215,
+      53.663,
+      -2.784
+    ],
+    "centre": [
+      53.52,
+      -2.9998
+    ],
+    "radius_km": 22
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Alt import: EDM + WFD C2 — 9 river WBs contained in operational catchment opcat 3008 (Alt); estuaries Alt Estuary (3009); auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "yarrow-lostock",
+  "river": "River Yarrow and Lostock",
+  "org_id": "3d6e8b55-2465-4533-960c-423343bc07c6",
+  "county": "Chorley",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112070064861",
+      "GB112070064911",
+      "GB112070064912",
+      "GB112070064920",
+      "GB112070064951",
+      "GB112070064952"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.593,
+      -2.815,
+      53.741,
+      -2.486
+    ],
+    "centre": [
+      53.6672,
+      -2.6508
+    ],
+    "radius_km": 14
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Yarrow and Lostock import: EDM + WFD C2 — 6 river WBs contained in operational catchment opcat 3554 (Yarrow and Lostock); estuaries none; auto-derived by gen_catchment_config.py"
+}

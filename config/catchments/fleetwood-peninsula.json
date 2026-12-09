@@ -1,0 +1,41 @@
+{
+  "name": "fleetwood-peninsula",
+  "river": "Fleetwood Peninsula Tributaries",
+  "org_id": "ad497047-1d04-4fa9-8f80-12c3a9fe3f8f",
+  "county": "Wyre",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112072065770",
+      "GB112072066110",
+      "GB112072066120",
+      "GB112072066160"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.775,
+      -3.07,
+      53.948,
+      -2.779
+    ],
+    "centre": [
+      53.8615,
+      -2.9241
+    ],
+    "radius_km": 14
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Fleetwood Peninsula Tributaries import: EDM + WFD C2 — 4 river WBs contained in operational catchment opcat 3188 (Fleetwood Peninsula Tributaries); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,53 @@
+approve,opcat_id,opcat_name,management_catchment,rbd,outlets,other_companies,river_name,slug,org_id,skip_estuaries,notes
+yes,3116,Croal Irwell,Irwell,North West,285,,River Irwell,irwell,917b95c0-3f81-427c-9ec1-3847faa34d00,,
+yes,3382,Roch Irk Medlock,Irwell,North West,200,,"River Roch, Irk and Medlock",roch-irk-medlock,11aceae0-a4cd-4a75-8d9a-9aa1095c7293,,
+yes,3206,Goyt Etherow Tame,Upper Mersey,North West,169,,"River Goyt, Etherow and Tame",goyt-etherow-tame,8ccfaae9-a9e3-452f-a42c-b393b7274dac,,
+yes,3039,"Bollin, Dean, Upper Mersey",Upper Mersey,North West,153,,River Bollin and Dean,bollin,e7e06e52-d7c4-430b-9222-8c14c5efefb2,,
+yes,3202,Glaze,Lower Mersey,North West,97,,River Glaze,glaze,44d00ed8-64e9-4b5f-96f9-67f053bcb23f,3306,estuary 3306 shared with weaver: given to weaver
+yes,3124,Darwen,Ribble,North West,79,,River Darwen,darwen,4b250def-27a0-483d-8db1-cca6af7404ff,3378,estuary 3378 shared with ribble: given to ribble
+yes,3524,Weaver Lower,Weaver Gowy,North West,71,,River Weaver,weaver,c6ebf92c-0420-437e-a2f7-7b78d20212a4,,
+yes,3120,Dane,Weaver Gowy,North West,69,,River Dane,dane,6c3ecb1b-925c-4eec-a5da-54cd98b92238,,
+yes,3141,Douglas OC,Douglas,North West,69,,River Douglas,douglas,a39da2b7-be1a-47ad-b8d8-9a9cdd67f045,3378,estuary 3378 shared with ribble: given to ribble
+yes,3391,Sankey,Lower Mersey,North West,67,,Sankey Brook,sankey,c7104c81-7434-4cbd-828d-1e8ac44a3dba,3306,estuary 3306 shared with weaver: given to weaver
+yes,3392,Savick Brook and Fylde South Drains,Ribble,North West,65,,Savick Brook and Fylde South Drains,savick-brook,c9694e9b-18bd-4c06-a504-9bb05f676a0c,3378,estuary 3378 shared with ribble: given to ribble
+yes,3525,Weaver Upper,Weaver Gowy,North West,60,,River Weaver,weaver,c6ebf92c-0420-437e-a2f7-7b78d20212a4,,
+yes,3165,Eden Lower,Eden and Esk,Solway Tweed,56,,River Eden,eden,1ca26d07-4de7-46c1-b89a-959275e9e5ef,,
+yes,3062,Calder,Ribble,North West,55,,River Calder (Lancashire),calder-lancashire,bf92f9fb-1736-409e-92a3-1b9017955b7b,,
+yes,3554,Yarrow and Lostock,Douglas,North West,54,,River Yarrow and Lostock,yarrow-lostock,3d6e8b55-2465-4533-960c-423343bc07c6,,
+yes,3540,Wirral,Lower Mersey,North West,51,,Wirral Rivers,wirral,d621637c-7f7e-4566-b36e-f09d771d47f7,3128;3306,estuary 3128 shared with lower-dee: given to lower-dee; estuary 3306 shared with weaver: given to weaver
+yes,3167,Ehen-Calder,South West Lakes,North West,45,,River Ehen and Calder,ehen,5db65f22-8983-4f85-9ab7-c1ac28e4200b,,
+yes,3132,Derwent,Derwent North West,North West,43,,River Derwent (Cumbria),derwent-cumbria,ec155087-373e-4d5f-b0d7-be4b5ca5cd82,,
+yes,3145,Duddon,South West Lakes,North West,31,,River Duddon,duddon,5804497d-b0e7-4380-877b-065650a4f833,,
+yes,3251,Leven,Kent and Leven,North West,31,,River Leven,leven,fee84749-604b-4bbf-8d88-8975f23e2553,,
+yes,3166,Eden Upper,Eden and Esk,Solway Tweed,30,,River Eden,eden,1ca26d07-4de7-46c1-b89a-959275e9e5ef,,
+yes,3168,Ellen and West Coast,Derwent North West,North West,28,,River Ellen and West Coast,ellen,1f8a9edb-6b7b-4455-84e8-cc0d1572238d,,
+yes,3316,Middle Ribble - Settle to Calder,Ribble,North West,27,,River Ribble,ribble,3bc4ab51-64fd-4e20-b0c7-df1a5ccf3580,,
+yes,3139,Ditton,Lower Mersey,North West,27,,Ditton Brook,ditton,efe86b1e-7db8-4c3f-a68d-7eea888650e6,3306;3009,estuary 3306 shared with weaver: given to weaver; estuary 3009 shared with alt: given to alt
+yes,3188,Fleetwood Peninsula Tributaries,Wyre,North West,25,,Fleetwood Peninsula Tributaries,fleetwood-peninsula,ad497047-1d04-4fa9-8f80-12c3a9fe3f8f,,
+yes,3519,Waver-Wampool,Waver and Wampool,Solway Tweed,22,,River Waver and Wampool,waver-wampool,40642156-bae9-45e5-a58d-e583dffba068,,
+yes,3363,"Pilling, Ridgy, Cocker and Conder",Lune,North West,20,,"Pilling, Ridgy, Cocker and Conder",pilling-cocker-conder,a699e82f-abe2-4a91-b77e-b3b7a0da64a3,,
+yes,3155,Eamont,Eden and Esk,Solway Tweed,20,,River Eamont,eamont,fa99ca43-403e-415f-a1ca-47ebdbe32cb8,,
+yes,3008,Alt,Alt and Crossens,North West,18,,River Alt,alt,3d03b643-1619-4ba9-a317-b60333da640f,,
+yes,3099,Colne Water,Ribble,North West,17,,Colne Water,colne-water,7558dd2b-c4d9-4999-85c2-23ec9f8695d9,,
+yes,3360,Petteril,Eden and Esk,Solway Tweed,17,,River Petteril,petteril,7cd56624-2b40-4bed-bf05-02513b0df577,,
+yes,3178,Esk and Irthing,Eden and Esk,Solway Tweed,16,,River Esk and Irthing,esk-irthing,2f46e713-9ddf-429f-b6a5-71f2ebf9d81c,,
+yes,3117,Crossens System,Alt and Crossens,North West,14,,Crossens System,crossens,c8265739-1ba8-4df1-bf53-28e3d4168319,3378,estuary 3378 shared with ribble: given to ribble
+yes,3063,Caldew,Eden and Esk,Solway Tweed,14,,River Caldew,caldew,02d6598b-7ffe-44ce-97fd-66ffbb55b24a,,
+yes,3290,Lune - Rawthey to Greta,Lune,North West,12,,River Lune,lune,c64c2e7c-f753-419e-8dbc-25b5d4165689,,
+yes,3033,Big Ribble,Ribble,North West,12,,River Ribble,ribble,3bc4ab51-64fd-4e20-b0c7-df1a5ccf3580,,
+yes,3205,Gowy,Weaver Gowy,North West,11,,River Gowy,gowy,caf35267-19ea-4bce-9ad2-b88c5e211342,3306,estuary 3306 shared with weaver: given to weaver
+yes,3240,Keer,Lune,North West,11,,River Keer,keer,759451d8-be8a-41ee-bc9b-48fa3cae4c1b,,
+yes,3243,Kent,Kent and Leven,North West,10,,River Kent,kent,2eeccda7-806d-4026-9a7d-e56bc7535ec6,,
+yes,3552,Wyre and Calder,Wyre,North West,9,,River Wyre and Calder,wyre,0657c574-b4a0-4161-b722-11d0fdef32ad,,
+yes,3526,Wenning,Lune,North West,8,,River Wenning,wenning,f768c89c-16d6-4f60-9bc9-8e1622b81856,,
+yes,3291,Lune Upper,Lune,North West,7,,River Lune,lune,c64c2e7c-f753-419e-8dbc-25b5d4165689,,
+yes,3209,Greta and Rawthey,Lune,North West,6,,River Greta and Rawthey,greta-rawthey,42b49948-d258-4505-8569-34e8885bdd5b,,
+yes,3029,Bela,Kent and Leven,North West,6,,River Bela,bela,22a35762-3927-40cb-8c96-075c8dea7d8d,,
+yes,3051,Brock and Tributaries,Wyre,North West,5,,River Brock and Tributaries,brock,9f4ff32a-b8b1-46d8-8066-dc77061134fd,,
+yes,3111,Crake,Kent and Leven,North West,4,,River Crake,crake,20b1750f-3be7-4567-abfc-d37d12d81a1c,,
+yes,3223,Hodder and Loud,Ribble,North West,4,,River Hodder and Loud,hodder,b07cbfcc-78b2-49e6-adfa-e299afcd4bfe,,
+,3127,Dee Estuary,Dee,Dee,4,,Dee Estuary,dee-estuary,,,cross-border: UU outlets fall in the already-live 'lower-dee' (Welsh Water) river; left out
+yes,3095,Cocker,Derwent North West,North West,3,,River Cocker,cocker,7afaef89-e506-452e-8f4d-9f8eb92c28af,,
+yes,3231,Irt-Mite-Esk-Annas,South West Lakes,North West,3,,"Irt, Mite and Esk",irt-mite-esk,d7c52ea5-6078-4bdd-a505-12024df13072,,
+yes,3254,Limestone Ribble,Ribble,North West,1,,River Ribble,ribble,3bc4ab51-64fd-4e20-b0c7-df1a5ccf3580,,
+,3129,Dee Lower Chester Weir to Ceiriog,Dee,Dee,1,,Dee Lower Chester Weir to Ceiriog,dee-lower-chester-weir-to-ceiriog,,,cross-border: UU outlets fall in the already-live 'lower-dee' (Welsh Water) river; left out

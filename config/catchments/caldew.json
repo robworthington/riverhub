@@ -1,0 +1,46 @@
+{
+  "name": "caldew",
+  "river": "River Caldew",
+  "org_id": "02d6598b-7ffe-44ce-97fd-66ffbb55b24a",
+  "county": "Cumberland",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB102076073710",
+      "GB102076073720",
+      "GB102076073730",
+      "GB102076073740",
+      "GB102076073750",
+      "GB102076073760",
+      "GB102076073770",
+      "GB102076073780",
+      "GB102076073880"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.623,
+      -3.16,
+      54.916,
+      -2.82
+    ],
+    "centre": [
+      54.7695,
+      -2.9898
+    ],
+    "radius_km": 20
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Caldew import: EDM + WFD C2 — 9 river WBs contained in operational catchment opcat 3063 (Caldew); estuaries none; auto-derived by gen_catchment_config.py"
+}

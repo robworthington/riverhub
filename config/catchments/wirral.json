@@ -1,0 +1,40 @@
+{
+  "name": "wirral",
+  "river": "Wirral Rivers",
+  "org_id": "d621637c-7f7e-4566-b36e-f09d771d47f7",
+  "county": "Wirral",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112068060270",
+      "GB112068060350",
+      "GB112068060530"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.238,
+      -3.212,
+      53.454,
+      -2.864
+    ],
+    "centre": [
+      53.346,
+      -3.0381
+    ],
+    "radius_km": 17
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Wirral Rivers import: EDM + WFD C2 — 3 river WBs contained in operational catchment opcat 3540 (Wirral); estuaries none; auto-derived by gen_catchment_config.py"
+}

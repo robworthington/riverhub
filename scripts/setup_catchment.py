@@ -201,12 +201,25 @@ def psql(db_url, sql_path=None, command=None):
               ["postgres:16", "psql", db_url, "-v", "ON_ERROR_STOP=1", "-qAt"]
     # Big loads (a million EA samples on the Thames) outlast the session's statement timeout, which
     # cancelled them (Nov 2026). Imports run as the owner, so switch it off for this session only.
-    cmd += ["-c", "set statement_timeout = 0"]
+    # lock_timeout fails a blocked apply fast (seconds) instead of letting it sit until the Supabase
+    # pooler drops the connection ~30 min later — seen loading United Utilities (Dec 2026), whose 15 MB
+    # systems applies intermittently hit a lock/stall.
+    cmd += ["-c", "set statement_timeout = 0", "-c", "set lock_timeout = 30000"]
     if command:
         cmd += ["-c", command]
         return subprocess.run(cmd, capture_output=True, text=True)
-    with open(sql_path) as f:
-        return subprocess.run(cmd + ["-f", "-"], stdin=f, capture_output=True, text=True)
+    # Retry a dropped apply: the pooler occasionally severs a large transaction mid-stream
+    # ("SSL error: unexpected eof", "connection to server was lost"). Every step's SQL is idempotent
+    # (delete-then-insert, scoped to this org), so re-applying is safe.
+    DROP_SIGNS = ("connection to server was lost", "server closed the connection",
+                  "SSL error", "could not translate host name", "EOF detected")
+    for attempt in range(3):
+        with open(sql_path) as f:
+            r = subprocess.run(cmd + ["-f", "-"], stdin=f, capture_output=True, text=True)
+        if r.returncode == 0 or not any(s in (r.stderr or "") for s in DROP_SIGNS) or attempt == 2:
+            return r
+        time.sleep(5 * (attempt + 1))
+    return r
 
 
 def main():

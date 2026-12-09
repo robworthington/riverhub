@@ -1,0 +1,39 @@
+{
+  "name": "crossens",
+  "river": "Crossens System",
+  "org_id": "c8265739-1ba8-4df1-bf53-28e3d4168319",
+  "county": "West Lancashire",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112070064830",
+      "GB112070064880"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.534,
+      -3.056,
+      53.729,
+      -2.796
+    ],
+    "centre": [
+      53.6313,
+      -2.9261
+    ],
+    "radius_km": 14
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Crossens System import: EDM + WFD C2 — 2 river WBs contained in operational catchment opcat 3117 (Crossens System); estuaries none; auto-derived by gen_catchment_config.py"
+}

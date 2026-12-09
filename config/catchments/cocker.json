@@ -1,0 +1,43 @@
+{
+  "name": "cocker",
+  "river": "River Cocker",
+  "org_id": "7afaef89-e506-452e-8f4d-9f8eb92c28af",
+  "county": "Cumberland",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112075070350",
+      "GB112075070360",
+      "GB112075070370",
+      "GB112075070380",
+      "GB112075070390",
+      "GB112075070400"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.485,
+      -3.43,
+      54.688,
+      -3.186
+    ],
+    "centre": [
+      54.5864,
+      -3.3079
+    ],
+    "radius_km": 14
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Cocker import: EDM + WFD C2 — 6 river WBs contained in operational catchment opcat 3095 (Cocker); estuaries none; auto-derived by gen_catchment_config.py"
+}

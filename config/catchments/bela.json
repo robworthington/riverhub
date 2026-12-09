@@ -1,0 +1,42 @@
+{
+  "name": "bela",
+  "river": "River Bela",
+  "org_id": "22a35762-3927-40cb-8c96-075c8dea7d8d",
+  "county": "Westmorland and Furness",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112073071050",
+      "GB112073071070",
+      "GB112073071080",
+      "GB112073071090",
+      "GB112073071100"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.158,
+      -2.818,
+      54.358,
+      -2.587
+    ],
+    "centre": [
+      54.2582,
+      -2.7028
+    ],
+    "radius_km": 14
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Bela import: EDM + WFD C2 — 5 river WBs contained in operational catchment opcat 3029 (Bela); estuaries none; auto-derived by gen_catchment_config.py"
+}

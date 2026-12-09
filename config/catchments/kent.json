@@ -1,0 +1,51 @@
+{
+  "name": "kent",
+  "river": "River Kent",
+  "org_id": "2eeccda7-806d-4026-9a7d-e56bc7535ec6",
+  "county": "Westmorland and Furness",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112073071032",
+      "GB112073071040",
+      "GB112073071290",
+      "GB112073071330",
+      "GB112073071340",
+      "GB112073071350",
+      "GB112073071370",
+      "GB112073071380",
+      "GB112073071390",
+      "GB112073071410",
+      "GB112073071430",
+      "GB112073071440",
+      "GB112073071460",
+      "GB112073074640"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.133,
+      -2.952,
+      54.501,
+      -2.582
+    ],
+    "centre": [
+      54.3172,
+      -2.7668
+    ],
+    "radius_km": 24
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Kent import: EDM + WFD C2 — 14 river WBs contained in operational catchment opcat 3243 (Kent); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -92,6 +92,17 @@ COMPANIES = {
         "edm_feed": "https://services-eu1.arcgis.com/MSNNjkZ51iVh8yBj/arcgis/rest/services/Northumbrian_Water_Storm_Overflow_Activity_2_view/FeatureServer/0/query",
         "annual_sheet_match": "Northumbrian Water",
     },
+    # NSOH standard PascalCase schema (objectIdField "OBJECTID"), ids UUP#####, ~2,255 outlets (Dec 2026),
+    # maxRecordCount 2000 so page. CC BY 4.0 (item 8225548a267f4a408c36a91b6e0f5a1c, owner UUGIS_AGOL,
+    # "Data produced and managed by United Utilities"). Annual-return sheet "United Utilities <year>".
+    # Area = North West RBD + the English parts of Solway Tweed (Cumbria) and Dee (Wirral/Cheshire).
+    "united": {
+        # EA water_company_name, WWCA shapefile key (united_utilities) and the annual-return sheet all
+        # use "United Utilities" (not "...Water"); import_edm and import_sewage_systems match on this.
+        "name": "United Utilities",
+        "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+        "annual_sheet_match": "United Utilities",
+    },
 }
 # TraC opcats that are genuine estuaries/rias but whose name does not end in "Estuary".
 RIA_NAMES = {"Carrick Roads"}

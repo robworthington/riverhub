@@ -1,0 +1,45 @@
+{
+  "name": "darwen",
+  "river": "River Darwen",
+  "org_id": "4b250def-27a0-483d-8db1-cca6af7404ff",
+  "county": "Blackburn with Darwen",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112071065240",
+      "GB112071065250",
+      "GB112071065260",
+      "GB112071065270",
+      "GB112071065280",
+      "GB112071065290",
+      "GB112071065300",
+      "GB112071065310"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.653,
+      -2.697,
+      53.792,
+      -2.382
+    ],
+    "centre": [
+      53.7224,
+      -2.5398
+    ],
+    "radius_km": 13
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Darwen import: EDM + WFD C2 — 8 river WBs contained in operational catchment opcat 3124 (Darwen); estuaries none; auto-derived by gen_catchment_config.py"
+}

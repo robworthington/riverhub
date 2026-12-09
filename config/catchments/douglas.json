@@ -1,0 +1,46 @@
+{
+  "name": "douglas",
+  "river": "River Douglas",
+  "org_id": "a39da2b7-be1a-47ad-b8d8-9a9cdd67f045",
+  "county": "West Lancashire",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112070061600",
+      "GB112070061610",
+      "GB112070064780",
+      "GB112070064790",
+      "GB112070064800",
+      "GB112070064810",
+      "GB112070064820",
+      "GB112070064850",
+      "GB112070064900"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.489,
+      -2.946,
+      53.77,
+      -2.493
+    ],
+    "centre": [
+      53.6292,
+      -2.7199
+    ],
+    "radius_km": 22
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Douglas import: EDM + WFD C2 — 9 river WBs contained in operational catchment opcat 3141 (Douglas OC); estuaries none; auto-derived by gen_catchment_config.py"
+}

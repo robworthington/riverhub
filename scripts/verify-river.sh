@@ -72,6 +72,28 @@ SQL
 select coalesce(source,'(null)')||'='||count(*)
 from sewage_systems where organisation_id=:'org' group by source order by 1;
 SQL
+  # ---------- GATE: England rivers must have EA start/stop spill history ----------
+  # The England spill headline reads spill_events (source='ea-edm-startstop'). A river
+  # loaded without EDM_STARTSTOP_DIR set silently gets ZERO EA history, so every overflow
+  # looks spotless (gaps=0 everywhere) and the river UNDERSTATES spills. That bug shipped
+  # once (United Utilities, Phase 8) before being caught post-go-live — never again.
+  # Wales/border rivers read edm_annual_stats instead (public_spills_problems is
+  # nation-gated), so they are exempt from this gate.
+  GATE="$(printf "\\set org '%s'\nselect coalesce((select nation from organisations where id=:'org'),'?') || e'\\t' || (select count(*) from spill_events where organisation_id=:'org' and source='ea-edm-startstop');" "$ORG" | psql_q | head -1)"
+  NATION="$(printf '%s' "$GATE" | cut -f1)"
+  SS_EVENTS="$(printf '%s' "$GATE" | cut -f2)"
+  echo "  -- EA start/stop history: nation=${NATION:-?}  ea-edm-startstop events=${SS_EVENTS:-?} --"
+  if [ "$NATION" = "england" ] && [ "${SS_EVENTS:-0}" = "0" ]; then
+    echo ""
+    echo "  !! GATE FAIL: England river '$SLUG' has ZERO ea-edm-startstop spill_events."
+    echo "  !! Its spill figures will be understated (gaps show 0 everywhere). The EA"
+    echo "  !! Detailed Start/Stop backfill was skipped — almost always a missing/wrong"
+    echo "  !! EDM_STARTSTOP_DIR. Set it and re-run the spill_events step before go-live:"
+    echo "  !!   EDM_STARTSTOP_DIR=~/edm-startstop python3 scripts/setup_catchment.py \\"
+    echo "  !!     --config config/catchments/$SLUG.json --db \"\$DB_URL\" --only spill_events"
+    echo "  !! DO NOT set live=true until this count is non-zero."
+    exit 1
+  fi
   # a sample asset for the dossier page-check
   SAMPLE_ASSET="$(printf "\\set org '%s'\nselect id from sewage_assets where organisation_id=:'org' order by asset_name limit 1;" "$ORG" | psql_q | head -1)"
   echo ""

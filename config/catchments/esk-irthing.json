@@ -1,0 +1,63 @@
+{
+  "name": "esk-irthing",
+  "river": "River Esk and Irthing",
+  "org_id": "2f46e713-9ddf-429f-b6a5-71f2ebf9d81c",
+  "county": "Cumberland",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB102076073981",
+      "GB102076073982",
+      "GB102076074010",
+      "GB102076074020",
+      "GB102076074040",
+      "GB102076074050",
+      "GB102076074060",
+      "GB102076074070",
+      "GB102076074080",
+      "GB102076074090",
+      "GB102076074100",
+      "GB102076074110",
+      "GB102077074150",
+      "GB102077074160",
+      "GB102077074170",
+      "GB102077074180",
+      "GB102077074190",
+      "GB102077074210",
+      "GB102077074220",
+      "GB102077074230",
+      "GB102077074240",
+      "GB102077074250",
+      "GB102077074260",
+      "GB102077074270",
+      "GB102077074280",
+      "GB102077074290"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.822,
+      -3.057,
+      55.218,
+      -2.421
+    ],
+    "centre": [
+      55.0199,
+      -2.7394
+    ],
+    "radius_km": 30
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Esk and Irthing import: EDM + WFD C2 — 26 river WBs contained in operational catchment opcat 3178 (Esk and Irthing); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,78 @@
+{
+  "name": "eden",
+  "river": "River Eden",
+  "org_id": "1ca26d07-4de7-46c1-b89a-959275e9e5ef",
+  "county": "Westmorland and Furness",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB102076070590",
+      "GB102076070600",
+      "GB102076070610",
+      "GB102076070620",
+      "GB102076070630",
+      "GB102076070640",
+      "GB102076070650",
+      "GB102076070660",
+      "GB102076070710",
+      "GB102076070730",
+      "GB102076070750",
+      "GB102076070760",
+      "GB102076070770",
+      "GB102076070790",
+      "GB102076070820",
+      "GB102076070830",
+      "GB102076070840",
+      "GB102076070850",
+      "GB102076070860",
+      "GB102076070880",
+      "GB102076070900",
+      "GB102076070910",
+      "GB102076070930",
+      "GB102076070950",
+      "GB102076070960",
+      "GB102076070980",
+      "GB102076071000",
+      "GB102076073790",
+      "GB102076073800",
+      "GB102076073810",
+      "GB102076073820",
+      "GB102076073830",
+      "GB102076073840",
+      "GB102076073850",
+      "GB102076073860",
+      "GB102076073870",
+      "GB102076073900",
+      "GB102076073910",
+      "GB102076073940",
+      "GB102076073950",
+      "GB102076073970"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      54.342,
+      -3.182,
+      55.004,
+      -2.159
+    ],
+    "centre": [
+      54.6731,
+      -2.6708
+    ],
+    "radius_km": 50
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Eden import: EDM + WFD C2 — 41 river WBs contained in operational catchment opcat 3165,3166 (Eden Lower + Eden Upper); estuaries none; auto-derived by gen_catchment_config.py"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "gowy",
+  "river": "River Gowy",
+  "org_id": "caf35267-19ea-4bce-9ad2-b88c5e211342",
+  "county": "Cheshire West and Chester",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112068060250",
+      "GB112068060260",
+      "GB112068060280",
+      "GB112068060290",
+      "GB112068060300",
+      "GB112068060320",
+      "GB112068060330"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.078,
+      -2.925,
+      53.328,
+      -2.577
+    ],
+    "centre": [
+      53.2035,
+      -2.7512
+    ],
+    "radius_km": 19
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Gowy import: EDM + WFD C2 — 7 river WBs contained in operational catchment opcat 3205 (Gowy); estuaries none; auto-derived by gen_catchment_config.py"
+}

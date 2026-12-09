@@ -1,0 +1,48 @@
+{
+  "name": "roch-irk-medlock",
+  "river": "River Roch, Irk and Medlock",
+  "org_id": "11aceae0-a4cd-4a75-8d9a-9aa1095c7293",
+  "county": "Rochdale",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112069061120",
+      "GB112069061131",
+      "GB112069061151",
+      "GB112069061152",
+      "GB112069061161",
+      "GB112069061250",
+      "GB112069064600",
+      "GB112069064690",
+      "GB112069064710",
+      "GB112069064720",
+      "GB112069064730"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.457,
+      -2.313,
+      53.709,
+      -2.004
+    ],
+    "centre": [
+      53.5831,
+      -2.1587
+    ],
+    "radius_km": 18
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Roch, Irk and Medlock import: EDM + WFD C2 — 11 river WBs contained in operational catchment opcat 3382 (Roch Irk Medlock); estuaries none; auto-derived by gen_catchment_config.py"
+}

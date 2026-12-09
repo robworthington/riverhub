@@ -1,0 +1,41 @@
+{
+  "name": "ditton",
+  "river": "Ditton Brook",
+  "org_id": "efe86b1e-7db8-4c3f-a68d-7eea888650e6",
+  "county": "Liverpool",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112069060680",
+      "GB112069060690",
+      "GB112069060710",
+      "GB112069061390"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.287,
+      -3.077,
+      53.52,
+      -2.726
+    ],
+    "centre": [
+      53.4034,
+      -2.9016
+    ],
+    "radius_km": 18
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "Ditton Brook import: EDM + WFD C2 — 4 river WBs contained in operational catchment opcat 3139 (Ditton); estuaries none; auto-derived by gen_catchment_config.py"
+}

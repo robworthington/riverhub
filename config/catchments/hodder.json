@@ -1,0 +1,51 @@
+{
+  "name": "hodder",
+  "river": "River Hodder and Loud",
+  "org_id": "b07cbfcc-78b2-49e6-adfa-e299afcd4bfe",
+  "county": "Ribble Valley",
+  "company": {
+    "name": "United Utilities",
+    "edm_feed": "https://services5.arcgis.com/5eoLvR0f8HKb7HWP/arcgis/rest/services/United_Utilities_Storm_Overflow_Activity/FeatureServer/0/query",
+    "annual_sheet_match": "United Utilities"
+  },
+  "wfd": {
+    "wb_ids": [
+      "GB112071065320",
+      "GB112071065330",
+      "GB112071065340",
+      "GB112071065350",
+      "GB112071065360",
+      "GB112071065370",
+      "GB112071065380",
+      "GB112071065390",
+      "GB112071065400",
+      "GB112071065410",
+      "GB112071065420",
+      "GB112071065430",
+      "GB112071065440",
+      "GB112071065560"
+    ],
+    "estuary_opcat_ids": [],
+    "buffer_m": 150
+  },
+  "geo": {
+    "bbox": [
+      53.82,
+      -2.668,
+      54.062,
+      -2.351
+    ],
+    "centre": [
+      53.9409,
+      -2.5094
+    ],
+    "radius_km": 17
+  },
+  "edm_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "provenance": "River Hodder and Loud import: EDM + WFD C2 — 14 river WBs contained in operational catchment opcat 3223 (Hodder and Loud); estuaries none; auto-derived by gen_catchment_config.py"
+}
