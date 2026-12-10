@@ -1,3 +1,14 @@
+const OLD_HOST = [{ type: "host", value: "riverhub.friendsofthedart.org" }];
+const CLEAR_RIVERS = "https://clearrivers.now";
+const OLD_HOST_REDIRECTS = [
+  // The FoD website's live strip read this feed; the national one needs the river named.
+  { source: "/api/public/stats", has: OLD_HOST, destination: `${CLEAR_RIVERS}/api/public/stats?river=dart`, permanent: false },
+  { source: "/explore/spills/why-river-hub", has: OLD_HOST, destination: `${CLEAR_RIVERS}/r/dart/explore/spills/why-clear-rivers`, permanent: true },
+  { source: "/", has: OLD_HOST, destination: `${CLEAR_RIVERS}/r/dart/explore/spills`, permanent: true },
+  // Everything else except other API routes: same path on Clear Rivers.
+  { source: "/:path((?!api/).*)", has: OLD_HOST, destination: `${CLEAR_RIVERS}/:path`, permanent: true },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
@@ -11,6 +22,10 @@ const nextConfig = {
       { source: "/explore/spills/works", destination: "/explore/spills/why/capacity", permanent: true },
       { source: "/explore/spills/action", destination: "/explore/spills/gaps", permanent: true },
       { source: "/explore/spills/about", destination: "/explore/spills/method", permanent: true },
+      // River Hub is now Clear Rivers. The Dart moved to the national site, which keeps the same page
+      // IDs and maps unprefixed /explore/... paths to /r/dart/..., so the old domain forwards path for
+      // path. Scoped to the old public domain so *.vercel.app (crons, previews) keeps working.
+      ...OLD_HOST_REDIRECTS,
     ];
   },
 };
