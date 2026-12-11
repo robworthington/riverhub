@@ -110,7 +110,7 @@ export function dryFlagTitle(n: number, period: string): string {
   return `${n} spill${n === 1 ? "" : "s"} in dry weather (${period}) — this overflow discharged with no rain to explain it, judged against local rainfall. A storm overflow is only permitted to spill in heavy rain, so a dry spill usually signals a fault such as a blockage or a failing pump.`;
 }
 export function preStwFlagTitle(n: number, period: string): string {
-  return `${n} spill${n === 1 ? "" : "s"} (${period}) that started on a day this overflow's own treatment works did not spill — so the works still had capacity. Rainfall across the catchment does not explain it; the cause is local, on the network upstream of the works.`;
+  return `${n} discharge event${n === 1 ? "" : "s"} (${period}) that started on a day this overflow's own treatment works did not spill — so the works still had capacity. Rainfall across the catchment does not explain it; the cause is local, on the network upstream of the works.`;
 }
 export function noneFlagTitle(period: string): string {
   return `No dry-weather or before-the-works spills in ${period} — any spills here were ordinary wet-weather ones, which are permitted.`;
