@@ -173,11 +173,11 @@ export default async function SpillAssetPage({
   const whySpills = !topProblem ? null
     : topProblem.key === "dry" ? {
         headline: "This looks like a fault, not a storm.",
-        body: `This overflow has discharged in dry weather ${header.dry_all} time${header.dry_all === 1 ? "" : "s"} since 2020 — spills with no rainfall to excuse them.${worksHasHeadroom ? " Its treatment works is not itself over capacity, so a catchment-wide explanation does not hold." : ""} Applied to this record, the two-stage lawfulness test is hard to pass: a recurring dry-weather discharge is not an exceptional circumstance, and where the remedy is routine maintenance the disproportionate-cost exception is hard to run.`,
+        body: `This overflow has had ${header.dry_all} dry-weather discharge event${header.dry_all === 1 ? "" : "s"} since 2020 — spills with no rainfall to excuse them.${worksHasHeadroom ? " Its treatment works is not itself over capacity, so a catchment-wide explanation does not hold." : ""} Applied to this record, the two-stage lawfulness test is hard to pass: a recurring dry-weather discharge is not an exceptional circumstance, and where the remedy is routine maintenance the disproportionate-cost exception is hard to run.`,
       }
     : topProblem.key === "prestw" ? {
         headline: "The problem here is local, not the works.",
-        body: `This overflow spilled ${header.pre_stw_all} time${header.pre_stw_all === 1 ? "" : "s"} on days its own treatment works stayed shut — so the works still had capacity. That points upstream, to this branch of the network, rather than to a works too small for its catchment.`,
+        body: `This overflow had ${header.pre_stw_all} discharge event${header.pre_stw_all === 1 ? "" : "s"} on days its own treatment works stayed shut — so the works still had capacity. That points upstream, to this branch of the network, rather than to a works too small for its catchment.`,
       }
     : {
         headline: "This overflow spills far more than most.",
@@ -290,9 +290,9 @@ export default async function SpillAssetPage({
           </>
         } />
         <AnswerCard accent="dry" flexBasis="1 1 240px" title={<span className="font-plexmono text-[30px] leading-none text-rh-dry">{dryYear}</span>} label={`Dry spills, ${year}`}
-          note={dryYear === 0 ? `None in ${year} · ${header.dry_all} since 2020` : `${dryYear} in ${year} · ${header.dry_all} since 2020`} link={{ href: "/explore/spills/method", text: "How a dry spill is decided →" }} />
+          note={dryYear === 0 ? `None of ${eventsYear} discharge events in ${year} · ${header.dry_all} since 2020` : `${dryYear} of ${eventsYear} discharge events in ${year} · ${header.dry_all} since 2020`} link={{ href: "/explore/spills/method", text: "How a dry spill is decided →" }} />
         <AnswerCard accent="prestw" flexBasis="1 1 240px" title={<span className="font-plexmono text-[30px] leading-none text-rh-prestw">{preStwYear}</span>} label={`Spilled before its STW, ${year}`}
-          note={`${preStwYear} in ${year} · ${header.pre_stw_all} since 2020`} link={{ href: "/explore/spills/method", text: "What this means →" }} />
+          note={`${preStwYear} of ${eventsYear} discharge events in ${year} · ${header.pre_stw_all} since 2020. Counted in discharge events, not counted spills.`} link={{ href: "/explore/spills/method", text: "What this means →" }} />
       </div>
 
       {/* why this one spills */}

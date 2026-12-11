@@ -300,7 +300,13 @@ async function writeOrg(
   if (events.length) {
     const { error: evErr } = await db.from("spill_events").upsert(events, { onConflict: "asset_id,event_start" });
     if (evErr) summary.errors.push(`event upsert: ${evErr.message}`);
-    else summary.eventsWritten += events.length;
+    else {
+      summary.eventsWritten += events.length;
+      // The feed only shows each outlet's latest spill, so a spill that ended and was followed by
+      // another between two polls would stay "ongoing" for ever. Close any such row (0150).
+      const { error: closeErr } = await db.rpc("close_superseded_spills" as never, { p_assets: events.map((e) => e.asset_id) } as never);
+      if (closeErr) summary.errors.push(`close superseded: ${closeErr.message}`);
+    }
   }
 }
 
