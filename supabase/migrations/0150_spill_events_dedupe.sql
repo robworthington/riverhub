@@ -17,6 +17,9 @@
 -- trigger (covers the sync and every importer), and add close_superseded_spills(), which the sync
 -- now calls after each write and which this migration runs once over everything.
 
+-- spill_events holds ~5.2M rows; the de-dup window scans them all.
+set local statement_timeout = '15min';
+
 -- ---------- 1. delete copies (same overflow, same start to the second) ----------
 -- Keep the row with an end, then a closed one, then the earliest written.
 with ranked as (
