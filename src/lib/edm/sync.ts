@@ -300,14 +300,19 @@ async function writeOrg(
   if (events.length) {
     const { error: evErr } = await db.from("spill_events").upsert(events, { onConflict: "asset_id,event_start" });
     if (evErr) summary.errors.push(`event upsert: ${evErr.message}`);
-    else {
-      summary.eventsWritten += events.length;
-      // The feed only shows each outlet's latest spill, so a spill that ended and was followed by
-      // another between two polls would stay "ongoing" for ever. Close any such row (0150).
-      const { error: closeErr } = await db.rpc("close_superseded_spills" as never, { p_assets: events.map((e) => e.asset_id) } as never);
-      if (closeErr) summary.errors.push(`close superseded: ${closeErr.message}`);
-    }
+    else summary.eventsWritten += events.length;
   }
+}
+
+/**
+ * The feed only shows each outlet's latest spill, so a spill that ended and was followed by another
+ * between two polls would stay "ongoing" for ever. Close any such row (0150). Run ONCE per sync, after
+ * every river is written: calling it per river cost ~0.9 s a river and pushed the hourly run past its
+ * time limit (11 Dec 2026). `null` checks every open row, which the partial index from 0151 keeps fast.
+ */
+async function closeSupersededSpills(db: SupabaseClient<Database>, assets: string[] | null): Promise<string | null> {
+  const { error } = await db.rpc("close_superseded_spills" as never, { p_assets: assets } as never);
+  return error ? `close superseded: ${error.message}` : null;
 }
 
 /**
@@ -406,6 +411,18 @@ export async function syncFleetEdm(
       }
     };
     await Promise.all(Array.from({ length: Math.min(5, orgs.length) }, worker));
+  }
+
+  // One close-superseded pass for the whole run: every open row for a fleet sync, or just this
+  // river's overflows for a single-river sync. Its error (if any) is reported on the first river.
+  const wroteEvents = [...summaries.values()].filter((s) => s.eventsWritten > 0);
+  if (wroteEvents.length) {
+    const scoped = orgIds?.length ? [...byFeed.values()].flat().flatMap((o) => o.assets.map((a) => a.id)) : null;
+    const closeErr = await closeSupersededSpills(db, scoped);
+    if (closeErr) {
+      console.warn(`[edm-sync] ${closeErr}`);
+      wroteEvents[0].errors.push(closeErr);
+    }
   }
   return summaries;
 }
