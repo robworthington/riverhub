@@ -83,10 +83,15 @@ export async function GET(request: NextRequest) {
 
   // --- daily snapshot pruning ---
   let pruned: number | null = null;
+  let feedOverlapsPruned: number | null = null;
   if (!slug && (new Date().getUTCHours() === PRUNE_HOUR_UTC || request.nextUrl.searchParams.get("prune") === "1")) {
     const { data: n, error: pruneErr } = await db.rpc("prune_edm_snapshots" as never, { p_keep_days: PRUNE_KEEP_DAYS } as never);
     if (pruneErr) errors.push(`prune: ${pruneErr.message}`);
     else pruned = (n as unknown as number) ?? 0;
+    // Live-feed spills that an official start/stop import has since covered would count twice (0154).
+    const { data: o, error: overlapErr } = await db.rpc("prune_feed_overlaps" as never);
+    if (overlapErr) errors.push(`prune feed overlaps: ${overlapErr.message}`);
+    else feedOverlapsPruned = (o as unknown as number) ?? 0;
   }
 
   // Refresh the national rollup table that the home, district and map pages read (migration 0113).
@@ -120,7 +125,7 @@ export async function GET(request: NextRequest) {
     errors.push(`rollup refresh: ${e instanceof Error ? e.message : String(e)}`);
   }
 
-  const payload = { ranAt: new Date().toISOString(), today, slug, orgs: orgs.length, totalSnapshots, pruned, rollupRefreshed, recordsRefreshed, ms: Date.now() - started, errors, results };
+  const payload = { ranAt: new Date().toISOString(), today, slug, orgs: orgs.length, totalSnapshots, pruned, feedOverlapsPruned, rollupRefreshed, recordsRefreshed, ms: Date.now() - started, errors, results };
 
   // The public board/asset pages read through cachedRpc, tagged "public-rpc" (see src/lib/publicData.ts).
   // When the sync writes new snapshots, drop those caches so the live board reflects the fresh data at

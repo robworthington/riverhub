@@ -26,6 +26,15 @@ FS = os.environ.get(
     "https://services1.arcgis.com/JZM7qJpmv7vJ0Hzx/arcgis/rest/services/edm_annual_returns_all_years_public/FeatureServer/0",
 )
 MATCH_DIST_M = 150  # spatial fallback: nearest asset within this many metres of the EDM outlet
+# Old→new outlet ids. The EA's all-years layer gives pre-2024 rows only their old id (e.g. United
+# Utilities 'UUG0001', Anglian 'AnW0194'), which matches none of our assets (we key on the 2024+ id,
+# 'UUP…', 'AWS…'), and their site names often differ too, so those years went unmatched: United
+# Utilities 2023 loaded 14 of ~2,150 outlets (data checks Phase 2, 14 Dec 2026). The Rivers Trust's copy
+# of the 2024 return carries both ids, so we translate old ids before matching.
+XWALK_FS = os.environ.get(
+    "EDM_XWALK_FS_URL",
+    "https://services3.arcgis.com/Bb8lfThdhugyc4G3/ArcGIS/rest/services/Storm_Overflow_EDM_Annual_Returns_2024/FeatureServer/0",
+)
 
 OUT_FIELDS = ",".join([
     "annual_return_year", "unique_id", "old_unique_id_pre_2024", "permit_reference_ea_condat",
@@ -60,6 +69,30 @@ def fetch(cfg):
         offset += len(batch)
 
 
+def fetch_crosswalk(company):
+    """{old pre-2024 id: 2024+ unique id} for one company. Empty (not fatal) if the layer is unreachable."""
+    xw, offset = {}, 0
+    try:
+        while True:
+            page = get(f"{XWALK_FS}/query", {
+                "where": f"waterCompanyName = '{company}' and UIDPre2024 is not null and UID is not null",
+                "outFields": "UID,UIDPre2024", "returnGeometry": "false",
+                "resultOffset": offset, "resultRecordCount": 1000, "f": "json",
+            })
+            batch = page.get("features", [])
+            for f in batch:
+                a = f["attributes"]
+                old, new = (a.get("UIDPre2024") or "").strip(), (a.get("UID") or "").strip()
+                if old and new:
+                    xw.setdefault(old, new)
+            if len(batch) < 1000:
+                return xw
+            offset += len(batch)
+    except Exception as e:  # noqa: BLE001 — a missing crosswalk only loses the pre-2024 matches it adds
+        print(f"-- crosswalk unavailable ({e}); pre-2024 rows match by id/name/location only", file=sys.stderr)
+        return xw
+
+
 def numlit(v):
     if v in (None, ""):
         return "null"
@@ -78,6 +111,8 @@ def main():
     org = cfg["org_id"]
     feats = fetch(cfg)
     print(f"-- {len(feats)} EDM annual-return rows for {cfg['company']['name']} in {cfg['river']} bbox", file=sys.stderr)
+    xwalk = fetch_crosswalk(cfg["company"]["name"])
+    print(f"-- {len(xwalk)} old→new outlet ids from the 2024 return", file=sys.stderr)
 
     rows, years = [], set()
     for f in feats:
@@ -88,6 +123,8 @@ def main():
             continue
         uid = (a.get("unique_id") or "").strip() or None
         ouid = (a.get("old_unique_id_pre_2024") or "").strip() or None
+        if uid is None and ouid and ouid in xwalk:
+            uid = xwalk[ouid]          # pre-2024 row: translate its old id to the outlet's current id
         permit = (a.get("permit_reference_ea_condat") or "").strip() or None
         act = (a.get("activity_reference_on_permit") or "").strip() or None
         # staging id, last-resort only: the SBB unique_id is published from 2024 on, so pre-2024 rows

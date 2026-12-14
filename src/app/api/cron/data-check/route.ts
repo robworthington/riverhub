@@ -22,6 +22,7 @@ export const maxDuration = 300;
 //
 // On demand:  curl -sH "authorization: Bearer $CRON_SECRET" "https://clearrivers.now/api/cron/data-check?slug=teign"
 //   ?slug=<river_slug>   check one river      ?rivers=<n>   rivers in this run      ?email=0   don't email
+//   ?weekly=1 / ?weekly=0   force the weekly database checks on or off (default: Mondays)
 const RIVERS_PER_DAY = 66;
 // One river at a time. Each river already loads its seven lists in parallel, and five rivers at once
 // (35 heavy queries) made the database time out for real visitors on the first live run (14 Dec 2026).
@@ -49,12 +50,15 @@ export async function GET(request: NextRequest) {
   const results: CheckResult[] = [];
   const warnings: CheckResult[] = [];
 
-  // ---- 1. database checks ----
+  // ---- 1. database checks (daily), plus the heavier weekly ones on Mondays or with ?weekly=1 ----
+  const weekly = params.get("weekly") === "1" || (params.get("weekly") !== "0" && new Date(started).getUTCDay() === 1);
   if (!slug) {
-    const { data, error } = await admin.rpc("run_data_checks" as never);
-    if (error) {
-      results.push({ name: "database checks ran", ok: false, detail: error.message });
-    } else {
+    for (const fn of weekly ? ["run_data_checks", "run_weekly_data_checks"] : ["run_data_checks"]) {
+      const { data, error } = await admin.rpc(fn as never);
+      if (error) {
+        results.push({ name: `${fn} ran`, ok: false, detail: error.message });
+        continue;
+      }
       for (const c of (data ?? []) as unknown as DbCheck[]) {
         const r = { name: c.name, ok: c.ok, detail: c.detail };
         if (c.severity === "warn") warnings.push(r);
@@ -116,6 +120,7 @@ export async function GET(request: NextRequest) {
   return NextResponse.json({
     ranAt: new Date(started).toISOString(),
     seconds: Math.round((Date.now() - started) / 1000),
+    weekly,
     passed,
     failed,
     riverChecks,
