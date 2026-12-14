@@ -23,7 +23,9 @@ export const maxDuration = 300;
 // On demand:  curl -sH "authorization: Bearer $CRON_SECRET" "https://clearrivers.now/api/cron/data-check?slug=teign"
 //   ?slug=<river_slug>   check one river      ?rivers=<n>   rivers in this run      ?email=0   don't email
 const RIVERS_PER_DAY = 66;
-const CONCURRENCY = 5;
+// One river at a time. Each river already loads its seven lists in parallel, and five rivers at once
+// (35 heavy queries) made the database time out for real visitors on the first live run (14 Dec 2026).
+const CONCURRENCY = 1;
 const DEADLINE_MS = 240_000;
 
 type DbCheck = { name: string; severity: "fail" | "warn"; ok: boolean; detail: string };
