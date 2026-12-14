@@ -14,6 +14,10 @@ import { historyDate, regulatorFor } from "@/lib/nation";
  * Wales (lib/nation): Dŵr Cymru's live feed is its own public map service, not the Hub, and its licence
  * is still being asked for, so no licence is claimed. Its annual returns go to NRW, and the
  * discharge-by-discharge history starts with Clear Rivers' own hourly readings of the feed.
+ *
+ * Thames Water (src/lib/thames.ts): discharges after the EA's start/stop data come from Thames's open
+ * data API, under its attribution licence (credit, link to the licence, say what changed: we pair its
+ * start and stop alerts into discharges).
  */
 export async function LiveSourceCredit({ companyName }: { companyName: string }) {
   // A catchment served by two companies (migration 0112) credits both, largest first; otherwise the
@@ -48,6 +52,21 @@ export async function LiveSourceCredit({ companyName }: { companyName: string })
         CC BY 4.0
       </a>
       . Spill history: Environment Agency EDM annual returns, Open Government Licence.
+      {names.includes("Thames Water") && (
+        <>
+          {" "}Thames Water discharges after the Environment Agency&rsquo;s latest start/stop data: Thames Water open
+          data,{" "}
+          <a
+            href="https://data.thameswater.co.uk/s/terms-of-service"
+            target="_blank"
+            rel="noopener"
+            className="underline hover:text-rh-ink2"
+          >
+            Thames Water licence
+          </a>
+          , paired into discharges by Clear Rivers.
+        </>
+      )}
     </p>
   );
 }
