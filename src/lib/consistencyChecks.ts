@@ -10,6 +10,7 @@
 // keying off a sub-15-minute blip instead of the last >=15-min spill).
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { P_ORG_RPCS } from "@/lib/supabase/pOrgRpcs";
 
 export type CheckResult = { name: string; ok: boolean; detail: string };
 type Row = Record<string, unknown>;
@@ -43,10 +44,16 @@ function sampleAssets(board: Row[], problems: Row[], now: number, n = 10): strin
   return [...ids].slice(0, n);
 }
 
+// `org` scopes the run to one river on the national deployment: river-level RPCs get it as `p_org`
+// (per-asset RPCs derive their river from the asset). Without it the RPCs fall back to public_org(),
+// the deployment's default river.
 export async function runConsistencyChecks(
   db: SupabaseClient,
   now: number = Date.now(),
+  org?: string,
 ): Promise<{ results: CheckResult[]; passed: number; failed: number }> {
+  const call = (name: string, args: Record<string, unknown> = {}) =>
+    rpc(db, name, org && P_ORG_RPCS.has(name) ? { p_org: org, ...args } : args);
   const results: CheckResult[] = [];
   const check = async (name: string, fn: () => Promise<string | void> | string | void) => {
     try {
@@ -62,7 +69,7 @@ export async function runConsistencyChecks(
 
   // Load the core lists once (defensively, so one down RPC is a failed check, not a crash).
   const safe = async (name: string, args?: Record<string, unknown>) => {
-    try { return await rpc(db, name, args); }
+    try { return await call(name, args); }
     catch (e) { results.push({ name: `load ${name}`, ok: false, detail: e instanceof Error ? e.message : String(e) }); return [] as Row[]; }
   };
   const [problems, works, measures, board, pins, reduction, repeat] = await Promise.all([
@@ -76,13 +83,21 @@ export async function runConsistencyChecks(
   ]);
 
   // ---- Group 1: availability (stale-empty guard) ----
+  // Every river page has overflows, a board and map pins, so those must never come back empty. The
+  // other lists can legitimately be empty for one river (no works with flow data, no WINEP measures,
+  // no repeat offenders on a small stream), so on a per-river run an empty one passes and says so.
+  const optional = (rows: Row[], unit: string) => {
+    if (rows.length === 0 && org) return "none for this river";
+    assert(rows.length > 0, "empty");
+    return `${rows.length} ${unit}`;
+  };
   await check("problems list is populated", () => { assert(problems.length > 0, "empty"); return `${problems.length} overflows`; });
-  await check("works list is populated", () => { assert(works.length > 0, "empty"); return `${works.length} works`; });
-  await check("measures list is populated", () => { assert(measures.length > 0, "empty"); return `${measures.length} measures`; });
+  await check("works list is populated", () => optional(works, "works"));
+  await check("measures list is populated", () => optional(measures, "measures"));
   await check("board is populated", () => { assert(board.length > 0, "empty"); return `${board.length} assets`; });
   await check("map pins are populated", () => { assert(pins.length > 0, "empty"); return `${pins.length} pins`; });
-  await check("reduction list is populated", () => { assert(reduction.length > 0, "empty"); return `${reduction.length} tracked`; });
-  await check("repeat offenders list is populated", () => { assert(repeat.length > 0, "empty"); return `${repeat.length} offenders`; });
+  await check("reduction list is populated", () => optional(reduction, "tracked"));
+  await check("repeat offenders list is populated", () => optional(repeat, "offenders"));
 
   // ---- Group 2: partitions / headline reconciliations ----
   await check("measures: active + complete = total", () => {
@@ -146,7 +161,7 @@ export async function runConsistencyChecks(
   });
 
   await check("emergency overflows: summary count = list length", async () => {
-    const [eo, sum] = await Promise.all([rpc(db, "public_emergency_overflows"), rpc(db, "public_eo_summary")]);
+    const [eo, sum] = await Promise.all([call("public_emergency_overflows"), call("public_eo_summary")]);
     if (eo.length === 0) return "no EO data (legitimately empty) — skipped";
     const count = (sum[0]?.eo_count as number) ?? sum.length;
     assert(count === eo.length, `summary count ${count} ≠ list length ${eo.length}`);
@@ -168,8 +183,8 @@ export async function runConsistencyChecks(
           // started in yr-1 — fetch both. A sub-15-min blip is excluded by that RPC and so could never
           // set last_spill_end, which is the phantom-recent guard.
           const events = [
-            ...(await rpc(db, "public_spill_events", { p_asset: id, p_year: yr })),
-            ...(await rpc(db, "public_spill_events", { p_asset: id, p_year: yr - 1 })),
+            ...(await call("public_spill_events", { p_asset: id, p_year: yr })),
+            ...(await call("public_spill_events", { p_asset: id, p_year: yr - 1 })),
           ];
           const target = ms(b.last_spill_end);
           const ends = new Set(events.map((e) => ms(e.event_end)).filter((t): t is number => t != null));
@@ -187,8 +202,8 @@ export async function runConsistencyChecks(
       await Promise.all(
         sample.slice(0, 8).map(async (id) => {
           const [main, brief] = await Promise.all([
-            rpc(db, "public_spill_events", { p_asset: id, p_year: yr }),
-            rpc(db, "public_spill_brief", { p_asset: id, p_year: yr }),
+            call("public_spill_events", { p_asset: id, p_year: yr }),
+            call("public_spill_brief", { p_asset: id, p_year: yr }),
           ]);
           if (main.some((e) => e.duration_minutes != null && (e.duration_minutes as number) < 15)) return `${id}: main view has a <15-min event`;
           if (brief.some((e) => e.duration_minutes == null || (e.duration_minutes as number) < 1 || (e.duration_minutes as number) >= 15)) return `${id}: brief view has an out-of-range event`;
@@ -205,7 +220,7 @@ export async function runConsistencyChecks(
       await Promise.all(
         sample.slice(0, 8).map(async (id) => {
           const b = boardById.get(id)!;
-          const hdr = (await rpc(db, "public_spill_asset", { p_asset: id }))[0];
+          const hdr = (await call("public_spill_asset", { p_asset: id }))[0];
           if (!hdr) return `${id}: no asset-detail row`;
           if ((hdr.status ?? null) !== (b.status ?? null)) return `${b.asset_name}: status ${hdr.status} ≠ board ${b.status}`;
           if ((hdr.last_spill_end ?? null) !== (b.last_spill_end ?? null)) return `${b.asset_name}: last_spill_end differs from board`;
