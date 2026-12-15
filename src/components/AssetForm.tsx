@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import { updateAsset, type AssetInput } from "@/app/(app)/assets/actions";
-import type { Parish, WaterBody, SewageSystem, SewageAsset, AssetType } from "@/lib/types";
+import type { WaterBody, SewageSystem, SewageAsset, AssetType } from "@/lib/types";
+
+/** Parishes offered here are scoped to the current river (public_parishes RPC), which returns
+ *  id/name/district only. */
+type ParishOption = { id: string; name: string; district: string };
 
 const ASSET_TYPES: { value: AssetType; label: string }[] = [
   { value: "combined_sewer_overflow", label: "Combined sewer overflow" },
@@ -19,7 +23,7 @@ export function AssetForm({
 }: {
   systems: SewageSystem[];
   waterBodies: WaterBody[];
-  parishes: Parish[];
+  parishes: ParishOption[];
   asset: SewageAsset;
 }) {
   const [error, setError] = useState<string | null>(null);
@@ -136,7 +140,7 @@ export function AssetForm({
         <select name="parish_id" className="input" defaultValue={asset?.parish_id ?? ""}>
           <option value="">—</option>
           {parishes.map((p) => (
-            <option key={p.id} value={p.id}>{p.name} ({p.district}, {p.county})</option>
+            <option key={p.id} value={p.id}>{p.name} ({p.district})</option>
           ))}
         </select>
       </Field>

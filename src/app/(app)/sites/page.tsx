@@ -78,6 +78,6 @@ export default async function SitesPage() {
 
 function labelType(t: TestSite["type"]) {
   if (t === "bathing_water") return "Bathing water";
-  if (t === "community_designated") return "Community designated";
+  if (t === "community_designated") return "Community site";
   return "—";
 }

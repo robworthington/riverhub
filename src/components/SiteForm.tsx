@@ -3,14 +3,18 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { createSite, updateSite, type SiteInput } from "@/app/(app)/sites/actions";
-import type { Parish, WaterBody, TestSite } from "@/lib/types";
+import type { WaterBody, TestSite } from "@/lib/types";
+
+/** Parishes offered in the dropdown are scoped to the current river (public_parishes RPC), which
+ *  returns id/name/district only — not the full Parish row. */
+type ParishOption = { id: string; name: string; district: string };
 
 export function SiteForm({
   parishes,
   waterBodies,
   site,
 }: {
-  parishes: Parish[];
+  parishes: ParishOption[];
   waterBodies: WaterBody[];
   site?: TestSite;
 }) {
@@ -98,7 +102,7 @@ export function SiteForm({
           <select name="type" className="input" defaultValue={site?.type ?? ""}>
             <option value="">—</option>
             <option value="bathing_water">Bathing water</option>
-            <option value="community_designated">Community designated</option>
+            <option value="community_designated">Community site</option>
           </select>
         </Field>
       </div>
@@ -108,7 +112,7 @@ export function SiteForm({
           <option value="">—</option>
           {parishes.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.name} ({p.district}, {p.county})
+              {p.name} ({p.district})
             </option>
           ))}
         </select>
@@ -174,7 +178,7 @@ export function SiteForm({
         </Field>
       </div>
 
-      <Field label="Land ownership (CRM ref)">
+      <Field label="Landowner / access contact">
         <input name="land_ownership" className="input" defaultValue={site?.land_ownership ?? ""} />
       </Field>
       <Field label="Rationale">
