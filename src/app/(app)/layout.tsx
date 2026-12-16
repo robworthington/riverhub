@@ -27,7 +27,7 @@ export default async function AppLayout({
   });
 
   // Clear Rivers moderators (migration 0107) see the adoption queue and its waiting count in the menu.
-  // The owner and the support operator (migration 0158) both see the onboarding (Platform) pages.
+  // The owner and the support operator (migration 0159) both see the onboarding (Platform) pages.
   const [moderator, operator] = await Promise.all([isModerator(), isSiteOperator()]);
   let pendingAdoptions = 0;
   let photoReports = 0;

@@ -96,7 +96,7 @@ export async function requireOwner(): Promise<Profile> {
   return profile;
 }
 
-/** The support operator (migration 0157/0158): owner OR operator. Runs L2 group onboarding — create
+/** The support operator (migration 0158/0159): owner OR operator. Runs L2 group onboarding — create
  *  groups, attach them, invite leads — but cannot take a river live/offline (owner only) and has no
  *  database or data-write access. */
 export async function isSiteOperator(): Promise<boolean> {
