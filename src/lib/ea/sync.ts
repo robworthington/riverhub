@@ -18,13 +18,27 @@ interface Reading {
   value?: number | null;
 }
 
+// One retry on a rate limit, a server error or a timeout; a request that hangs would otherwise hold a
+// worker until the function is killed. Rain for ~40 rivers silently stopped from late Nov 2026.
+async function getJson(url: string, label: string): Promise<Response> {
+  let last = "";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(20_000) });
+      if (res.ok) return res;
+      last = `HTTP ${res.status}`;
+      if (res.status !== 429 && res.status < 500) break;
+    } catch (e) {
+      last = e instanceof Error ? e.message : String(e);
+    }
+    await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+  }
+  throw new Error(`${label}: ${last}`);
+}
+
 async function fetchReadings(measure: string, fromDate: string): Promise<Reading[]> {
   const params = new URLSearchParams({ "min-date": fromDate, _limit: "500" });
-  const res = await fetch(`${BASE}/${encodeURIComponent(measure)}/readings?${params}`, {
-    headers: { accept: "application/json" },
-    cache: "no-store",
-  });
-  if (!res.ok) throw new Error(`EA HTTP ${res.status} for ${measure}`);
+  const res = await getJson(`${BASE}/${encodeURIComponent(measure)}/readings?${params}`, `EA ${measure}`);
   const json = (await res.json()) as { items?: Reading[] };
   return json.items ?? [];
 }
@@ -64,8 +78,7 @@ async function fetchNrwDaily(measure: string, fromDate: string): Promise<Reading
   // NRW refuses a request without an end (HTTP 400)
   const end = `${new Date().toISOString().slice(0, 19)}Z`;
   const params = new URLSearchParams({ measureId: measure.slice(NRW_PREFIX.length), start: `${fromDate}T00:00:00Z`, end });
-  const res = await fetch(`${NRW_READINGS}?${params}`, { headers: { accept: "application/json" }, cache: "no-store" });
-  if (!res.ok) throw new Error(`NRW HTTP ${res.status} for ${measure}`);
+  const res = await getJson(`${NRW_READINGS}?${params}`, `NRW ${measure}`);
   const readings = (await res.json()) as NrwReading[];
   return nrwDailyTotals(Array.isArray(readings) ? readings : [], new Date().toISOString().slice(0, 10))
     .filter((r) => (r.date ?? "") >= fromDate);
