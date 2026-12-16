@@ -1,7 +1,7 @@
 // Shared clean-up for the company spill importers (thames.ts, southern.ts, anglian.ts).
 //
 // spill_events has 5M+ rows and no index on `source`, so anything that filters by source alone scans
-// the table and hits the API's statement timeout. prune_feed_overlaps() (0154) does exactly that and
+// the table and hits the API's statement timeout. prune_feed_overlaps() (0154) did exactly that and
 // took ~56 s by 16 Dec 2026. These helpers work per overflow instead, through the (asset_id,
 // event_start) index, and only over the assets and dates an importer has just loaded.
 

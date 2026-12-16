@@ -89,9 +89,17 @@ export async function GET(request: NextRequest) {
     if (pruneErr) errors.push(`prune: ${pruneErr.message}`);
     else pruned = (n as unknown as number) ?? 0;
     // Live-feed spills that an official start/stop import has since covered would count twice (0154).
-    const { data: o, error: overlapErr } = await db.rpc("prune_feed_overlaps" as never);
-    if (overlapErr) errors.push(`prune feed overlaps: ${overlapErr.message}`);
-    else feedOverlapsPruned = (o as unknown as number) ?? 0;
+    // One company at a time (0157): the whole table in one call is over the 8-second statement limit.
+    const { data: px, error: pxErr } = await db.rpc("feed_prefixes" as never);
+    if (pxErr) errors.push(`feed prefixes: ${pxErr.message}`);
+    else {
+      feedOverlapsPruned = 0;
+      for (const prefix of (px as unknown as string[] | null) ?? []) {
+        const { data: o, error: overlapErr } = await db.rpc("prune_feed_overlaps" as never, { p_prefix: prefix } as never);
+        if (overlapErr) errors.push(`prune feed overlaps ${prefix}: ${overlapErr.message}`);
+        else feedOverlapsPruned += (o as unknown as number) ?? 0;
+      }
+    }
   }
 
   // Refresh the national rollup table that the home, district and map pages read (migration 0113).
