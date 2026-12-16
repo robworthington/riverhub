@@ -26,3 +26,6 @@ __pycache__/
 
 # run_batch.py per-river logs
 logs/
+
+# print PDFs (generated)
+print/*.pdf
