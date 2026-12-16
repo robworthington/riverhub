@@ -18,6 +18,10 @@ import { historyDate, regulatorFor } from "@/lib/nation";
  * Thames Water (src/lib/thames.ts): discharges after the EA's start/stop data come from Thames's open
  * data API, under its attribution licence (credit, link to the licence, say what changed: we pair its
  * start and stop alerts into discharges).
+ *
+ * Southern Water (src/lib/southern.ts): discharges after the EA's start/stop data come from its Rivers &
+ * Seas Watch release history. That layer states no licence (Southern's live feed is CC BY 4.0), so the
+ * credit names the source and claims none.
  */
 export async function LiveSourceCredit({ companyName }: { companyName: string }) {
   // A catchment served by two companies (migration 0112) credits both, largest first; otherwise the
@@ -65,6 +69,12 @@ export async function LiveSourceCredit({ companyName }: { companyName: string })
             Thames Water licence
           </a>
           , paired into discharges by Clear Rivers.
+        </>
+      )}
+      {names.includes("Southern Water") && (
+        <>
+          {" "}Southern Water discharges after the Environment Agency&rsquo;s latest start/stop data: Southern
+          Water&rsquo;s Rivers &amp; Seas Watch release history, releases Southern marks as genuine.
         </>
       )}
     </p>
