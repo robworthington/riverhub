@@ -3,7 +3,7 @@ import { requireOperator, isSiteOwner } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { LiveToggle, RiverGroups, type GroupOption } from "@/components/PlatformControls";
 
-// The onboarding page (migrations 0131/0158): every river with its data, whether it's live, the groups
+// The onboarding page (migrations 0131/0159): every river with its data, whether it's live, the groups
 // working on it and any adoption requests waiting. Owner and support operator can manage groups; only the
 // owner can take a river live/offline (the LiveToggle below is owner-only).
 export const dynamic = "force-dynamic";

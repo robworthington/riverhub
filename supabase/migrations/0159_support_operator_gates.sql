@@ -1,4 +1,4 @@
--- 0158: the support-operator role helpers, and repoint the L2 platform gates to it.
+-- 0159: the support-operator role helpers, and repoint the L2 platform gates to it.
 -- See SUPPORT-OPERATOR-ROLE-SPEC.md. Role hierarchy:
 --   owner     — everything (L1 data/go-live + L2 + moderation + data writes)
 --   operator  — L2 platform (create/attach/invite groups) + community moderation; NOT go-live, NOT data
