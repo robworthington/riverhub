@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const mailto =
-  "mailto:hello@clearrivers.now?subject=Clear%20Rivers%20—%20my%20river%20group&body=Our%20group%3A%0ARiver%3A%0AWater%20company%20(if%20known)%3A%0AWhat%20we%27d%20like%20to%20do%3A%0A";
+  "mailto:hello@friendsofthedart.org?subject=Clear%20Rivers%20—%20my%20river%20group&body=Our%20group%3A%0ARiver%3A%0AWater%20company%20(if%20known)%3A%0AWhat%20we%27d%20like%20to%20do%3A%0A";
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (

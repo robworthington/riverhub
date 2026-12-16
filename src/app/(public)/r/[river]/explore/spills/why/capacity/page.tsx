@@ -268,7 +268,7 @@ export default async function WorksCapacityPage() {
             )}
             <li>
               Got a permit already?{" "}
-              <a href={`mailto:hello@clearrivers.now?subject=${encodeURIComponent(`Permits for the ${b.riverName}`)}`} className="font-semibold text-brand-navy hover:underline">Send it to us</a>{" "}
+              <a href={`mailto:hello@friendsofthedart.org?subject=${encodeURIComponent(`Permits for the ${b.riverName}`)}`} className="font-semibold text-brand-navy hover:underline">Send it to us</a>{" "}
               and the works will be assessed.
             </li>
           </ol>

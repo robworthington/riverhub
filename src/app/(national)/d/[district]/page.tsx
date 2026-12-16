@@ -249,7 +249,7 @@ export default async function DistrictPage({ params, searchParams }: { params: P
           </ul>
           <p className="text-[13.5px] text-brand-body">
             Run a river group in one of these?{" "}
-            <a href="mailto:hello@clearrivers.now?subject=Clear%20Rivers%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Register interest →</a>
+            <a href="mailto:hello@friendsofthedart.org?subject=Clear%20Rivers%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Register interest →</a>
           </p>
         </section>
       )}
