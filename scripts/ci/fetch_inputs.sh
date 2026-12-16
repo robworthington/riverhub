@@ -34,6 +34,12 @@ done
 # DCWW's full 2024 storm overflow annual return (resubmission): holds the rows for permits surrendered
 # part-way through 2024, which the EDM_2024 map layer leaves out (wales_common.surrendered_rows)
 get "$base/dcww-annual-2024-so.xlsx" "$DIR/edm-startstop/dcww-annual-2024-so.xlsx"
+# South West Water's own year-to-date start/stop workbook (sheet "Data", SBB ids, UTC), straight from SWW:
+# SWW isn't in the EA's start/stop files, so this is SWW's spill history (import_edm_startstop.py, source
+# 'sww-edm-history'). SWW re-issues it monthly at the same address. Fetched, not copied into the release,
+# as no licence is stated. Optional: if SWW's site is down the rest of the load goes ahead.
+get "https://www.southwestwater.co.uk/siteassets/documents/environment/waterfit/edm-data-publication/sww-2026-ytd-edm-start-stop---storm-overflows.xlsx" \
+    "$DIR/edm-startstop/sww-2026-ytd-edm-start-stop.xlsx" || echo "South West Water's 2026 start/stop file is unavailable; skipped"
 get "$base/pr24-winep-national-dataset.xlsx" "$DIR/winep.xlsx"
 get "$base/oa2021.csv" "$DIR/cache/oa2021.csv"
 get "$base/nrw-incidents.xlsx" "$DIR/nrw-incidents.xlsx"
