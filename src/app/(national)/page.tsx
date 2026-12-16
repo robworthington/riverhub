@@ -328,7 +328,7 @@ export default async function NationalHomePage() {
           <p className="text-[14px] leading-[1.55] text-brand-body">
             Pick a catchment to see live spill status, the gaps, treatment-works capacity and what the
             regulator requires. Your river not here?{" "}
-            <a href="mailto:hello@clearrivers.now?subject=Clear%20Rivers%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Register interest →</a>
+            <Link href="/groups" className="text-brand-navy hover:underline">Bring Clear Rivers to your river →</Link>
           </p>
         </div>
         <RiverChooser rivers={rivers} />

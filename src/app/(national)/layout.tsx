@@ -18,7 +18,10 @@ export default async function NationalLayout({ children }: { children: React.Rea
       <div className="noprint bg-brand-navy text-brand-onNavy">
         <div className={`${container} flex items-center justify-between gap-6 py-[7px] text-[12.5px]`}>
           <span className="hidden sm:inline">Open sewage &amp; water-quality data for {riversOf(coverage)}</span>
-          <Link href="/login" className="ml-auto hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Log in</Link>
+          <div className="ml-auto flex items-center gap-5">
+            <Link href="/groups" className="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">For river groups</Link>
+            <Link href="/login" className="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Log in</Link>
+          </div>
         </div>
       </div>
 

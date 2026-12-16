@@ -153,6 +153,9 @@ function UserMenu({ name }: { name: string }) {
           <Link href="/profile" onClick={() => setOpen(false)} className="block px-3 py-2 text-sm text-brand-text hover:bg-brand-surface">
             My profile
           </Link>
+          <Link href="/help" onClick={() => setOpen(false)} className="block px-3 py-2 text-sm text-brand-text hover:bg-brand-surface">
+            Help &amp; guides
+          </Link>
           <button onClick={signOut} className="block w-full border-t border-brand-line3 px-3 py-2 text-left text-sm text-brand-text hover:bg-brand-surface">
             Sign out
           </button>
