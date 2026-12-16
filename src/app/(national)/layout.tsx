@@ -48,6 +48,9 @@ export default async function NationalLayout({ children }: { children: React.Rea
           <p className="mt-2 text-brand-placeholder">
             Citizen-science and water-company sampling data · {coverage === "England" ? "Environment Agency EDM returns" : "water companies\u2019 EDM returns"}. Not a substitute for official advice.
           </p>
+          <p className="mt-3">
+            <Link href="/groups" className="font-semibold text-brand-navy hover:underline">Run a river group? Bring Clear Rivers to your river &rarr;</Link>
+          </p>
         </div>
       </footer>
     </div>

@@ -56,6 +56,7 @@ export default async function GroupsPage() {
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
           <a href={mailto} className="btn">Register your interest</a>
+          <a href="/downloads/clear-rivers-info-pack.pdf" target="_blank" rel="noopener" className="btn-secondary">Download the info pack (PDF)</a>
           <Link href="/" className="btn-secondary">See rivers already on Clear Rivers</Link>
         </div>
       </section>
@@ -116,7 +117,10 @@ export default async function GroupsPage() {
           Email us about your river and we&rsquo;ll take it from there — including a cost estimate and what we
           can fundraise together.
         </p>
-        <a href={mailto} className="btn mt-3">Register your interest</a>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <a href={mailto} className="btn">Register your interest</a>
+          <a href="/downloads/clear-rivers-info-pack.pdf" target="_blank" rel="noopener" className="btn-secondary">Download the info pack (PDF)</a>
+        </div>
       </section>
     </div>
   );

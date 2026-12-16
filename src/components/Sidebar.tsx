@@ -47,6 +47,22 @@ export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate?: () =
           );
         })}
       </ul>
+      <div className="mt-2 border-t border-brand-line pt-2">
+        <Link
+          href="/help"
+          onClick={onNavigate}
+          aria-current={pathname === "/help" || pathname.startsWith("/help/") ? "page" : undefined}
+          className={
+            "flex items-center rounded-[6px] border-l-[3px] px-3 py-2 text-[14px] transition-colors " +
+            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy " +
+            (pathname === "/help" || pathname.startsWith("/help/")
+              ? "border-brand-navy bg-white font-semibold text-brand-navyDeep"
+              : "border-transparent text-brand-body hover:bg-white hover:text-brand-navyDeep")
+          }
+        >
+          Help &amp; guides
+        </Link>
+      </div>
     </nav>
   );
 }

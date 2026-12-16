@@ -73,6 +73,15 @@ export default async function HelpPage() {
         </nav>
       </header>
 
+      <section className="rounded-[10px] border border-brand-line2 bg-brand-surface p-4">
+        <h2 className="font-serif text-[16px] font-bold text-brand-navyDeep">Printable handouts (PDF)</h2>
+        <p className="mt-0.5 text-[13.5px] text-brand-body">Print or hand these out at onboarding sessions.</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <a href="/downloads/clear-rivers-quick-start.pdf" target="_blank" rel="noopener" className="btn-secondary">Quick start (1 page)</a>
+          <a href="/downloads/clear-rivers-roles-card.pdf" target="_blank" rel="noopener" className="btn-secondary">Roles &amp; tasks card</a>
+        </div>
+      </section>
+
       <section className="space-y-3">
         <H id="start">Getting started</H>
         <p className="max-w-[65ch] text-[14.5px] leading-[1.6] text-brand-body">
