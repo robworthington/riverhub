@@ -134,7 +134,7 @@ export function NearMe({
             Clear Rivers doesn&rsquo;t cover rivers near {result.label ?? "there"} yet. The nearest covered river,{" "}
             <Link href={`/r/${nearest.slug}/explore/spills`} className="font-semibold text-brand-navy hover:underline">{nearest.river_name}</Link>,
             is {Math.round(nearest.distance_km)} km away.{" "}
-            <a href="mailto:hello@clearrivers.now?subject=Clear%20Rivers%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Ask us to cover your river →</a>
+            <a href="mailto:hello@friendsofthedart.org?subject=Clear%20Rivers%20—%20cover%20my%20river" className="text-brand-navy hover:underline">Ask us to cover your river →</a>
           </p>
         )}
         {result && !busy && local.length > 0 && (

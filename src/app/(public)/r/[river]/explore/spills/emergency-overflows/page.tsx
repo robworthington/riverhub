@@ -60,7 +60,7 @@ export default async function EmergencyOverflowsPage() {
               year.{" "}
               <a href="/r/dart/explore/spills/emergency-overflows" className="font-semibold text-brand-navy hover:underline">See what it found</a>.
               Have an EIR reply for the {b.riverName}?{" "}
-              <a href="mailto:hello@clearrivers.now?subject=Clear%20Rivers%20—%20emergency%20overflow%20records" className="font-semibold text-brand-navy hover:underline">Send it to us</a>.
+              <a href="mailto:hello@friendsofthedart.org?subject=Clear%20Rivers%20—%20emergency%20overflow%20records" className="font-semibold text-brand-navy hover:underline">Send it to us</a>.
             </p>
           </div>
         </PageBody>

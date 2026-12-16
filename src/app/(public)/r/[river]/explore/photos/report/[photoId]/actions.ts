@@ -18,7 +18,7 @@ const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const ERRORS: Record<string, string> = {
   photo_not_found: "That photo is no longer on Clear Rivers.",
   already_reported: "You've already reported this photo. The river's admins will review it.",
-  rate_limited: "Too many reports from here today. Please try again tomorrow, or email hello@clearrivers.now.",
+  rate_limited: "Too many reports from here today. Please try again tomorrow, or email hello@friendsofthedart.org.",
 };
 
 /** Email the river's admins and every moderator. Best effort. */
@@ -66,7 +66,7 @@ export async function submitPhotoReport(_prev: ReportState, fd: FormData): Promi
   } as never);
   if (error) {
     const code = Object.keys(ERRORS).find((k) => error.message.includes(k));
-    return { error: code ? ERRORS[code] : "The report couldn't be sent just now. Please try again, or email hello@clearrivers.now." };
+    return { error: code ? ERRORS[code] : "The report couldn't be sent just now. Please try again, or email hello@friendsofthedart.org." };
   }
   const res = data as unknown as { organisation_id: string; auto_hidden: boolean };
 

@@ -54,5 +54,5 @@ Neither is a condition of joining — the platform is free to use either way.
 
 ## Get in touch
 
-Email **hello@clearrivers.now** with your group, your river, and what you'd like to do. We'll send a cost
+Email **hello@friendsofthedart.org** with your group, your river, and what you'd like to do. We'll send a cost
 estimate and talk through what we can fundraise together.
