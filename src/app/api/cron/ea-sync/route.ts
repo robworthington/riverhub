@@ -5,7 +5,8 @@ import { syncOrgEa } from "@/lib/ea/sync";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
-// Hourly EA rainfall/flow (30 days per gauge) for the least-recently-synced rivers, a few at a time,
+// Hourly run; each river refreshed every REFRESH_HOURS. EA/NRW rainfall and EA flow (30 days per gauge) for
+// the least-recently-synced rivers, a few at a time,
 // until BUDGET_MS is used. This used to run inside /api/cron/edm-sync after the EDM pass, but as rivers
 // were added the EDM pass filled the whole 60 s and this part had not completed since 1 Dec 2026, so
 // rainfall (and the dry-spill test that depends on it) went stale. Its own cron keeps it independent.
@@ -13,6 +14,7 @@ export const maxDuration = 300;
 // `?slug=<river_slug>` to sync one river on demand.
 const CONCURRENCY = 5;
 const BUDGET_MS = 240_000;
+const REFRESH_HOURS = 6;
 
 // Run `worker` over `items` with at most `concurrency` in flight, stopping new work once `deadline`
 // (epoch ms) has passed. JS is single-threaded, so the shared aggregates the workers mutate are safe.
@@ -48,8 +50,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: `no organisation with river_slug '${slug}'` }, { status: 404 });
   }
 
-  // Least-recently-synced first, so every river is reached in turn across the day.
-  const order = [...orgs].sort((a, b) => (a.ea_synced_at ?? "").localeCompare(b.ea_synced_at ?? ""));
+  // Least-recently-synced first, and only rivers not synced in the last REFRESH_HOURS: rain readings are
+  // daily totals, and refreshing every gauge hourly (~1,650 requests) tripped the EA's and NRW's rate
+  // limits. A river whose gauges all failed isn't marked synced, so it is retried at the next run.
+  const due = Date.now() - REFRESH_HOURS * 3600_000;
+  const order = [...orgs]
+    .filter((o) => slug || !o.ea_synced_at || Date.parse(o.ea_synced_at) < due)
+    .sort((a, b) => (a.ea_synced_at ?? "").localeCompare(b.ea_synced_at ?? ""));
   const results: Record<string, unknown> = {};
   const errors: string[] = [];
   let synced = 0;
