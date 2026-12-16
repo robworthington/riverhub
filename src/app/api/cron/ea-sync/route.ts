@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
-import { syncOrgEa } from "@/lib/ea/sync";
+import { setSyncDeadline, syncOrgEa } from "@/lib/ea/sync";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -38,6 +38,8 @@ export async function GET(request: NextRequest) {
 
   const db = createAdminClient();
   const started = Date.now();
+  // maxDuration is 300 s: stop requests at 270 s so the run saves, marks and logs before it's killed.
+  setSyncDeadline(started + 270_000);
   const fromDate = new Date(Date.now() - 30 * 86400_000).toISOString().slice(0, 10);
   const slug = request.nextUrl.searchParams.get("slug")?.trim() || null;
 
@@ -68,7 +70,7 @@ export async function GET(request: NextRequest) {
       // A river whose gauges all failed isn't marked synced, so it goes first next hour instead of
       // keeping its slot (and its failure) run after run.
       const allFailed = r.rainfallStations > 0 && r.rainfallRows === 0 && r.errors.length > 0;
-      if (allFailed) return;
+      if (allFailed || r.incomplete) return;
       synced++;
       await db.from("organisations").update({ ea_synced_at: new Date().toISOString() } as never).eq("id", org.id);
     } catch (e) {
