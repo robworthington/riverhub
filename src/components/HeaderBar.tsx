@@ -102,6 +102,7 @@ function AdminMenu({ links, moderator, owner }: { links: NavTab[]; moderator: { 
               <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[.12em] text-brand-label">Clear Rivers owner</div>
               <Link href="/platform/rivers" onClick={() => setOpen(false)} className="block px-3 py-2 text-sm text-brand-text hover:bg-brand-surface">Rivers</Link>
               <Link href="/platform/groups" onClick={() => setOpen(false)} className="block px-3 py-2 text-sm text-brand-text hover:bg-brand-surface">Groups</Link>
+              <Link href="/platform/data" onClick={() => setOpen(false)} className="block px-3 py-2 text-sm text-brand-text hover:bg-brand-surface">Data uploads</Link>
             </>
           )}
           {moderator && (

@@ -27,10 +27,6 @@
     {
       "path": "/api/cron/southern-sync",
       "schedule": "35 4 * * *"
-    },
-    {
-      "path": "/api/cron/anglian-sync",
-      "schedule": "50 4 * * *"
     }
   ]
 }
