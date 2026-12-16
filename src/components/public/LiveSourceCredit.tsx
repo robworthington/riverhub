@@ -25,6 +25,9 @@ import { historyDate, regulatorFor } from "@/lib/nation";
  *
  * Anglian Water (src/lib/anglian.ts): discharges after the EA's start/stop data come from its monthly EDM
  * publication spreadsheets, which state no licence either.
+ *
+ * Wessex Water (src/lib/companyFiles.ts): its year-to-date storm overflow monitoring spreadsheet, uploaded
+ * by the owner; no licence stated.
  */
 export async function LiveSourceCredit({ companyName }: { companyName: string }) {
   // A catchment served by two companies (migration 0112) credits both, largest first; otherwise the
@@ -78,6 +81,12 @@ export async function LiveSourceCredit({ companyName }: { companyName: string })
         <>
           {" "}Anglian Water discharges after the Environment Agency&rsquo;s latest start/stop data: Anglian Water&rsquo;s
           monthly EDM publication.
+        </>
+      )}
+      {names.includes("Wessex Water") && (
+        <>
+          {" "}Wessex Water discharges after the Environment Agency&rsquo;s latest start/stop data: Wessex Water&rsquo;s
+          year-to-date storm overflow monitoring data (partially quality assured).
         </>
       )}
       {names.includes("Southern Water") && (
