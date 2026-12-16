@@ -1,6 +1,6 @@
 import { AppShell } from "@/components/AppShell";
 import type { MemberOrg } from "@/components/RiverSwitcher";
-import { requireProfile, isModerator, isSiteOwner } from "@/lib/auth";
+import { requireProfile, isModerator, isSiteOperator } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { sourceSerif, plexSans, plexMono } from "@/app/fonts";
 
@@ -27,7 +27,8 @@ export default async function AppLayout({
   });
 
   // Clear Rivers moderators (migration 0107) see the adoption queue and its waiting count in the menu.
-  const [moderator, owner] = await Promise.all([isModerator(), isSiteOwner()]);
+  // The owner and the support operator (migration 0158) both see the onboarding (Platform) pages.
+  const [moderator, operator] = await Promise.all([isModerator(), isSiteOperator()]);
   let pendingAdoptions = 0;
   let photoReports = 0;
   if (moderator) {
@@ -47,7 +48,7 @@ export default async function AppLayout({
       tasks={profile.tasks ?? []}
       orgs={orgs}
       moderator={moderator ? { pending: pendingAdoptions, photoReports } : null}
-      owner={owner}
+      owner={operator}
     >
       {children}
     </AppShell>
