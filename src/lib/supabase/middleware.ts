@@ -8,7 +8,8 @@ import { riverSlugForHost } from "@/lib/hostRivers";
 // (now redirected into /r/<default>). /d/<district> is the national river basin district page. All are
 // open to anyone.
 // /g/<group> is a group's public page with its "ask to join" form (migration 0129).
-const PUBLIC_PATHS = ["/login", "/accept-invite", "/auth", "/api", "/explore", "/r", "/d", "/g"];
+// /groups is the public "bring Clear Rivers to your river" page for prospective groups.
+const PUBLIC_PATHS = ["/login", "/accept-invite", "/auth", "/api", "/explore", "/r", "/d", "/g", "/groups"];
 
 // The river shown in instance mode and for legacy/root redirects (the single deployed river).
 const DEFAULT_RIVER = process.env.NEXT_PUBLIC_DEFAULT_RIVER ?? "dart";
