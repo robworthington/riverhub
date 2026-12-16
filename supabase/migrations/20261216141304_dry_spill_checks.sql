@@ -18,7 +18,7 @@
 
 create or replace function public.run_dry_spill_checks()
 returns table (name text, severity text, ok boolean, detail text)
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_n integer;
   v_m integer;
