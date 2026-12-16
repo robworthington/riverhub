@@ -91,6 +91,9 @@ export default async function HelpPage() {
           <Link href="/results/new" className="btn-secondary">Record a result</Link>
           <Link href="/dashboard" className="btn-secondary">Your dashboard</Link>
         </div>
+        <p className="max-w-[65ch] text-[14px] leading-[1.6] text-brand-body">
+          Step-by-step: <Link href="/help/recording" className="font-semibold text-brand-navy hover:underline">Recording data — sites, results &amp; sampling &rarr;</Link>
+        </p>
       </section>
 
       <section className="space-y-3">
