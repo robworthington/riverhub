@@ -19,6 +19,7 @@
 
 import ExcelJS from "exceljs";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { assetIdsWithPrefix, removeFeedCopies, removeStale } from "@/lib/companySpills";
 
 export const ANGLIAN_SOURCE = "anglian-monthly";
 const PREFIX = "AWS";
@@ -154,34 +155,20 @@ export async function loadAnglianMonth(db: SupabaseClient, buf: ArrayBuffer, opt
   // A re-issued file replaces its month: remove anglian-monthly rows in it that the file no longer
   // holds. Only when every upsert landed, so a partial load never deletes.
   if (!errors.length) {
-    const keep = new Set(rows.keys());
-    const from = new Date(Math.max(windowStart, cutoff.getTime())).toISOString();
-    const to = new Date(windowEnd).toISOString();
-    const stale: string[] = [];
-    for (let off = 0; ; off += 1000) {
-      const { data, error } = await db.from("spill_events").select("id, asset_id, event_start")
-        .eq("source", ANGLIAN_SOURCE).gte("event_start", from).lt("event_start", to).order("id").range(off, off + 999);
-      if (error) { errors.push(`read existing: ${error.message}`); break; }
-      for (const e of (data ?? []) as { id: string; asset_id: string; event_start: string }[]) {
-        if (!keep.has(`${e.asset_id}|${new Date(e.event_start).toISOString()}`)) stale.push(e.id);
-      }
-      if (!data || data.length < 1000) break;
-    }
-    if (!errors.length) {
-      let n = 0;
-      for (let i = 0; i < stale.length; i += 200) {
-        const { error } = await db.from("spill_events").delete().in("id", stale.slice(i, i + 200));
-        if (error) { errors.push(`remove replaced: ${error.message}`); break; }
-        n += Math.min(200, stale.length - i);
-      }
-      r.replacedRemoved = n;
+    try {
+      const from = new Date(Math.max(windowStart, cutoff.getTime())).toISOString();
+      r.replacedRemoved = await removeStale(db, ANGLIAN_SOURCE, await assetIdsWithPrefix(db, PREFIX), from, new Date(windowEnd).toISOString(), new Set(rows.keys()));
+    } catch (e) {
+      errors.push(`remove replaced: ${e instanceof Error ? e.message : String(e)}`);
     }
   }
 
-  // live-feed copies of these spills would now count twice (0154)
-  const { data: ov, error: ovErr } = await db.rpc("prune_feed_overlaps" as never);
-  if (ovErr) errors.push(`prune feed overlaps: ${ovErr.message}`);
-  else r.feedOverlapsRemoved = (ov as unknown as number) ?? 0;
+  // live-feed copies of these spills would now count twice
+  try {
+    r.feedOverlapsRemoved = await removeFeedCopies(db, out);
+  } catch (e) {
+    errors.push(`remove live-feed copies: ${e instanceof Error ? e.message : String(e)}`);
+  }
 
   return r;
 }
