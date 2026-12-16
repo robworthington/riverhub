@@ -11,6 +11,7 @@
 // pinned to one outlet, so those are left to the live feed.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { removeFeedCopies } from "@/lib/companySpills";
 
 const API = "https://api.thameswater.co.uk/opendata/v2/discharge";
 const PAGE = 1000;
@@ -175,10 +176,12 @@ export async function syncThames(db: SupabaseClient, opts: { dryRun?: boolean } 
     else r.written += Math.min(500, rows.length - i);
   }
 
-  // live-feed copies of these spills would now count twice (0154)
-  const { data: ov, error: ovErr } = await db.rpc("prune_feed_overlaps" as never);
-  if (ovErr) errors.push(`prune feed overlaps: ${ovErr.message}`);
-  else r.feedOverlapsRemoved = (ov as unknown as number) ?? 0;
+  // live-feed copies of these spills would now count twice
+  try {
+    r.feedOverlapsRemoved = await removeFeedCopies(db, rows);
+  } catch (e) {
+    errors.push(`remove live-feed copies: ${e instanceof Error ? e.message : String(e)}`);
+  }
 
   return r;
 }
