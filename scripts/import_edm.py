@@ -153,12 +153,15 @@ def main():
            "begin;",
            "create temp table _edm(outlet_id text, year int, spill_count numeric, dur numeric, pct numeric, "
            "site text, lon float, lat float, uid text, ouid text) on commit drop;"]
-    for r in rows:
-        out.append(
-            "insert into _edm values ("
-            f"{q(r['outlet_id'])},{r['year']},{numlit(r['cnt'])},{numlit(r['dur'])},{numlit(r['pct'])},"
-            f"{q(r['site'])},{r['lon']},{r['lat']},{q(r['uid'])},{q(r['ouid'])});"
-        )
+    # 1,000 rows a statement: one INSERT per row meant ~10,000 round trips per river (the whole
+    # company's file), about 20 minutes a river from a GitHub runner.
+    vals = [
+        f"({q(r['outlet_id'])},{r['year']},{numlit(r['cnt'])},{numlit(r['dur'])},{numlit(r['pct'])},"
+        f"{q(r['site'])},{r['lon']},{r['lat']},{q(r['uid'])},{q(r['ouid'])})"
+        for r in rows
+    ]
+    for i in range(0, len(vals), 1000):
+        out.append("insert into _edm values\n" + ",\n".join(vals[i:i + 1000]) + ";")
     # Match each EDM outlet to one of our assets, in priority order:
     #   1. SBB unique id (2024+)  2. old pre-2024 id  3. WaSC operational site name (stable across years)
     #   4. spatial nearest within MATCH_DIST_M — ONLY when the row has no id AND no name match, so
