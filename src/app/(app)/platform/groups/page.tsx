@@ -1,4 +1,4 @@
-import { requireOwner } from "@/lib/auth";
+import { requireOperator } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { GroupRivers, InviteToGroup, NewGroupForm, type RiverOption } from "@/components/PlatformControls";
 
@@ -11,7 +11,7 @@ type Group = {
 };
 
 export default async function PlatformGroupsPage() {
-  await requireOwner();
+  await requireOperator();
   const supabase = await createClient();
   const [{ data: groupData }, { data: riverData }] = await Promise.all([
     supabase.rpc("platform_groups" as never),

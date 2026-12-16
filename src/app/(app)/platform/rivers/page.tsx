@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { requireOwner } from "@/lib/auth";
+import { requireOperator, isSiteOwner } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { LiveToggle, RiverGroups, type GroupOption } from "@/components/PlatformControls";
 
-// The owner's onboarding page (migration 0131): every river with its data, whether it's live, the
-// groups working on it and any adoption requests waiting.
+// The onboarding page (migrations 0131/0158): every river with its data, whether it's live, the groups
+// working on it and any adoption requests waiting. Owner and support operator can manage groups; only the
+// owner can take a river live/offline (the LiveToggle below is owner-only).
 export const dynamic = "force-dynamic";
 
 type River = {
@@ -18,7 +19,8 @@ const SHOW = { all: "All", live: "Live", offline: "Not live", nogroup: "No group
 type Show = keyof typeof SHOW;
 
 export default async function PlatformRiversPage({ searchParams }: { searchParams: Promise<{ show?: string; region?: string }> }) {
-  await requireOwner();
+  await requireOperator();
+  const owner = await isSiteOwner();
   const sp = await searchParams;
   const show: Show = (sp.show && sp.show in SHOW ? sp.show : "all") as Show;
   const supabase = await createClient();
@@ -93,7 +95,11 @@ export default async function PlatformRiversPage({ searchParams }: { searchParam
                 </td>
                 <td className="px-3 py-2">
                   <div className={`mb-1 text-xs font-semibold ${r.live ? "text-green-700" : "text-gray-500"}`}>{r.live ? "Live" : "Not live"}</div>
-                  <LiveToggle orgId={r.org_id} live={r.live} name={r.river_name} />
+                  {owner ? (
+                    <LiveToggle orgId={r.org_id} live={r.live} name={r.river_name} />
+                  ) : (
+                    <span className="text-xs text-gray-400">owner only</span>
+                  )}
                 </td>
                 <td className="px-3 py-2">
                   <RiverGroups orgId={r.org_id} riverName={r.river_name} attached={r.groups.map((g) => ({ id: g.id, name: g.name }))} allGroups={groups} />

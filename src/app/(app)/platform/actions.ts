@@ -1,11 +1,12 @@
 "use server";
 
-// The owner's onboarding actions (migration 0131). Every database function re-checks that the caller
-// is the site owner; requireOwner here only redirects anyone else early.
+// The onboarding actions (migrations 0131/0158). Every database function re-checks the caller's site
+// role; the require* guards here only redirect anyone else early. Group onboarding (create/attach/
+// invite) is open to the support operator; taking a river live/offline stays owner-only.
 
 import { revalidatePath, revalidateTag } from "next/cache";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
-import { requireOwner } from "@/lib/auth";
+import { requireOwner, requireOperator } from "@/lib/auth";
 import { sendInvitation } from "@/lib/invitations";
 import { BASE_ROLES, type BaseRole } from "@/lib/tasks";
 
@@ -13,6 +14,7 @@ type Res = { ok?: boolean; error?: string; note?: string };
 
 const ERRORS: Record<string, string> = {
   not_owner: "Only the Clear Rivers owner can do that.",
+  not_operator: "Only the Clear Rivers owner or a support operator can do that.",
   river_not_found: "River not found.",
   name_required: "Give the group a name.",
   bad_slug: "The web address may use only lower-case letters, numbers and single hyphens (e.g. friends-of-the-tamar).",
@@ -44,7 +46,7 @@ export async function setLive(orgId: string, live: boolean): Promise<Res> {
 }
 
 export async function createGroup(input: { name: string; slug: string; website: string; orgId?: string }): Promise<Res> {
-  await requireOwner();
+  await requireOperator();
   const supabase = await createClient();
   const { error } = await supabase.rpc("platform_create_group" as never, {
     p_name: input.name, p_slug: input.slug, p_website: input.website || null, p_org: input.orgId || null,
@@ -56,7 +58,7 @@ export async function createGroup(input: { name: string; slug: string; website: 
 }
 
 export async function attachGroup(groupId: string, orgId: string): Promise<Res> {
-  await requireOwner();
+  await requireOperator();
   const supabase = await createClient();
   const { error } = await supabase.rpc("platform_attach" as never, { p_group: groupId, p_org: orgId } as never);
   if (error) return { error: friendly(error.message) };
@@ -66,7 +68,7 @@ export async function attachGroup(groupId: string, orgId: string): Promise<Res> 
 }
 
 export async function detachGroup(groupId: string, orgId: string): Promise<Res> {
-  await requireOwner();
+  await requireOperator();
   const supabase = await createClient();
   const { error } = await supabase.rpc("platform_detach" as never, { p_group: groupId, p_org: orgId } as never);
   if (error) return { error: friendly(error.message) };
@@ -77,7 +79,7 @@ export async function detachGroup(groupId: string, orgId: string): Promise<Res> 
 
 /** Invite someone (usually the lead) to a group on one of its rivers, and email them. */
 export async function inviteToGroup(input: { groupId: string; orgId: string; email: string; name: string; role: BaseRole }): Promise<Res> {
-  const me = await requireOwner();
+  const me = await requireOperator();
   if (!BASE_ROLES.includes(input.role)) return { error: "Unknown role." };
   const email = input.email.trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "That doesn't look like an email address." };

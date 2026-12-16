@@ -95,3 +95,18 @@ export async function requireOwner(): Promise<Profile> {
   if (!(await isSiteOwner())) redirect("/dashboard");
   return profile;
 }
+
+/** The support operator (migration 0157/0158): owner OR operator. Runs L2 group onboarding — create
+ *  groups, attach them, invite leads — but cannot take a river live/offline (owner only) and has no
+ *  database or data-write access. */
+export async function isSiteOperator(): Promise<boolean> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("is_site_operator" as never);
+  return (data as unknown) === true;
+}
+
+export async function requireOperator(): Promise<Profile> {
+  const profile = await requireProfile();
+  if (!(await isSiteOperator())) redirect("/dashboard");
+  return profile;
+}
