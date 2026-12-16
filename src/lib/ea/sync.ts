@@ -9,6 +9,8 @@ export interface EaSyncSummary {
   rainfallStations: number;
   flowRows: number;
   rainfallRows: number;
+  /** stopped before every gauge was fetched (run time limit); the river isn't marked synced */
+  incomplete: boolean;
   errors: string[];
 }
 
@@ -23,6 +25,13 @@ interface Reading {
 // Requests to each service are spaced out (shared across the route's concurrent workers), a 429 waits
 // for Retry-After or backs off, and a hung request times out.
 const MIN_GAP_MS: Record<string, number> = { EA: 250, NRW: 1000 };
+// The hosted run is killed at 300 s; past this, no new request or back-off wait is started, so a run
+// always gets to save what it has, mark what finished and write its log line.
+let hardDeadline = Infinity;
+export function setSyncDeadline(epochMs: number): void {
+  hardDeadline = epochMs;
+}
+const pastDeadline = (extraMs = 0) => Date.now() + extraMs > hardDeadline;
 const nextSlot: Record<string, number> = { EA: 0, NRW: 0 };
 
 async function waitTurn(service: "EA" | "NRW"): Promise<void> {
@@ -35,6 +44,7 @@ async function waitTurn(service: "EA" | "NRW"): Promise<void> {
 async function getJson(url: string, service: "EA" | "NRW", label: string): Promise<Response> {
   let last = "";
   for (let attempt = 0; attempt < 4; attempt++) {
+    if (pastDeadline()) { last = last || "run time limit"; break; }
     await waitTurn(service);
     let wait = 2000 * 2 ** attempt;
     try {
@@ -47,7 +57,10 @@ async function getJson(url: string, service: "EA" | "NRW", label: string): Promi
     } catch (e) {
       last = e instanceof Error ? e.message : String(e);
     }
-    if (attempt < 3) await new Promise((r) => setTimeout(r, wait));
+    if (attempt < 3) {
+      if (pastDeadline(wait)) break;
+      await new Promise((r) => setTimeout(r, wait));
+    }
   }
   throw new Error(`${label}: ${last}`);
 }
@@ -114,6 +127,7 @@ export async function syncOrgEa(
     rainfallStations: 0,
     flowRows: 0,
     rainfallRows: 0,
+    incomplete: false,
     errors: [],
   };
 
@@ -166,13 +180,20 @@ export async function syncOrgEa(
     .eq("ea_enabled", true);
 
   for (const s of stations ?? []) {
+    if (pastDeadline()) { summary.incomplete = true; break; }
     summary.rainfallStations++;
     if (!s.ea_measure_rainfall) continue;
+    // Fetch only what's missing: from 3 days before this gauge's newest reading (late corrections),
+    // never earlier than fromDate. A 30-day NRW request is ~2,900 15-minute values.
+    const { data: newest } = await db.from("rainfall_readings").select("reading_date")
+      .eq("station_id", s.id).order("reading_date", { ascending: false }).limit(1);
+    const have = (newest as { reading_date: string }[] | null)?.[0]?.reading_date;
+    const since = have ? new Date(Math.max(Date.parse(fromDate), Date.parse(have) - 3 * 86400_000)).toISOString().slice(0, 10) : fromDate;
     let readings: Reading[];
     try {
       readings = s.ea_measure_rainfall.startsWith(NRW_PREFIX)
-        ? await fetchNrwDaily(s.ea_measure_rainfall, fromDate)
-        : await fetchReadings(s.ea_measure_rainfall, fromDate);
+        ? await fetchNrwDaily(s.ea_measure_rainfall, since)
+        : await fetchReadings(s.ea_measure_rainfall, since);
     } catch (e) {
       summary.errors.push(e instanceof Error ? e.message : String(e));
       continue;
