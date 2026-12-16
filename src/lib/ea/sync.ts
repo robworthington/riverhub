@@ -18,27 +18,43 @@ interface Reading {
   value?: number | null;
 }
 
-// One retry on a rate limit, a server error or a timeout; a request that hangs would otherwise hold a
-// worker until the function is killed. Rain for ~40 rivers silently stopped from late Nov 2026.
-async function getJson(url: string, label: string): Promise<Response> {
+// Both the EA hydrology API and NRW's telemetry API rate-limit (HTTP 429). With ~1,650 gauge requests
+// an hour, five rivers at a time, from late Nov 2026 they refused enough to stop rain for ~40 rivers.
+// Requests to each service are spaced out (shared across the route's concurrent workers), a 429 waits
+// for Retry-After or backs off, and a hung request times out.
+const MIN_GAP_MS: Record<string, number> = { EA: 250, NRW: 1000 };
+const nextSlot: Record<string, number> = { EA: 0, NRW: 0 };
+
+async function waitTurn(service: "EA" | "NRW"): Promise<void> {
+  const now = Date.now();
+  const at = Math.max(now, nextSlot[service]);
+  nextSlot[service] = at + MIN_GAP_MS[service];
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
+}
+
+async function getJson(url: string, service: "EA" | "NRW", label: string): Promise<Response> {
   let last = "";
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await waitTurn(service);
+    let wait = 2000 * 2 ** attempt;
     try {
       const res = await fetch(url, { headers: { accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(20_000) });
       if (res.ok) return res;
       last = `HTTP ${res.status}`;
       if (res.status !== 429 && res.status < 500) break;
+      const ra = Number(res.headers.get("retry-after"));
+      if (Number.isFinite(ra) && ra > 0) wait = Math.min(ra * 1000, 30_000);
     } catch (e) {
       last = e instanceof Error ? e.message : String(e);
     }
-    await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    if (attempt < 3) await new Promise((r) => setTimeout(r, wait));
   }
   throw new Error(`${label}: ${last}`);
 }
 
 async function fetchReadings(measure: string, fromDate: string): Promise<Reading[]> {
   const params = new URLSearchParams({ "min-date": fromDate, _limit: "500" });
-  const res = await getJson(`${BASE}/${encodeURIComponent(measure)}/readings?${params}`, `EA ${measure}`);
+  const res = await getJson(`${BASE}/${encodeURIComponent(measure)}/readings?${params}`, "EA", `EA ${measure}`);
   const json = (await res.json()) as { items?: Reading[] };
   return json.items ?? [];
 }
@@ -78,7 +94,7 @@ async function fetchNrwDaily(measure: string, fromDate: string): Promise<Reading
   // NRW refuses a request without an end (HTTP 400)
   const end = `${new Date().toISOString().slice(0, 19)}Z`;
   const params = new URLSearchParams({ measureId: measure.slice(NRW_PREFIX.length), start: `${fromDate}T00:00:00Z`, end });
-  const res = await getJson(`${NRW_READINGS}?${params}`, `NRW ${measure}`);
+  const res = await getJson(`${NRW_READINGS}?${params}`, "NRW", `NRW ${measure}`);
   const readings = (await res.json()) as NrwReading[];
   return nrwDailyTotals(Array.isArray(readings) ? readings : [], new Date().toISOString().slice(0, 10))
     .filter((r) => (r.date ?? "") >= fromDate);
