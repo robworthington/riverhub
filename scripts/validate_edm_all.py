@@ -46,10 +46,15 @@ def get(url, params):
 def pages(url, where, fields):
     out, offset = [], 0
     while True:
-        batch = get(url, {"where": where, "outFields": fields, "returnGeometry": "false",
-                          "resultOffset": offset, "resultRecordCount": 2000, "f": "json"}).get("features", [])
+        # The service caps a page at its own maxRecordCount (1,000 for the EA layer), which can be less
+        # than asked for, so follow exceededTransferLimit rather than the page length.
+        d = get(url, {"where": where, "outFields": fields, "returnGeometry": "false", "orderByFields": "OBJECTID",
+                      "resultOffset": offset, "resultRecordCount": 2000, "f": "json"})
+        if "error" in d:
+            sys.exit(f"ArcGIS error: {d['error']}")
+        batch = d.get("features", [])
         out += [f["attributes"] for f in batch]
-        if len(batch) < 2000:
+        if not batch or not d.get("exceededTransferLimit"):
             return out
         offset += len(batch)
 
