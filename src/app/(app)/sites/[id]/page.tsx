@@ -72,7 +72,7 @@ export default async function SiteDetailPage({
 
   const facts: [string, string][] = [
     ["Code", s.site_code ?? "—"],
-    ["Type", s.type === "bathing_water" ? "Bathing water" : s.type === "community_designated" ? "Community designated" : "—"],
+    ["Type", s.type === "bathing_water" ? "Bathing water" : s.type === "community_designated" ? "Community site" : "—"],
     ["Parish", parish ? `${(parish as Parish).name} (${(parish as Parish).county})` : "—"],
     ["Water body", waterBody ? (waterBody as WaterBody).label : "—"],
     ["Coordinates", s.latitude && s.longitude ? `${s.latitude}, ${s.longitude}` : "—"],
