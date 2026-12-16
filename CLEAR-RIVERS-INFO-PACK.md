@@ -1,8 +1,7 @@
 # Clear Rivers — information pack for river groups
 
 *A short pack to send to a group asking about Clear Rivers. Mirrors the public `/groups` page, plus the
-cost section they ask for. **Draft — the pricing section needs the agreed figure/model before this goes
-out (marked `[PRICING TBD]`).***
+cost section they ask for.*
 
 ---
 
@@ -36,15 +35,16 @@ company, and the engagement that turns data into change — all in a members' ar
 
 ## What it costs
 
-`[PRICING TBD]` — *to confirm with Rob before sending.* Intended shape:
+**Free to use.** There is no charge to your group for using Clear Rivers.
 
-- **Free to use** for your group.
-- Running and growing Clear Rivers has real costs (hosting, data pipelines, support). We fundraise for
-  these, and would value: **[£ amount / contribution model]**.
-- Groups can help by **being named in funding bids** (several already have) and, where they can, a
-  contribution towards the shared costs.
+Running and growing the platform — hosting, the data pipelines that keep every river current, and the
+support that gets new groups going — has real costs. **We are fundraising £15,000 to grow Clear Rivers**
+so more rivers and groups can come on board. You can help by:
 
-*Fill in the single figure or model agreed, then remove this note.*
+- **being named as an interested group in funding bids** (several groups already have), and
+- **contributing towards the shared costs** where your group is able to.
+
+Neither is a condition of joining — the platform is free to use either way.
 
 ## Why it works
 
