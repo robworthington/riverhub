@@ -39,11 +39,11 @@ export async function GET(request: NextRequest) {
   const fromDate = new Date(Date.now() - 30 * 86400_000).toISOString().slice(0, 10);
   const slug = request.nextUrl.searchParams.get("slug")?.trim() || null;
 
-  let orgQuery = db.from("organisations").select("id, ea_synced_at" as "id");
+  let orgQuery = db.from("organisations").select("id, river_slug, ea_synced_at" as "id");
   if (slug) orgQuery = orgQuery.eq("river_slug", slug);
   const { data: orgRows, error } = await orgQuery;
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  const orgs = (orgRows ?? []) as unknown as { id: string; ea_synced_at: string | null }[];
+  const orgs = (orgRows ?? []) as unknown as { id: string; river_slug: string | null; ea_synced_at: string | null }[];
   if (slug && orgs.length === 0) {
     return NextResponse.json({ error: `no organisation with river_slug '${slug}'` }, { status: 404 });
   }
@@ -55,7 +55,13 @@ export async function GET(request: NextRequest) {
   let synced = 0;
   await mapPool(order, CONCURRENCY, async (org) => {
     try {
-      results[org.id] = await syncOrgEa(db, org.id, fromDate);
+      const r = await syncOrgEa(db, org.id, fromDate);
+      results[org.id] = r;
+      if (r.errors.length) errors.push(`${org.river_slug ?? org.id}: ${r.errors.length} gauge error(s), e.g. ${r.errors[0]}`);
+      // A river whose gauges all failed isn't marked synced, so it goes first next hour instead of
+      // keeping its slot (and its failure) run after run.
+      const allFailed = r.rainfallStations > 0 && r.rainfallRows === 0 && r.errors.length > 0;
+      if (allFailed) return;
       synced++;
       await db.from("organisations").update({ ea_synced_at: new Date().toISOString() } as never).eq("id", org.id);
     } catch (e) {
