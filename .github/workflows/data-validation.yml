@@ -1,0 +1,48 @@
+# Weekly check of our annual overflow figures against the EA's annual returns (data checks plan,
+# Phase 2): every English company, 2021-2025. The report appears in the run's summary; a failing run
+# means a company-year is missing outlets or its figures differ from the EA's.
+#
+# Needs the repository secret DB_URL (as for Load rivers). The repo is public, so the run's log and
+# summary are public too: they hold outlet ids and spill counts, which are public data, never the URL.
+name: Data validation
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"      # Mondays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Years, e.g. 2021-2025"
+        required: false
+        default: "2021-2025"
+  pull_request:
+    paths:
+      - scripts/validate_edm_all.py
+      - .github/workflows/data-validation.yml
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DB_URL: ${{ secrets.DB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install psql
+        run: |
+          if ! command -v psql >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          fi
+      - name: Annual figures against the EA annual return
+        env:
+          YEARS: ${{ inputs.years || '2021-2025' }}
+        run: |
+          if [ -z "$DB_URL" ]; then echo "DB_URL secret not set"; exit 1; fi
+          case "$YEARS" in *[!0-9-]*) echo "Years must look like 2021-2025"; exit 1;; esac
+          python scripts/validate_edm_all.py --years "$YEARS"
