@@ -43,16 +43,7 @@ def main():
     loaded = []
     for yr in years:
         rows = wc.dcww_annual(yr, bbox)
-        best = {}
-        for r in rows:
-            m = wc.best_match((r["lon"], r["lat"]), r["site"], live, radius=100)
-            if not m:
-                continue
-            dcww_id, d, shared = m
-            # one row per outlet per year: keep the closest, best-named annual row
-            key = (dcww_id, yr)
-            if key not in best or (shared, -d) > best[key][0]:
-                best[key] = ((shared, -d), r)
+        best = wc.annual_pick(rows, live)     # one row per outlet: its own permit
         # add back permits surrendered part-way through the year (consolidations); see wales_common
         extra = wc.surrendered_rows(yr)
         cap = 367 if yr % 4 == 0 else 366
@@ -68,7 +59,7 @@ def main():
             topped += 1
         if extra:
             print(f"-- {yr}: added surrendered-permit spills to {topped} outlets", file=sys.stderr)
-        for (dcww_id, _), (_, r) in best.items():
+        for dcww_id, (_, r) in best.items():
             out.append(f"insert into _edm values ({wc.q(dcww_id)}, {yr}, {num(r['counted'])}, {num(r['duration'])}, "
                        f"{num(r['pct'])}, {wc.q(r['site'])});")
         print(f"-- {yr}: {len(rows)} annual rows in the bbox, {len(best)} matched to live outlets", file=sys.stderr)
