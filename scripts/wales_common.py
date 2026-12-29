@@ -7,6 +7,7 @@ Shared helpers for the Welsh importers (WALES-ROLLOUT-PLAN.md §5). Standard lib
   match_points(a, b)     pair each point in `a` with the best point in `b` within a radius, preferring
                          a shared word in the names (Dŵr Cymru's live feed carries no permit number)
 """
+import datetime
 import os, json
 import math
 import re
@@ -206,6 +207,36 @@ def dcww_annual(year, bbox):
     return rows
 
 
+def annual_pick(rows, live):
+    """{dcww_id: ((shared words, -distance), row)}: the one annual-return row that is each live outlet's own,
+    the closest and best-named within 100 m. Neighbouring permits can sit within 100 m of the same outlet;
+    only the winner is its permit. Used for the yearly figures and for the spill history, so both always
+    describe the same permit."""
+    best = {}
+    for r in rows:
+        m = best_match((r["lon"], r["lat"]), r["site"], live, radius=100)
+        if m and (m[0] not in best or (m[2], -m[1]) > best[m[0]][0]):
+            best[m[0]] = ((m[2], -m[1]), r)
+    return best
+
+
+# Dŵr Cymru's outlets in England report to the EA, whose files key them by a unique id (DCW00125) rather
+# than a permit. The EA's all-years annual return carries both.
+EA_ANNUAL = ("https://services1.arcgis.com/JZM7qJpmv7vJ0Hzx/arcgis/rest/services/"
+             "edm_annual_returns_all_years_public/FeatureServer/0")
+
+
+def dcww_ea_ids():
+    """{unique id: {permit, site, lon, lat}} for Dŵr Cymru's outlets in England."""
+    out = {}
+    for f in arcgis(EA_ANNUAL, where="unique_id LIKE 'DCW%'",
+                    fields="unique_id,permit_reference_ea_condat,site_name_wasc_op_name,site_name_ea_condat"):
+        a, g = f["attributes"], f.get("geometry") or {}
+        out.setdefault(a["unique_id"], {"permit": a["permit_reference_ea_condat"], "lon": g.get("x"), "lat": g.get("y"),
+                                        "site": a["site_name_wasc_op_name"] or a["site_name_ea_condat"] or ""})
+    return out
+
+
 def asset_type(text, name=""):
     """Dŵr Cymru's storm discharge asset type (or the outlet name) -> River Hub asset_type."""
     t = f"{text or ''} {name or ''}".lower()
@@ -278,9 +309,13 @@ def nrw_daily_rainfall(measure_id, start, end):
 # permits and reported each one twice: the surrendered permit (Jan to the switch date) and the new one
 # (after it). The EDM_2024 map layer carries only the new permit's row, so on its own it undercounts
 # those overflows (Beulah WwTW: layer 55, true 211 + 55 = 266). The full return spreadsheet has both rows.
-# A pair shares "Water company's asset ID" and the old permit's surrender date is the day before the new
+# A pair shares "Water company's asset ID" and the old permit's surrender date is close to the new
 # permit's EDM effective date (the asset ID alone is not enough: Boncath and Clarbeston Road share one).
 # Files: dcww-annual-<year>*.xlsx in DCWW_ANNUAL_DIR, else EDM_STARTSTOP_DIR (CI), else ~/dcww-startstop.
+# Cynon WwTW: the return gives 25 Sep 2025, a year out (its old permit was surrendered on 24 Sep 2024).
+START_FIXES = {"AN0033701": datetime.date(2024, 9, 25)}
+
+
 def surrendered_rows(year):
     """{new_permit: [(old_permit, counted, duration_hrs)]} for permits consolidated in `year`.
     Empty if there is no spreadsheet for that year."""
@@ -315,15 +350,22 @@ def surrendered_rows(year):
     def day(v):
         return v.date() if isinstance(v, _dt.datetime) else v if isinstance(v, _dt.date) else None
 
-    old = [r for r in rows if day(r["end"]) and "surrender" in str(r["comment"] or "").lower()
-           and "double counting" not in str(r["comment"] or "").lower()]   # rows DCWW says it doesn't report
+    # The old permit's surrender date normally falls the day before the new one starts (149 of 152 in 2024);
+    # the rest were -1, 31 and 32 days apart, all the same site. Some rows carry no comment. Rows DCWW says
+    # it doesn't report are left out.
+    old = [r for r in rows if day(r["end"]) and day(r["end"]).year == year
+           and "double counting" not in str(r["comment"] or "").lower()]
     out = {}
     for new in rows:
-        start = day(new["start"])
+        start = START_FIXES.get(new["permit"]) or day(new["start"])
         if not start or start.year != year or new["asset"] is None:
             continue
         for o in old:
             if o["asset"] == new["asset"] and o["permit"] != new["permit"] \
-                    and _dt.timedelta(0) <= start - day(o["end"]) <= _dt.timedelta(days=2):
-                out.setdefault(new["permit"], []).append((o["permit"], o["counted"], o["duration"]))
-    return out
+                    and _dt.timedelta(days=-2) <= start - day(o["end"]) <= _dt.timedelta(days=45):
+                pair = (o["permit"], o["counted"], o["duration"])
+                if pair not in out.setdefault(new["permit"], []):      # the workbook repeats some rows
+                    out[new["permit"]].append(pair)
+    # Two old permits against one new permit with several outlets (Glasbury): which outlet each belongs to
+    # can't be told, so neither is added.
+    return {p: v for p, v in out.items() if len({x[0] for x in v}) == 1}
