@@ -5,6 +5,7 @@ import { regulatorFor } from "@/lib/nation";
 import { SpillMap } from "@/components/public/SpillMap";
 import { StatusDot } from "@/components/public/StatusDot";
 import { derive, type BoardRow, type LiveStatus } from "@/lib/spillStatus";
+import { longSpill, type LongSpillRow } from "@/lib/longSpill";
 import { overflowLabel } from "@/lib/overflowNames";
 import type { SpillPin, VolunteerPin } from "@/components/public/SpillMapView";
 import { PageHeaderBand, PageBody } from "@/components/public/PublicNav";
@@ -62,14 +63,24 @@ export default async function SpillMapPage() {
   );
   const nowMs = Date.now();
 
+  const live = new Map(rows.map((r) => [r.asset_id, derive({ ...(r as unknown as BoardRow), dry: 0, wet: 0, total: 0, pre_stw: 0 }, nowMs)]));
+  // overflows spilling for weeks, with their history (optional; the map reads without it)
+  const longRows = rows.some((r) => longSpill(live.get(r.asset_id)!.spillMinutes))
+    ? await publicRpc<LongSpillRow>(supabase, "public_long_spills")
+    : [];
+  const longById = new Map(longRows.map((r) => [r.asset_id, r]));
+
   const pins: SpillPin[] = rows.map((r) => {
     const f = flags.get(r.asset_id);
+    const d = live.get(r.asset_id)!;
+    const long = longSpill(d.spillMinutes, longById.get(r.asset_id));
     return {
       id: r.asset_id,
       name: overflowLabel(r.asset_name),
       lat: r.lat,
       lng: r.lng,
-      live: derive({ ...(r as unknown as BoardRow), dry: 0, wet: 0, total: 0, pre_stw: 0 }, nowMs).status,
+      live: d.status,
+      long: long ? { days: long.days, short: long.short } : undefined,
       dry: f?.dry,
       preStw: f?.preStw,
     };

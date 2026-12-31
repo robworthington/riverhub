@@ -13,6 +13,7 @@ import { SpillsBoardTable } from "@/components/public/SpillsBoardTable";
 import { PetitionCta } from "@/components/public/PetitionCta";
 import { AutoRefresh } from "@/components/public/AutoRefresh";
 import { derive, fmtDuration, fmtAge, fmtWhen, type BoardRow } from "@/lib/spillStatus";
+import { longSpill, type LongSpillRow } from "@/lib/longSpill";
 import { OverflowName } from "@/components/public/OverflowName";
 import { overflowLabel, prettyWorksName } from "@/lib/overflowNames";
 import { PageHeaderBand, PageBody } from "@/components/public/PublicNav";
@@ -69,6 +70,11 @@ export default async function PublicSpillsPage({
     : [[], []];
 
   const spillingNow = rows.filter((r) => derive(r, nowMs).status === "spilling");
+  // overflows spilling for weeks, with their history (optional; the page reads without it)
+  const longRows = spillingNow.some((r) => longSpill(derive(r, nowMs).spillMinutes))
+    ? await cachedRpc<LongSpillRow>("public_long_spills").catch(() => [] as LongSpillRow[])
+    : [];
+  const longById = Object.fromEntries(longRows.map((r) => [r.asset_id, r]));
   const stoppedRecently = rows.filter((r) => derive(r, nowMs).status === "recent").length;
   const dryTotal = rows.reduce((s, r) => s + r.dry, 0);
   const countedTotal = rows.reduce((s, r) => s + (r.counted ?? r.total), 0);
@@ -167,17 +173,19 @@ export default async function PublicSpillsPage({
           <div className="flex flex-wrap gap-3">
             {spillingNow.map((r) => {
               const d = derive(r, nowMs);
+              const long = longSpill(d.spillMinutes, longById[r.asset_id]);
               return (
                 <RiverLink
                   key={r.asset_id}
                   href={`/explore/spills/${r.asset_id}`}
                   className="flex-[1_1_300px] rounded-[3px] border border-[#e8b6ae] bg-rh-alarmTint px-5 py-[18px] hover:border-rh-alarm"
                 >
-                  <div className="font-plexmono text-[12px] text-rh-alarm">SPILLING · {fmtDuration(d.spillMinutes)}</div>
+                  <div className="font-plexmono text-[12px] text-rh-alarm">SPILLING · {long ? `${long.days} days` : fmtDuration(d.spillMinutes)}</div>
                   <div className="mt-1 text-[19px] font-bold text-rh-ink"><OverflowName raw={r.asset_name} type={r.asset_type} /></div>
                   {r.system_name && <div className="text-[12.5px] text-rh-ink2">at {prettyWorksName(r.system_name)}</div>}
                   <div className="mt-2 border-t border-[#ecd3ce] pt-2 text-[12px] text-rh-ink3">
                     Started {fmtWhen(r.status_start ?? r.latest_event_start)}
+                    {long?.short && <div className="mt-0.5 text-rh-ink2">{long.short}</div>}
                   </div>
                   <div className="mt-1.5 text-[12.5px] font-semibold text-rh-alarm">See history →</div>
                 </RiverLink>
@@ -187,7 +195,7 @@ export default async function PublicSpillsPage({
         </section>
       )}
 
-      <SpillsBoardTable rows={rows} periodLabel={periodLabel} nowMs={nowMs} />
+      <SpillsBoardTable rows={rows} periodLabel={periodLabel} nowMs={nowMs} longSpills={longById} />
 
       {/* information requests the group has published (renders nothing when there are none) */}
       {river && <PublishedRequests orgId={river.orgId} riverName={b.riverName} groupName={b.groupName} />}

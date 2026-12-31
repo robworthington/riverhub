@@ -9,6 +9,7 @@ export const P_ORG_RPCS: ReadonlySet<string> = new Set([
   "public_eo_summary",
   "public_spill_year_range",
   "public_spills_board",
+  "public_long_spills",
   "public_spills_repeat_offenders",
   "public_spills_works",
   "public_spill_pins",

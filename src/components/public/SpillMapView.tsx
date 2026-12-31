@@ -47,6 +47,7 @@ export interface SpillPin {
   lat: number;
   lng: number;
   live: LiveStatus;
+  long?: { days: number; short: string | null }; // spilling for two weeks or more
   dry?: number; // dry-weather spills, all years (for the flag chips)
   preStw?: number; // spills ahead of the works, all years
 }
@@ -333,7 +334,8 @@ export default function SpillMapView({
                 <div className="space-y-1">
                   <div className="text-[13px] font-semibold">{p.name}</div>
                   <div className="text-[12px] text-gray-600">
-                    {LIVE_LABEL[p.live]}
+                    {p.long ? `${LIVE_LABEL[p.live]}, for ${p.long.days} days` : LIVE_LABEL[p.live]}
+                    {p.long?.short && <div>{p.long.short}</div>}
                   </div>
                   {(p.dry || p.preStw) ? (
                     <div className="flex flex-wrap gap-1 pt-0.5">
