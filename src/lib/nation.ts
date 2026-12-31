@@ -9,7 +9,7 @@
 
 /** "border": a river in both countries (WALES-W5-PLAN.md W5b, e.g. the lower Wye and the lower Dee). Its
  *  overflows are Dŵr Cymru's on both sides, so its record follows the Welsh rules (annual returns from 2022,
- *  events from Clear Rivers' own readings); its pages name both regulators. */
+ *  events from Dŵr Cymru's files and Clear Rivers' own readings); its pages name both regulators. */
 export type Nation = "england" | "wales" | "border";
 
 export function asNation(v: string | null | undefined): Nation {
@@ -41,8 +41,6 @@ export type Regulator = {
   The: string;
   /** "The Environment Agency" / "Natural Resources Wales": the full name starting a sentence */
   TheName: string;
-  /** Where the annual spill figures come from, for source lines ("the company's …" in Wales) */
-  edmSource: string;
   /** The regulator's water-quality archive, for source lines */
   wqSource: string;
   /** Rainfall data behind the dry-spill test, for source lines */
@@ -51,10 +49,9 @@ export type Regulator = {
   gaugeLabel: string;
   /** The public register of discharge permits */
   permitRegisterUrl: string;
-  /** The first day of discharge-by-discharge spill history, where it starts late: Wales has no
-   *  published start/stop files, so its history begins with Clear Rivers' own hourly snapshots of the
-   *  water company's live feed. Null for England (the EA's files go back to 2024 and earlier). */
-  spillHistoryFrom: string | null;
+  /** The day Clear Rivers began reading Dŵr Cymru's live feed every hour. Its published start/stop files stop
+   *  at the end of 2025, so most spills between then and this date are missing. Null for England. */
+  feedReadFrom: string | null;
 };
 
 const REGULATORS: Record<Nation, Regulator> = {
@@ -71,12 +68,11 @@ const REGULATORS: Record<Nation, Regulator> = {
     the: "the EA",
     The: "The EA",
     TheName: "The Environment Agency",
-    edmSource: "Environment Agency EDM annual returns",
     wqSource: "Environment Agency Water Quality Archive",
     rainSource: "Environment Agency rainfall and flow data (Hydrology and flood-monitoring APIs)",
     gaugeLabel: "Environment Agency rain gauge",
     permitRegisterUrl: "https://environment.data.gov.uk/public-register/view/search-water-discharge-consents",
-    spillHistoryFrom: null,
+    feedReadFrom: null,
   },
   wales: {
     name: "Natural Resources Wales",
@@ -91,12 +87,11 @@ const REGULATORS: Record<Nation, Regulator> = {
     the: "NRW",
     The: "NRW",
     TheName: "Natural Resources Wales",
-    edmSource: "annual returns to Natural Resources Wales",
     wqSource: "Natural Resources Wales Open Water Quality Archive",
     rainSource: "Natural Resources Wales telemetry rainfall data",
     gaugeLabel: "NRW rain gauge",
     permitRegisterUrl: "https://publicregister.naturalresources.wales/",
-    spillHistoryFrom: "2026-11-28",
+    feedReadFrom: "2026-11-28",
   },
   border: {
     name: "Environment Agency and Natural Resources Wales",
@@ -113,22 +108,21 @@ const REGULATORS: Record<Nation, Regulator> = {
     the: "the EA and NRW",
     The: "The EA and NRW",
     TheName: "The Environment Agency and Natural Resources Wales",
-    edmSource: "Dŵr Cymru's annual returns to the Environment Agency and Natural Resources Wales",
     wqSource: "Environment Agency Water Quality Archive and Natural Resources Wales Open Water Quality Archive",
     rainSource: "Environment Agency and Natural Resources Wales rainfall data",
     gaugeLabel: "rain gauge",
     permitRegisterUrl: "https://publicregister.naturalresources.wales/",
-    spillHistoryFrom: "2026-11-29",
+    feedReadFrom: "2026-11-29",
   },
 };
 
-/** Does the river's record follow the Welsh rules (annual returns from 2022, events from Clear Rivers' own
- *  readings of the company's feed)? True in Wales and on a border river. */
+/** Does the river's record follow the Welsh rules (annual returns from 2022, events from the
+ *  company's start/stop files and Clear Rivers' own readings of its feed)? True in Wales and on a border river. */
 export function welshRecord(nation: string | null | undefined): boolean {
   return asNation(nation) !== "england";
 }
 
-/** "28 November 2026": a spillHistoryFrom date in words. */
+/** "28 November 2026": a feedReadFrom date in words. */
 export function historyDate(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
