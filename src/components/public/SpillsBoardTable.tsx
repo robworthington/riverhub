@@ -6,6 +6,7 @@ import { StatusDot } from "@/components/public/StatusDot";
 import { Chip } from "@/components/public/Chip";
 import { MixBar } from "@/components/public/MixBar";
 import { derive, boardSort, fmtDuration, fmtAge, fmtWhen, dryFlagTitle, preStwFlagTitle, noneFlagTitle, type BoardRow, type LiveStatus } from "@/lib/spillStatus";
+import { longSpill, type LongSpillRow } from "@/lib/longSpill";
 import { OverflowName } from "@/components/public/OverflowName";
 import { prettyWorksName } from "@/lib/overflowNames";
 import { BASIS_META, type CountBasis } from "@/lib/spillCounts";
@@ -19,7 +20,7 @@ const STATUS_CHIP: Record<Exclude<LiveStatus, "nodata">, { variant: "spilling" |
   ok: { variant: "quiet", label: () => "Not spilling" },
 };
 
-export function SpillsBoardTable({ rows, periodLabel, nowMs }: { rows: BoardRow[]; periodLabel: string; nowMs: number }) {
+export function SpillsBoardTable({ rows, periodLabel, nowMs, longSpills = {} }: { rows: BoardRow[]; periodLabel: string; nowMs: number; longSpills?: Record<string, LongSpillRow> }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [basis, setBasis] = useState<CountBasis>("counted");
@@ -159,6 +160,7 @@ export function SpillsBoardTable({ rows, periodLabel, nowMs }: { rows: BoardRow[
       {shown.map((r) => {
         const d = derive(r, nowMs);
         const spilling = d.status === "spilling";
+        const long = longSpill(d.spillMinutes, longSpills[r.asset_id]);
         const chip = d.status === "nodata" ? null : STATUS_CHIP[d.status];
         return (
           <div
@@ -187,12 +189,13 @@ export function SpillsBoardTable({ rows, periodLabel, nowMs }: { rows: BoardRow[
 
             {/* status now */}
             <div className="flex-[0_0_132px]">
-              {chip ? <Chip variant={chip.variant}>{chip.label(spilling ? d.spillMinutes : d.stoppedMinutes)}</Chip> : (
+              {chip ? <Chip variant={chip.variant}>{long ? `Spilling · ${long.days} days` : chip.label(spilling ? d.spillMinutes : d.stoppedMinutes)}</Chip> : (
                 <Chip variant="quiet">Unknown</Chip>
               )}
               <div className="mt-1 text-[11.5px] text-[#7a8788]">
                 {spilling ? `Started ${fmtWhen(r.status_start ?? r.latest_event_start)}` : r.last_spill_end ? `Last ended ${fmtWhen(r.last_spill_end)}` : "No record"}
               </div>
+              {long?.short && <div className="mt-0.5 text-[11.5px] text-rh-ink2">{long.short}</div>}
             </div>
 
             {/* feed */}

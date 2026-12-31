@@ -153,6 +153,16 @@ export async function runConsistencyChecks(
     return `${pins.length} pins consistent with the board`;
   });
 
+  // The map once judged freshness by the company's own timestamp, which some companies only change when
+  // a spill starts or stops, and showed about 3,300 working monitors as "no data".
+  await check("map pins are as fresh as the board (last_updated)", () => {
+    const byAsset = new Map(board.map((b) => [b.asset_id, b]));
+    const at = (v: unknown) => (typeof v === "string" ? Date.parse(v) : NaN);
+    const older = pins.filter((p) => at(byAsset.get(p.asset_id)?.last_updated) - at(p.last_updated) > 3 * 3_600_000);
+    assert(older.length === 0, `${older.length} pins over 3 hours older than the board (e.g. ${older[0]?.asset_name})`);
+    return `${pins.length} pins as fresh as the board`;
+  });
+
   await check("repeat offenders are all tracked with dry spills", () => {
     const dryByAsset = new Map(problems.map((p) => [p.asset_id, (p.dry as number) ?? 0]));
     const bad = repeat.filter((r) => !dryByAsset.has(r.asset_id) || (dryByAsset.get(r.asset_id) as number) <= 0);

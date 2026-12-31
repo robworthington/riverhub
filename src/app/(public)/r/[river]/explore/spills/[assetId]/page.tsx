@@ -13,6 +13,7 @@ import { StatusDot } from "@/components/public/StatusDot";
 import { WatchlistButton } from "@/components/public/WatchlistButton";
 import { YearBars } from "@/components/public/YearBars";
 import { derive, fmtDuration, fmtAge, fmtWhen, type BoardRow } from "@/lib/spillStatus";
+import { longSpill, type LongSpillRow } from "@/lib/longSpill";
 import { PROBLEMS, type ProblemRow } from "@/lib/spillProblems";
 import { actionTypeFromDriver, ACTION_TYPE_META, measureRequirement } from "@/lib/winep";
 import { type EoForSystem, fmtHours, eoDisplayName } from "@/lib/emergencyOverflows";
@@ -140,6 +141,11 @@ export default async function SpillAssetPage({
   });
   const hbReceived = hbTicks.filter(Boolean).length;
   const d = derive({ ...(header as unknown as BoardRow), dry: 0, wet: 0, total: 0, pre_stw: 0 }, nowMs);
+  // spilling for weeks: set it against this overflow's own history (optional; the page reads without it)
+  const longRows = d.spillMinutes != null && longSpill(d.spillMinutes)
+    ? await cachedRpc<LongSpillRow>("public_long_spills").catch(() => [] as LongSpillRow[])
+    : [];
+  const long = longSpill(d.spillMinutes, longRows.find((r) => r.asset_id === assetId));
   const yearRow = years.find((y) => y.year === year);
   const hoursYear = yearRow?.hours ?? 0;
   const countedYear = yearRow?.counted ?? 0;
@@ -200,12 +206,14 @@ export default async function SpillAssetPage({
   const maxMonth = Math.max(1, ...monthsShown.map((m) => m.total));
 
   const verdict =
-    d.status === "spilling" ? `Spilling now — ${fmtDuration(d.spillMinutes)}`
+    long ? long.headline
+    : d.status === "spilling" ? `Spilling now — ${fmtDuration(d.spillMinutes)}`
     : d.status === "recent" ? `Not spilling — but it stopped ${fmtAge(d.stoppedMinutes)} ago`
     : d.status === "nodata" ? "Unknown — this monitor has gone quiet"
     : "Not spilling";
   const verdictNote =
-    d.status === "spilling" ? "This overflow is discharging now. Avoid the water downstream."
+    long?.kind === "doubt" ? "Avoid the water downstream."
+    : d.status === "spilling" ? "This overflow is discharging now. Avoid the water downstream."
     : d.status === "recent" ? "Bacteria levels can stay raised for 24–48 hours after a spill ends."
     : d.status === "nodata" ? "We have had no readings recently. Nothing here should be read as an all-clear."
     : "The monitor is reporting and shows no discharge.";
@@ -260,17 +268,18 @@ export default async function SpillAssetPage({
       </div>
 
       {/* status hero */}
-      <div className={`rounded-[3px] border px-[26px] py-6 ${d.status === "spilling" ? "border-[#e8b6ae] bg-rh-alarmTint" : "border-rh-line bg-rh-card"}`}>
-        <div className="flex items-start gap-3">
+      <div className={`rounded-[3px] border px-[26px] py-6 ${long?.kind === "doubt" ? "border-[#e8d3ab] bg-[#fbf1de]" : d.status === "spilling" ? "border-[#e8b6ae] bg-rh-alarmTint" : "border-rh-line bg-rh-card"}`}>
+        <div className="flex flex-wrap items-start gap-x-3 gap-y-5 sm:flex-nowrap">
           <StatusDot status={d.status} size={14} live={d.status === "spilling"} />
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <div className="text-[27px] font-bold text-rh-ink">{verdict}</div>
             <p className="mt-1 max-w-[560px] text-[14px] text-[#46555a]">{verdictNote}</p>
+            {long?.detail && <p className="mt-2 max-w-[560px] text-[14px] text-rh-ink">{long.detail}</p>}
           </div>
-          <div className="flex gap-8">
+          <div className="flex w-full flex-wrap gap-x-8 gap-y-4 sm:w-auto sm:flex-nowrap">
             <HeroStat label={d.status === "spilling" ? "Spill started" : "Last spill ended"} value={fmtWhen(d.status === "spilling" ? (header.status_start ?? header.latest_event_start) : header.last_spill_end)} />
             <HeroStat label={`Counted spills, ${year}`} value={countedYear.toLocaleString()} sub={`${eventsYear.toLocaleString()} discharge events`} />
-            <HeroStat label={`Hours spilled, ${year}`} value={hoursYear.toLocaleString()} />
+            <HeroStat label={`Hours spilled, ${year}`} value={hoursYear.toLocaleString()} sub={long ? "not counting this spill yet" : undefined} />
           </div>
         </div>
       </div>
@@ -284,7 +293,7 @@ export default async function SpillAssetPage({
           </span>
         } label="Is the feed working?" note={
           <>
-            {header.last_updated ? `Last checked ${fmtAge(d.feedAgeMin)} ago · we poll SWW hourly` : "No readings received yet"}
+            {header.last_updated ? `Last checked ${fmtAge(d.feedAgeMin)} ago · we check the company's feed hourly` : "No readings received yet"}
             <Heartbeat ticks={hbTicks} />
             <span className="mt-1 block font-plexmono text-[10.5px] text-rh-ink3">{hbReceived}/48 hourly readings received</span>
           </>
