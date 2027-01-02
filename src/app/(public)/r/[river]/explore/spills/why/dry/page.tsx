@@ -7,8 +7,8 @@ import type { ProblemRow } from "@/lib/spillProblems";
 import { OverflowName } from "@/components/public/OverflowName";
 import { PageHeaderBand, PageBody } from "@/components/public/PublicNav";
 import { SpillHistoryNote } from "@/components/public/SpillHistoryNote";
+import { regulatorFor } from "@/lib/nation";
 import { publicRpc } from "@/lib/supabase/publicRpc";
-import { historyDate, regulatorFor } from "@/lib/nation";
 
 // Cached for 10 min (ISR) so a traffic spike is served from cache, not the DB per request
 export const revalidate = 600;
@@ -41,9 +41,8 @@ export default async function DrySpillingPage() {
   // the repeat offenders are the overflows listed in the table below, and the figure the "Why it keeps
   // happening" overview points at, so this count reconciles across both pages.
   const repeatCount = repeat.length;
-  // With no repeat offenders (a river with a short record, such as a Welsh river whose individual spills
-  // start in 2026), the page lists every overflow with a dry spill instead, so "no repeat offenders"
-  // never reads as "no dry spills".
+  // With no repeat offenders (a river with a short record), the page lists every overflow with a dry spill
+  // instead, so "no repeat offenders" never reads as "no dry spills".
   const dryOverflows = problems.filter((p) => p.dry > 0).sort((x, y) => y.dry - x.dry || x.asset_name.localeCompare(y.asset_name));
   const listDry = repeatCount === 0 && dryOverflows.length > 0;
   const shown = listDry ? dryOverflows.length : repeatCount;
@@ -96,9 +95,6 @@ export default async function DrySpillingPage() {
         <h2 className="mb-2 text-[16px] font-bold text-rh-ink">Overflows with dry spills</h2>
         <p className="mb-2 max-w-[820px] text-[13px] leading-[1.55] text-rh-ink2">
           No overflow here has spilled in dry weather in two or more years, so none counts as a repeat offender yet.
-          {reg.spillHistoryFrom
-            ? ` Repeat offenders need records of individual spills over several years, and Welsh records start on ${historyDate(reg.spillHistoryFrom)} (with each overflow's last spill before then), so none can show until next year.`
-            : ""}{" "}
           These are the overflows with a dry spill on record; each one&rsquo;s page shows the spills themselves.
         </p>
         <div className="overflow-x-auto rounded-[3px] border border-rh-line bg-rh-card">

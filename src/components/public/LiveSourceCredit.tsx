@@ -12,8 +12,9 @@ import { historyDate, regulatorFor } from "@/lib/nation";
  * history shown alongside is Environment Agency EDM data under the Open Government Licence.
  *
  * Wales (lib/nation): Dŵr Cymru's live feed is its own public map service, not the Hub, and its licence
- * is still being asked for, so no licence is claimed. Its annual returns go to NRW, and the
- * discharge-by-discharge history starts with Clear Rivers' own hourly readings of the feed.
+ * is still being asked for, so no licence is claimed. Its annual returns go to NRW. Its
+ * discharge-by-discharge history is its own published start/stop files (2020 to 2025), then Clear Rivers'
+ * hourly readings of the feed.
  *
  * Thames Water (src/lib/thames.ts): discharges after the EA's start/stop data come from Thames's open
  * data API, under its attribution licence (credit, link to the licence, say what changed: we pair its
@@ -41,12 +42,12 @@ export async function LiveSourceCredit({ companyName }: { companyName: string })
   }
   const who = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
   const reg = regulatorFor(river?.nation);
-  if (reg.spillHistoryFrom) {
+  if (reg.feedReadFrom) {
     return (
       <p className="text-[11.5px] leading-[1.6] text-rh-ink3">
-        Live storm-overflow status: {who}&rsquo;s public storm overflow map. Spill history: {who}&rsquo;s {reg.edmSource} for
-        whole years; individual discharges from the hourly readings Clear Rivers takes of the live feed, which began on{" "}
-        {historyDate(reg.spillHistoryFrom)}.
+        Live storm-overflow status: {who}&rsquo;s public storm overflow map. Spill history: {who}&rsquo;s annual returns to{" "}
+        {reg.nameInSentence} for whole years; individual discharges from {who}&rsquo;s published start and stop
+        times for 2020 to 2025, then from the hourly readings Clear Rivers has taken of the live feed since {historyDate(reg.feedReadFrom)}.
       </p>
     );
   }

@@ -91,7 +91,8 @@ export async function WhatWeKnow({ orgId, riverName, variant = "full" }: { orgId
   );
   lines.push(
     e.record_from
-      ? { level: "known", layer: "Spill record", state: <>every overflow, {e.record_from}{e.record_to && e.record_to !== e.record_from ? `–${e.record_to}` : ""}</>, href: "/explore/spills/calendar", linkLabel: "Calendar" }
+      ? // a Welsh or border river has a gap before we began reading the live feed (SpillHistoryNote)
+        { level: reg.feedReadFrom ? "partial" : "known", layer: "Spill record", state: <>every overflow, {e.record_from}{e.record_to && e.record_to !== e.record_from ? `–${e.record_to}` : ""}{reg.feedReadFrom ? ", with most of January to November 2026 missing" : ""}</>, href: "/explore/spills/calendar", linkLabel: "Calendar" }
       : { level: "none", layer: "Spill record", state: "not loaded yet" },
   );
   lines.push(
