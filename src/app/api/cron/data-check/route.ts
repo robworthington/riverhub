@@ -20,7 +20,9 @@ export const maxDuration = 300;
 //   2. Page checks (consistencyChecks.ts) for a rotating slice of rivers, through the anon client the
 //      public pages use, so a data or logic regression on any river page is caught. RIVERS_PER_DAY
 //      rivers a day covers all ~264 every four days.
-//   3. If anything fails, an email to DATA_ALERT_EMAIL (default hello@clearrivers.now).
+//   3. An email to DATA_ALERT_EMAIL every run (a daily heartbeat): "N failed" with the failures when a
+//      check fails, or a green "all clear" when they pass. Warnings are listed either way. So a day with
+//      no email means the job did not run, never that all was fine. ?email=0 skips it (manual runs).
 //
 // Always returns 200 with `failed` in the body: Vercel switches off a cron job after repeated failed
 // runs, and a check that keeps failing must not silence itself. The email is the alert.
@@ -110,17 +112,20 @@ export async function GET(request: NextRequest) {
   const passed = results.filter((r) => r.ok).length + rivers.reduce((n, r) => n + r.passed, 0);
   const failed = failures.length;
 
-  // ---- 3. alert ----
-  let email: string = "not needed";
+  // ---- 3. email: a daily heartbeat either way, so a quiet day is never ambiguous.
+  //        Red when a check fails, a green "all clear" when they pass; standing warnings listed on both.
+  let email: string = "not sent";
   if (failed > 0) {
     console.error(`[data-check] ${failed} FAILED: ${failures.map((f) => `${f.name}: ${f.detail}`).join(" | ").slice(0, 2000)}`);
-    if (!sendAlerts) email = "skipped (?email=0)";
-    else if (!emailConfigured()) email = "email not configured";
-    else {
-      const to = process.env.DATA_ALERT_EMAIL || CONTACT_EMAIL;
-      const sent = await sendEmail({ to, subject: `${BRAND_NAME} data check: ${failed} failed`, html: alertHtml(failures, warnings, rivers.length) });
-      email = sent.ok ? `sent to ${to}` : `failed: ${sent.error}`;
-    }
+  }
+  if (!sendAlerts) email = "skipped (?email=0)";
+  else if (!emailConfigured()) email = "email not configured";
+  else {
+    const to = process.env.DATA_ALERT_EMAIL || CONTACT_EMAIL;
+    const subject = failed > 0 ? `${BRAND_NAME} data check: ${failed} failed` : `${BRAND_NAME} data check: all clear`;
+    const html = failed > 0 ? alertHtml(failures, warnings, rivers.length) : clearHtml(passed, riverChecks, warnings, rivers.length);
+    const sent = await sendEmail({ to, subject, html });
+    email = sent.ok ? `sent to ${to}` : `failed: ${sent.error}`;
   }
 
   return NextResponse.json({
@@ -159,5 +164,18 @@ function alertHtml(failures: CheckResult[], warnings: CheckResult[], riverCount:
   <ul style="padding-left:18px">${rows(failures)}</ul>
   ${warn.length ? `<h3 style="margin:20px 0 8px">To look at</h3><ul style="padding-left:18px">${rows(warn)}</ul>` : ""}
   <p style="color:#94a3b8;font-size:12px">Re-run one river: /api/cron/data-check?slug=&lt;river&gt;</p>
+  </body></html>`;
+}
+
+// The daily heartbeat when nothing failed: green, the run's tally, and any standing warnings to look at,
+// so an absent email always means the job didn't run (not that everything is fine).
+function clearHtml(passed: number, riverChecks: number, warnings: CheckResult[], riverCount: number): string {
+  const warn = warnings.filter((w) => !w.ok && w.detail !== "none");
+  const rows = warn.map((r) => `<li style="margin:0 0 8px"><strong>${esc(r.name)}</strong><br><span style="color:#475569">${esc(r.detail.slice(0, 600))}</span></li>`).join("");
+  return `<!doctype html><html><body style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1f2937;max-width:640px">
+  <h2 style="margin:0 0 8px;color:#15803d">All clear</h2>
+  <p style="margin:0 0 16px;color:#475569">Daily check passed: ${passed} check${passed === 1 ? "" : "s"} across the database and ${riverCount} river page${riverCount === 1 ? "" : "s"} (${riverChecks} page check${riverChecks === 1 ? "" : "s"}), no failures.</p>
+  ${warn.length ? `<h3 style="margin:20px 0 8px">To look at (warnings, not failures)</h3><ul style="padding-left:18px">${rows}</ul>` : ""}
+  <p style="color:#94a3b8;font-size:12px">Daily heartbeat, so a quiet day always says so. Re-run one river: /api/cron/data-check?slug=&lt;river&gt;</p>
   </body></html>`;
 }
