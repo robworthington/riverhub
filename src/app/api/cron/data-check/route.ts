@@ -14,6 +14,9 @@ export const maxDuration = 300;
 //      is arriving, rainfall is syncing, no impossible open spills, and spills open for weeks; and the
 //      dry-spill warnings (run_dry_spill_checks() and run_dry_spill_class_check()): rain gauges reporting, the share of
 //      recent spills that can't be classified, overflows with no gauge or a distant one.
+//      Weekly (Mondays) adds run_weekly_data_checks() (double counts, official-record freshness, annual
+//      completeness) and run_annual_reconciliation() (per asset, the annual return vs the summed granular
+//      start/stop hours, to catch assets missing from the feed or double-counted).
 //   2. Page checks (consistencyChecks.ts) for a rotating slice of rivers, through the anon client the
 //      public pages use, so a data or logic regression on any river page is caught. RIVERS_PER_DAY
 //      rivers a day covers all ~264 every four days.
@@ -56,7 +59,7 @@ export async function GET(request: NextRequest) {
   const weekly = params.get("weekly") === "1" || (params.get("weekly") !== "0" && new Date(started).getUTCDay() === 1);
   if (!slug) {
     const daily = ["run_data_checks", "run_dry_spill_checks", "run_dry_spill_class_check"];
-    for (const fn of weekly ? [...daily, "run_weekly_data_checks"] : daily) {
+    for (const fn of weekly ? [...daily, "run_weekly_data_checks", "run_annual_reconciliation"] : daily) {
       const { data, error } = await admin.rpc(fn as never);
       if (error) {
         results.push({ name: `${fn} ran`, ok: false, detail: error.message });
